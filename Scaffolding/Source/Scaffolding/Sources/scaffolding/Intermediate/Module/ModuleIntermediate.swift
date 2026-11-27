@@ -435,20 +435,6 @@ extension ModuleIntermediate {
 }
 
 extension ModuleIntermediate {
-
-  func applyingTestCoverageTracking(externalReferenceLookup: [ReferenceDictionary]) -> ModuleIntermediate {
-    return ModuleIntermediate(
-      referenceDictionary: referenceDictionary.applyingTestCoverageTracking(externalLookup: externalReferenceLookup),
-      uses: uses,
-      tests: tests
-    )
-  }
-  mutating func applyTestCoverageTracking(externalReferenceLookup: [ReferenceDictionary]) {
-    self = applyingTestCoverageTracking(externalReferenceLookup: externalReferenceLookup)
-  }
-}
-
-extension ModuleIntermediate {
   func addIdentifiersRequiredForUniqueInclusionMode<P>(
     to identifiers: inout Set<UnicodeText>,
     externalReferenceLookup: [ReferenceDictionary],

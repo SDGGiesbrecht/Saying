@@ -16,7 +16,6 @@ struct ActionIntermediate {
   var isAccessor: Bool = false
   var isParameterWrapper: Bool = false
   var externalTestCoverageLocation: UnicodeText?
-  var coveredIdentifier: UnicodeText?
   var isSpecialized: Bool
   var deservesTesting: Bool
 
@@ -999,7 +998,6 @@ extension ActionIntermediate {
       isEnumerationValueWrapper: isEnumerationValueWrapper,
       isAccessor: isAccessor,
       externalTestCoverageLocation: externalTestCoverageLocation,
-      coveredIdentifier: coveredIdentifier,
       isSpecialized: isSpecialized,
       deservesTesting: deservesTesting
     )
@@ -1065,7 +1063,6 @@ extension ActionIntermediate {
         isEnumerationValueWrapper: isEnumerationValueWrapper,
         isAccessor: isAccessor,
         externalTestCoverageLocation: externalTestCoverageLocation,
-        coveredIdentifier: coveredIdentifier,
         isSpecialized: isSpecialized,
         deservesTesting: deservesTesting
       )
@@ -1126,7 +1123,6 @@ extension ActionIntermediate {
       isEnumerationValueWrapper: isEnumerationValueWrapper,
       isAccessor: isAccessor,
       externalTestCoverageLocation: externalTestCoverageLocation,
-      coveredIdentifier: coveredIdentifier,
       isSpecialized: true,
       deservesTesting: deservesTesting
     )
@@ -1173,28 +1169,20 @@ extension ActionIntermediate {
       deservesTesting: false
     )
   }
-}
 
-extension ActionIntermediate {
-
-  var isCoverageWrapper: Bool {
-    return coveredIdentifier != nil
+  func passableWrapperIdentifier() -> UnicodeText {
+    return UnicodeText("*\(prototype.names.identifier())")
   }
-
-  func coverageTrackingIdentifier() -> UnicodeText {
-    return UnicodeText("☐\(prototype.names.identifier())")
-  }
-  func wrappedToTrackCoverage() -> ActionIntermediate {
-    let coverageIdentifier = coverageRegionIdentifier()
+  func passableWrapper() -> ActionIntermediate {
     let baseName = names.identifier()
-    let wrapperName = coverageTrackingIdentifier()
+    let wrapperName = passableWrapperIdentifier()
     return ActionIntermediate(
       prototype: ActionPrototype(
         isFlow: isFlow,
         names: [wrapperName],
         parameters: prototype.parameters
           .removingOtherNamesAnd(replacing: baseName, with: wrapperName)
-          .prefixingEach(with: UnicodeText("→")),
+          .prefixingEach(with: UnicodeText("*")),
         returnValue: prototype.returnValue,
         access: prototype.access,
         testOnlyAccess: prototype.testOnlyAccess,
@@ -1208,7 +1196,7 @@ extension ActionIntermediate {
             action: ActionUse(
               actionName: baseName,
               arguments: prototype.parameters
-                .prefixingEach(with: UnicodeText("→"))
+                .prefixingEach(with: UnicodeText("*"))
                 .ordered(for: baseName).map({ parameter in
                   return .action(
                     ActionUse(
@@ -1229,12 +1217,13 @@ extension ActionIntermediate {
         openingBrace: nil
       ),
       isCreation: false,
-      externalTestCoverageLocation: nil,
-      coveredIdentifier: coverageIdentifier,
       isSpecialized: isSpecialized,
       deservesTesting: false
     )
   }
+}
+
+extension ActionIntermediate {
 
   func coverageRegionIdentifier() -> UnicodeText? {
     if let external = externalTestCoverageLocation {

@@ -631,7 +631,7 @@ enum Swift: Platform {
       ])
     }
     return UniqueDeclaration(
-      full: result.joined(separator: "\n"),
+      full: (extractedDeclarations + result).joined(separator: "\n"),
       uniquenessDefinition: uniquenessDefinition.joined(separator: "\n")
     )
   }

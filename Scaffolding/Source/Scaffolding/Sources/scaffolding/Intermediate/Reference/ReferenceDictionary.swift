@@ -604,19 +604,6 @@ extension ReferenceDictionary {
 
 extension ReferenceDictionary {
 
-  func applyingTestCoverageTracking(externalLookup: [ReferenceDictionary]) -> ReferenceDictionary {
-    var new = self
-    for action in allActions() {
-      let wrapped = action.value.wrappedToTrackCoverage()
-      _ = new.add(action: wrapped)
-    }
-    new.resolveTypeIdentifiers(externalLookup: externalLookup)
-    return new
-  }
-}
-
-extension ReferenceDictionary {
-
   func thingReachabilityLookup<P>(
     referenceLookup: [ReferenceDictionary],
     platform: P.Type,
