@@ -377,6 +377,46 @@ extension Platform {
       .joined()
   }
 
+  static func parenthesizeIfComplex(argument: String) -> String {
+    var isComplex = false
+    var parenthesisDepth = 0
+    var bracketDepth = 0
+    var braceDepth = 0
+    var insideQuotes = false
+    for scalar in argument.unicodeScalars {
+      switch scalar {
+      case "(":
+        parenthesisDepth += 1
+      case ")":
+        parenthesisDepth -= 1
+      case "[":
+        bracketDepth += 1
+      case "]":
+        bracketDepth -= 1
+      case "{":
+        braceDepth += 1
+      case "}":
+        braceDepth -= 1
+      case "\u{22}":
+        insideQuotes.toggle()
+      default:
+        if parenthesisDepth == 0,
+          bracketDepth == 0,
+          braceDepth == 0,
+          !insideQuotes,
+          !allowedAsIdentifierContinuation(scalar),
+          scalar != "." {
+          isComplex = true
+        }
+      }
+    }
+    if isComplex {
+      return "(\(argument))"
+    } else {
+      return argument
+    }
+  }
+
   static func reindent(_ source: String, by indentation: Int) -> String {
     let insert = String(repeating: indent, count: indentation)
     return source
@@ -2216,55 +2256,60 @@ extension Platform {
                     identifierIndex: &identifierIndex,
                     captures: &captures
                   )
-                }
-                modify(
-                  nativeParameter: &result,
-                  accordingTo: parameter,
-                  condition: { $0.hold },
-                  argument: actionArgument,
-                  referenceLookup: referenceLookup,
-                  identifierIndex: &identifierIndex,
-                  getImplementation: nativeHold,
-                  cleanUpCode: &cleanUpCode
-                )
-                modify(
-                  nativeParameter: &result,
-                  accordingTo: parameter,
-                  condition: { $0.release },
-                  skipEntirelyIfIrrelevant: true,
-                  argument: actionArgument,
-                  referenceLookup: referenceLookup,
-                  identifierIndex: &identifierIndex,
-                  getImplementation: nativeRelease,
-                  cleanUpCode: &cleanUpCode
-                )
-                modify(
-                  nativeParameter: &result,
-                  accordingTo: parameter,
-                  condition: { $0.copy },
-                  argument: actionArgument,
-                  referenceLookup: referenceLookup,
-                  identifierIndex: &identifierIndex,
-                  getImplementation: nativeCopy,
-                  cleanUpCode: &cleanUpCode
-                )
-                modify(
-                  nativeParameter: &result,
-                  accordingTo: parameter,
-                  condition: { $0.held },
-                  argument: actionArgument,
-                  referenceLookup: referenceLookup,
-                  identifierIndex: &identifierIndex,
-                  getImplementation: nativeRelease,
-                  delayUntilCleanUp: true,
-                  cleanUpCode: &cleanUpCode
-                )
-                if parameter.parenthesizeClosures,
-                  result.contains("{") {
-                  result = "(\(result))"
-                } else if nativeExpression.textComponents[index...].dropFirst().first?.first == ".",
-                  result.contains("*") || result.contains(" as ") {
-                  result = "(\(result))"
+                  modify(
+                    nativeParameter: &result,
+                    accordingTo: parameter,
+                    condition: { $0.hold },
+                    argument: actionArgument,
+                    referenceLookup: referenceLookup,
+                    identifierIndex: &identifierIndex,
+                    getImplementation: nativeHold,
+                    cleanUpCode: &cleanUpCode
+                  )
+                  modify(
+                    nativeParameter: &result,
+                    accordingTo: parameter,
+                    condition: { $0.release },
+                    skipEntirelyIfIrrelevant: true,
+                    argument: actionArgument,
+                    referenceLookup: referenceLookup,
+                    identifierIndex: &identifierIndex,
+                    getImplementation: nativeRelease,
+                    cleanUpCode: &cleanUpCode
+                  )
+                  modify(
+                    nativeParameter: &result,
+                    accordingTo: parameter,
+                    condition: { $0.copy },
+                    argument: actionArgument,
+                    referenceLookup: referenceLookup,
+                    identifierIndex: &identifierIndex,
+                    getImplementation: nativeCopy,
+                    cleanUpCode: &cleanUpCode
+                  )
+                  modify(
+                    nativeParameter: &result,
+                    accordingTo: parameter,
+                    condition: { $0.held },
+                    argument: actionArgument,
+                    referenceLookup: referenceLookup,
+                    identifierIndex: &identifierIndex,
+                    getImplementation: nativeRelease,
+                    delayUntilCleanUp: true,
+                    cleanUpCode: &cleanUpCode
+                  )
+                  if parameter.parenthesizeClosures,
+                     result.contains("{") {
+                    result = "(\(result))"
+                  }
+                  if // can escape hierarchy
+                    (nativeExpression.textComponents[index].isEmpty
+                      || (nativeExpression.textComponents[index...].dropFirst().first?.isEmpty ?? true))
+                    && // not outermost
+                    action.returnValue != nil
+                  {
+                    result = parenthesizeIfComplex(argument: result)
+                  }
                 }
                 accumulator.append(
                   contentsOf: result
