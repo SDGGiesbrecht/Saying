@@ -16,7 +16,7 @@ extension UnicodeSegments {
 }
 
 public func ==(_ lhs: UnicodeSegments.Boundary, _ rhs: UnicodeSegments.Boundary) -> Bool {
-  return lhs.beginning_0020of_0020segment == rhs.beginning_0020of_0020segment && lhs.scalar == rhs.scalar
+  return (lhs.beginning_0020of_0020segment == rhs.beginning_0020of_0020segment) && (lhs.scalar == rhs.scalar)
 }
 
 public func <(_ lhs: UnicodeSegments.Boundary, _ rhs: UnicodeSegments.Boundary) -> Bool {

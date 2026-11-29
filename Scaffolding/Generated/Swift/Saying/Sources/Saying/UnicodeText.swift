@@ -46,7 +46,7 @@ public struct UnicodeText {
     if let next = newElements.first {
       if let previous = self.last {
         let next_0020class: Unicode.CanonicalCombiningClass = next.combiningClass
-        if next_0020class == .notReordered || previous.combiningClass <= next_0020class {
+        if (next_0020class == .notReordered) || (previous.combiningClass <= next_0020class) {
           self.scalars += newElements.scalars
         } else {
           var seam_0020start: String.UnicodeScalarView.Index = self.endIndex
