@@ -378,7 +378,6 @@ extension Platform {
   }
 
   static func parenthesizeIfComplex(argument: String) -> String {
-    var isComplex = false
     var parenthesisDepth = 0
     var bracketDepth = 0
     var braceDepth = 0
@@ -406,15 +405,11 @@ extension Platform {
           !insideQuotes,
           !allowedAsIdentifierContinuation(scalar),
           scalar != "." {
-          isComplex = true
+          return "(\(argument))"
         }
       }
     }
-    if isComplex {
-      return "(\(argument))"
-    } else {
-      return argument
-    }
+    return argument
   }
 
   static func reindent(_ source: String, by indentation: Int) -> String {
@@ -2719,7 +2714,7 @@ extension Platform {
               }
             } else if nativeIsMember(action: action) {
               let first = argumentsArray.removeFirst()
-              result.append(contentsOf: first)
+              result.append(contentsOf: parenthesizeIfComplex(argument: first))
               if name != "subscript" {
                 result.append(contentsOf: ".")
               }
