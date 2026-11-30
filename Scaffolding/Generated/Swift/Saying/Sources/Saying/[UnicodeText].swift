@@ -1,6 +1,6 @@
 extension [UnicodeText] {
   public func joinedAccordingToDefaultUseAsStringableList(separator: UnicodeText) -> UnicodeText {
-    var string: UnicodeText = .empty
+    var string: UnicodeText = UnicodeText.empty
     var first: Bool = true
     for segment in self {
       if !first {
@@ -21,7 +21,7 @@ extension [UnicodeText] {
 
 extension [UnicodeText] {
   public func joinedAccordingToDefaultUseAsStringableList() -> UnicodeText {
-    var string: UnicodeText = .empty
+    var string: UnicodeText = UnicodeText.empty
     for segment in self {
       string.append(contentsOf: segment)
     }

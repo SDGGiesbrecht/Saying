@@ -122,7 +122,7 @@ extension String.UnicodeScalarView {
 
 extension String.UnicodeScalarView {
   public func numberOfEntries() -> UInt64 {
-    var result: UInt64 = .arithmeticZero
+    var result: UInt64 = UInt64.arithmeticZero
     if_0020most_0020efficient_002C_0020number_0020of_0020entries_0020in_0020_0028_0029_0020by_0020platform_0020offset_002C_0020storing_0020in_0020_0028_0029_003AUnicode_0020scalars_003A자연수_003A(self, &result)
     return result
   }
@@ -130,7 +130,7 @@ extension String.UnicodeScalarView {
 
 extension String.UnicodeScalarView {
   public func offset(from origin: String.UnicodeScalarView.Index, to destination: String.UnicodeScalarView.Index) -> Int64 {
-    var result: Int64 = .arithmeticZero
+    var result: Int64 = Int64.arithmeticZero
     if_0020most_0020efficient_002C_0020offset_0020from_0020_0028_0029_0020to_0020_0028_0029_0020in_0020_0028_0029_0020by_0020platform_0020offset_002C_0020storing_0020in_0020_0028_0029_003AUnicode_0020scalar_0020boundary_003AUnicode_0020scalar_0020boundary_003AUnicode_0020scalars_003A정수_003A(origin, destination, self, &result)
     return result
   }

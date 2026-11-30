@@ -7,7 +7,7 @@ public struct UnicodeSegments {
 
   public init(allOf text: UnicodeText) {
     self = UnicodeSegments([
-      Unicode_0020segment(.arithmeticZero, text)
+      Unicode_0020segment(UInt64.arithmeticZero, text)
     ] as [Unicode_0020segment])
   }
 
@@ -80,7 +80,7 @@ public struct UnicodeSegments {
     if let last_0020segment = segments_0020of_0020_0028_0029_003AUnicode_0020segments_003A_0028_003Alist_0020of_0020_0028_0029_003AUnicode_0020segment_003A_0029(self).last {
       return last_0020segment.scalar_0020offset + last_0020segment.source.numberOfEntries()
     }
-    return .arithmeticZero
+    return UInt64.arithmeticZero
   }
 
   public var startIndex: UnicodeSegments.Boundary {

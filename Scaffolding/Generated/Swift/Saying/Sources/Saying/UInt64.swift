@@ -12,7 +12,7 @@ extension UInt64 {
 
 extension UInt64 {
   public mutating func incrementAccordingToDefaultUnlimitedIncrementation() {
-    self += .one
+    self += UInt64.one
   }
 }
 

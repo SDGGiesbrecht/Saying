@@ -11,7 +11,7 @@ public struct UnicodeText {
 
   public func replacingAccordingToDefaultSearchingAndReplacing(_ pattern: UnicodeText, with replacement: UnicodeText) -> UnicodeText {
     var cursor: String.UnicodeScalarView.Index = self.startIndex
-    var changed: UnicodeText = .empty
+    var changed: UnicodeText = UnicodeText.empty
     for hit in self.matches(of: pattern) {
       let match: Slice<UnicodeText> = hit.contents
       changed.append(contentsOf: Slice(base: self, bounds: cursor ..< match.startIndex))
@@ -184,7 +184,7 @@ public struct UnicodeText {
   }
 
   public mutating func removeSubrangeAccordingToListInsertion(_ bounds: Range<String.UnicodeScalarView.Index>) {
-    self.replaceSubrange(bounds, with: .empty)
+    self.replaceSubrange(bounds, with: UnicodeText.empty)
   }
 
   public mutating func removeSubrange(_ bounds: Range<String.UnicodeScalarView.Index>) {
@@ -220,7 +220,7 @@ public struct UnicodeText {
     var cursor: UnicodeSegments.Boundary = slice.startIndex
     let end: UnicodeSegments.Boundary = slice.endIndex
     let segment_0020of_0020end: Int = end.beginning_0020of_0020segment
-    var text: UnicodeText = .empty
+    var text: UnicodeText = UnicodeText.empty
     while cursor < end {
       let segment_0020of_0020cursor: Int = cursor.beginning_0020of_0020segment
       let segment: UnicodeText = segments_0020of_0020whole[segment_0020of_0020cursor].source
