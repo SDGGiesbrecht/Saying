@@ -649,6 +649,15 @@ enum Swift: Platform {
     return "{ \(passedFunction)(\(forFurtherIn)) }"
   }
 
+  static let staticEvaluations: [String : String] = [
+    // These should be handled at the intermediate stage, but compile‐time evaluation is not available yet.
+    // Until then, these replacements are required in order to evade compiler warnings.
+    "nil != true": "true",
+    "nil == true": "false",
+    "true != nil": "true",
+    "true == nil": "false",
+  ]
+
   static var fileSettings: String? {
     return nil
   }

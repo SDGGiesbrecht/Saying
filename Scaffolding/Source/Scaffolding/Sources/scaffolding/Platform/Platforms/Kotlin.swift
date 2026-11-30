@@ -510,6 +510,8 @@ enum Kotlin: Platform {
     return "{ \(fromOutside) -> \(passedFunction)(\(forFurtherIn)) }"
   }
 
+  static let staticEvaluations: [String : String] = [:]
+
   static var fileSettings: String? {
     return nil
   }

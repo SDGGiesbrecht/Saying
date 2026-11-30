@@ -702,6 +702,8 @@ enum C: Platform {
     ).full
   }
 
+  static let staticEvaluations: [String : String] = [:]
+
   static var fileSettings: String? {
     return nil
   }
