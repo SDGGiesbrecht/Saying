@@ -180,6 +180,7 @@ protocol Platform {
     wrapperName: String?,
     returnType: String?
   ) -> String
+  static var staticEvaluations: [String: String] { get }
 
   // Imports
   static var fileSettings: String? { get }
@@ -2126,7 +2127,7 @@ extension Platform {
           identifierIndex: &identifierIndex
         )
       } else {
-        return basicCall
+        return staticEvaluations[basicCall] ?? basicCall
       }
     }
   }
