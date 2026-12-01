@@ -2711,6 +2711,13 @@ extension Platform {
               if let inference = staticMemberInferredType {
                 if modifiedName.unicodeScalars.starts(with: inference) {
                   modifiedName.unicodeScalars.removeFirst(inference.count)
+                  modifiedName.prepend(
+                    contentsOf: source(
+                      for: action.returnValue!,
+                      referenceLookup: referenceLookup,
+                      identifierIndex: &identifierIndex
+                    )
+                  )
                 }
               }
             } else if nativeIsMember(action: action) {

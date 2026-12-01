@@ -13,7 +13,7 @@ public struct GitStyleSayingSource {
     var segments: [Unicode_0020segment] = []
     let indices: UnicodeText.Indices = code.indices
     let last_0020index: String.UnicodeScalarView.Index? = indices.last
-    var offset_0020cursor1: UInt64 = .arithmeticZero
+    var offset_0020cursor1: UInt64 = UInt64.arithmeticZero
     for index in indices {
       let offset: UInt64 = offset_0020cursor1
       offset_0020cursor1.increment()
@@ -52,7 +52,7 @@ func parse_0020line_0020in_0020_0028_0029_0020from_0020_0028_0029_0020to_0020_00
     var segment: Slice<UnicodeText> = Slice(base: source.code, bounds: start.cursor ..< end)
     while segment.first == (" " as Unicode.Scalar) {
       segment.removeFirst()
-      adjusted_0020offset += .one
+      adjusted_0020offset += UInt64.one
     }
     if segment.isNotEmpty {
       segments.append(Unicode_0020segment(adjusted_0020offset, UnicodeText(segment)))
