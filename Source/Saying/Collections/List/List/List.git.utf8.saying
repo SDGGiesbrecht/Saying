@@ -163,6 +163,7 @@ extension
     test {
      let (• list: list of (truth value)) be (empty: list of (truth value))
      hold (list) without returning
+     ignore (list)
      release (list)
     }
    ]
@@ -449,6 +450,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, replace (index after (beginning of (list)) in (list) skipping bounds check) in (↓ list) with (example: truth value) by unmanaged
+     affect (↓ list)
     }
    ]
    (
@@ -467,6 +469,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, replace (index after (beginning of (list)) in (list) skipping bounds check) in (↓ list) with (example: truth value) by replacement
+     affect (↓ list)
     }
    ]
    (
@@ -485,6 +488,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, insert (example: truth value) at (beginning of (list)) in (↓ list) by unmanaged
+     affect (↓ list)
     }
    ]
    (
@@ -503,6 +507,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, insert (example: truth value) at (beginning of (list)) in (↓ list) by replacement
+     affect (↓ list)
     }
    ]
    (
@@ -521,6 +526,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, append (example: truth value) to (↓ list) by changeable list
+     affect (↓ list)
     }
    ]
    (
@@ -539,6 +545,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, append (example: truth value) to (↓ list) by replacement
+     affect (↓ list)
     }
    ]
    (
@@ -557,6 +564,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, remove (index after (beginning of (list)) in (list) skipping bounds check) from (↓ list) by range
+     affect (↓ list)
     }
    ]
    (
@@ -577,6 +585,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, remove (index after (beginning of (list)) in (list) skipping bounds check) from (↓ list) by replacement
+     affect (↓ list)
     }
    ]
    (
@@ -595,6 +604,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, remove (from (beginning of (list)) to (end of (list))) from (↓ list) by empty replacement
+     affect (↓ list)
     }
    ]
    (
@@ -626,6 +636,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, remove (from (beginning of (list)) to (end of (list))) from (↓ list) by bounds
+     affect (↓ list)
     }
    ]
    (
@@ -782,6 +793,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, replace (from (beginning of (list)) to (end of (list))) in (↓ list) with (insertion example: list of (truth value)) by unmanaged
+     affect (↓ list)
     }
    ]
    (
@@ -813,6 +825,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, replace (from (beginning of (list)) to (end of (list))) in (↓ list) with (insertion example: list of (truth value)) by bounds
+     affect (↓ list)
     }
    ]
    (
@@ -831,6 +844,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, replace (from (beginning of (list)) to (end of (list))) in (↓ list) with (insertion example: list of (truth value)) by replacement
+     affect (↓ list)
     }
    ]
    (
@@ -921,6 +935,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, insert (insertion example: list of (truth value)) at (beginning of (list)) in (↓ list) by replacement
+     affect (↓ list)
     }
    ]
    (
@@ -939,6 +954,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, insert (insertion example: list of (truth value)) at (beginning of (list)) in (↓ list) by list insertion
+     affect (↓ list)
     }
    ]
    (
@@ -956,6 +972,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, append (insertion example: list of (truth value)) to (↓ list) by list insertion
+     affect (↓ list)
     }
    ]
    (
@@ -974,6 +991,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, append (insertion example: list of (truth value)) to (↓ list) by replacement
+     affect (↓ list)
     }
    ]
    (
@@ -992,6 +1010,7 @@ extension
     test {
      let (• list: list of (truth value)) start as (non‐empty example: list of (truth value))
      if most efficient, prepend (insertion example: list of (truth value)) to (↓ list) by list insertion
+     affect (↓ list)
     }
    ]
    (
@@ -1138,6 +1157,8 @@ extension
      let (• list: list of (truth value)) be (non‐empty example: list of (truth value))
      let (• result: list of (truth value)) start as (empty: list of (truth value))
      if most efficient, convert ((from (beginning of (list)) to (end of (list))) in (list)) into list by unmanaged and store in (↓ result)
+     ignore (list)
+     affect (↓ result)
     }
    ]
    (
@@ -1175,6 +1196,8 @@ extension
      let (• list: list of (truth value)) be (non‐empty example: list of (truth value))
      let (• result: list of (truth value)) start as (empty: list of (truth value))
      if most efficient, convert ((from (beginning of (list)) to (end of (list))) in (list)) into list by bounds and store in (↓ result)
+     ignore (list)
+     affect (↓ result)
     }
    ]
    (
