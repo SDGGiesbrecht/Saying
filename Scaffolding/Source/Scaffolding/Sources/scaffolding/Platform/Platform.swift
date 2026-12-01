@@ -618,9 +618,6 @@ extension Platform {
     if let baseName = action.baseName(for: self, referenceLookup: referenceLookup) {
       return String(baseName.baseName)
     }
-    if let implementation = nativeImplementation(of: action) {
-      return String(implementation.expression.textComponents.joined())
-    }
     return nil
   }
 
@@ -1708,6 +1705,7 @@ extension Platform {
     actionTypeParameters: [ParsedTypeReference],
     actionTypeReturn: ParsedTypeReference?,
     rearrangementList: [UnicodeText],
+    native: NativeActionImplementationIntermediate?,
     referenceLookup: [ReferenceDictionary],
     identifierIndex: inout [String: [String: Int]],
     lookupActionOutputName: () -> UnicodeText?,
@@ -1719,63 +1717,71 @@ extension Platform {
     directPass: (inout Int, inout [String], inout [String: [String: Int]]) -> String,
     wrappedNode: (inout Int, inout [String], inout [String: [String: Int]]) -> String
   ) -> String {
-    if actionTypeParameters.count <= 1 {
-      return directPass(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex)
+    if let native = native {
+      if native.expression.parameters.isEmpty {
+        return "{ \(native.expression.textComponents.joined()) }"
+      } else {
+        return String(native.expression.textComponents.joined())
+      }
     } else {
-      if !rearrangementList.isEmpty {
-        let actionOutputName = lookupActionOutputName()
-        let callOrder = lookupCallOrder(actionOutputName)
-        let reordering = expectedPassedActionParameters.map({ parameter in
-          return callOrder.firstIndex(where: { parameter.names.contains($0) })!
-        })
-        let sorted = reordering.sorted()
-        if reordering == sorted {
-          return directPass(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex)
-        } else {
-          let fromParameterTypes = lookupCallParameterTypes(actionOutputName)
-          let from = sorted.map({ index in
-            return numberedParameter(
-              position: index + 1,
-              type: source(
-                for: fromParameterTypes[index],
+      if actionTypeParameters.count <= 1 {
+        return directPass(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex)
+      } else {
+        if !rearrangementList.isEmpty {
+          let actionOutputName = lookupActionOutputName()
+          let callOrder = lookupCallOrder(actionOutputName)
+          let reordering = expectedPassedActionParameters.map({ parameter in
+            return callOrder.firstIndex(where: { parameter.names.contains($0) })!
+          })
+          let sorted = reordering.sorted()
+          if reordering == sorted {
+            return directPass(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex)
+          } else {
+            let fromParameterTypes = lookupCallParameterTypes(actionOutputName)
+            let from = sorted.map({ index in
+              return numberedParameter(
+                position: index + 1,
+                type: source(
+                  for: fromParameterTypes[index],
+                  referenceLookup: referenceLookup,
+                  identifierIndex: &identifierIndex
+                )
+              )
+            }).joined(separator: ", ")
+            let to = reordering.map({ numberedParameter(position: $0 + 1, type: nil) }).joined(separator: ", ")
+            let returnType = actionTypeReturn.map({ thing in
+              return source(
+                for: thing,
                 referenceLookup: referenceLookup,
                 identifierIndex: &identifierIndex
               )
-            )
-          }).joined(separator: ", ")
-          let to = reordering.map({ numberedParameter(position: $0 + 1, type: nil) }).joined(separator: ", ")
-          let returnType = actionTypeReturn.map({ thing in
-            return source(
-              for: thing,
-              referenceLookup: referenceLookup,
-              identifierIndex: &identifierIndex
-            )
-          })
-          if needsFunctionLiteralsExtracted {
-            anonymousCounter += 1
-            let wrapperName = "anonymous_\(anonymousCounter)"
-            extractedAnonymousFunctions.append(
-              wrap(
+            })
+            if needsFunctionLiteralsExtracted {
+              anonymousCounter += 1
+              let wrapperName = "anonymous_\(anonymousCounter)"
+              extractedAnonymousFunctions.append(
+                wrap(
+                  passedFunction: wrappedNode(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex),
+                  rearrangingParametersFrom: from,
+                  to: to,
+                  wrapperName: wrapperName,
+                  returnType: returnType
+                )
+              )
+              return wrapperName
+            } else {
+              return wrap(
                 passedFunction: wrappedNode(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex),
                 rearrangingParametersFrom: from,
                 to: to,
-                wrapperName: wrapperName,
+                wrapperName: nil,
                 returnType: returnType
               )
-            )
-            return wrapperName
-          } else {
-            return wrap(
-              passedFunction: wrappedNode(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex),
-              rearrangingParametersFrom: from,
-              to: to,
-              wrapperName: nil,
-              returnType: returnType
-            )
+            }
           }
+        } else {
+          fatalError("Parameter rearrangement inference based on types has not been implemented yet.")
         }
-      } else {
-        fatalError("Parameter rearrangement inference based on types has not been implemented yet.")
       }
     }
   }
@@ -1885,6 +1891,7 @@ extension Platform {
         actionTypeParameters: assembledActionParameters,
         actionTypeReturn: assembledActionReturn,
         rearrangementList: reference.rearrangedParameters,
+        native: nil,
         referenceLookup: referenceLookup,
         identifierIndex: &identifierIndex,
         lookupActionOutputName: { nil },
@@ -2533,6 +2540,9 @@ extension Platform {
           actionTypeParameters: returnedActionParameters,
           actionTypeReturn: returnedActionReturn,
           rearrangementList: reference.rearrangedParameters,
+          native: action.names.identifier() == bareAction.names.identifier()
+            ? nativeImplementation(of: referencedAction)
+            : nil,
           referenceLookup: referenceLookup,
           identifierIndex: &identifierIndex,
           lookupActionOutputName: {
