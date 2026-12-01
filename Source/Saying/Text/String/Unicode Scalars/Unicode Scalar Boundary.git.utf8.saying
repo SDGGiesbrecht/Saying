@@ -82,6 +82,7 @@ action (file)
   test {
    let (• hasher: hasher) start as (create hasher)
    if most efficient, hash key (example: Unicode scalar boundary) with (↓ hasher) directly
+   affect (↓ hasher)
   }
  ]
  (
@@ -98,6 +99,7 @@ action (file)
   test {
    let (• hasher: hasher) start as (create hasher)
    if most efficient, hash key (example: Unicode scalar boundary) with (↓ hasher) by 8‐bit
+   affect (↓ hasher)
   }
  ]
  (

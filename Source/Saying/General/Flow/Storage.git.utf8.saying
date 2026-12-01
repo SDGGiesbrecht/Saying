@@ -55,4 +55,18 @@ extension
    JavaScript: “” result “”
    Kotlin: “” result “”
    Swift: “¤(5F) = ” result “”
+
+  action (clients)
+   [
+    [
+     English: Registers as a change as far as the compiler is concerned, without actually changing anything.
+    ]
+    [
+     English: This is mostly useful when a real change is occurring out of the compiler’s sight in a way that leads to erroneous warnings. Such warnings can be resolved by providing the compiler with an accompanying change that it can see.
+    ]
+   ]
+   (
+    English: affect (thing: ↓ thing)
+   )
+   {}
  }

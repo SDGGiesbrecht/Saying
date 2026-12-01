@@ -111,6 +111,7 @@ action (file)
   test {
    let (• bits: byte) start as (“0000 0000”: byte)
    clear overflow from (↓ bits)
+   affect (↓ bits)
   }
  ]
  (
@@ -567,6 +568,7 @@ action (file)
   test {
    let (• bits: byte) start as (“0000 0000”: byte)
    if most efficient, shift bits of (↓ bits) right (“0”: natural number), skipping excessive distance check, by integer
+   affect (↓ bits)
   }
  ]
  (

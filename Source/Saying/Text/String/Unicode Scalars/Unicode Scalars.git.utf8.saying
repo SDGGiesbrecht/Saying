@@ -108,9 +108,9 @@ action (file)
 action (file)
  [
   test {
-   let (• scalars: Unicode scalars) be (“ ”: Unicode scalars)
    let (• hasher: hasher) start as (create hasher)
-   if most efficient, hash key (scalars) with (↓ hasher) by 8‐bit encoded
+   if most efficient, hash key (“ ”: Unicode scalars) with (↓ hasher) by 8‐bit encoded
+   affect (↓ hasher)
   }
  ]
  if most efficient, hash key (key: Unicode scalars) with (hasher: ↓ hasher) by 8‐bit encoded
@@ -194,6 +194,7 @@ action (file)
    let (• scalars: Unicode scalars) be (“ ”: Unicode scalars)
    let (• cursor: Unicode scalar boundary) start as (beginning of (scalars))
    if most efficient, advance (↓ cursor) to next in (scalars) skipping bounds check by replacement
+   affect (↓ cursor)
   }
  ]
  (
@@ -211,6 +212,7 @@ action (file)
    let (• scalars: Unicode scalars) be (“ ”: Unicode scalars)
    let (• cursor: Unicode scalar boundary) start as (beginning of (scalars))
    if most efficient, advance (↓ cursor) to next in (scalars) skipping bounds check by 8‐bit encoded
+   affect (↓ cursor)
   }
  ]
  (
@@ -241,6 +243,7 @@ action (file)
    let (• scalars: Unicode scalars) be (“ ”: Unicode scalars)
    let (• cursor: Unicode scalar boundary) start as (end of (scalars))
    if most efficient, backtrack (↓ cursor) to previous in (scalars) skipping bounds check by replacement
+   affect (↓ cursor)
   }
  ]
  (
@@ -258,6 +261,7 @@ action (file)
    let (• scalars: Unicode scalars) be (“ ”: Unicode scalars)
    let (• cursor: Unicode scalar boundary) start as (end of (scalars))
    if most efficient, backtrack (↓ cursor) to previous in (scalars) skipping bounds check by 8‐bit encoded
+   affect (↓ cursor)
   }
  ]
  (
@@ -288,6 +292,8 @@ action (file)
    let (• scalars: Unicode scalars) be (“ ”: Unicode scalars)
    let (• scalar: Unicode scalar) start as (“ ”: Unicode scalar)
    if most efficient, entry at (index after (beginning of (scalars)) in (scalars) skipping bounds check) in (scalars) by 8‐bit, storing in (↓ scalar)
+   ignore (scalars)
+   affect (↓ scalar)
   }
  ]
  (
@@ -418,11 +424,15 @@ action (file)
    let (• scalars: Unicode scalars) be (“ ”: Unicode scalars)
    let (• scalar: Unicode scalar) start as (“ ”: Unicode scalar)
    if most efficient, entry at (index after (beginning of (scalars)) in (scalars) skipping bounds check) in (scalars) by 16‐bit, storing in (↓ scalar)
+   ignore (scalars)
+   affect (↓ scalar)
   }
   test {
    let (• scalars: Unicode scalars) be (“¤(10000)”: Unicode scalars)
    let (• scalar: Unicode scalar) start as (“ ”: Unicode scalar)
    if most efficient, entry at (index after (beginning of (scalars)) in (scalars) skipping bounds check) in (scalars) by 16‐bit, storing in (↓ scalar)
+   ignore (scalars)
+   affect (↓ scalar)
   }
  ]
  (
@@ -756,6 +766,7 @@ action (file)
   test {
    let (• scalars: Unicode scalars) start as (empty: Unicode scalars)
    if most efficient, append (“ ”: Unicode scalar) to (↓ scalars) directly
+   affect (↓ scalars)
   }
  ]
  (
@@ -787,10 +798,12 @@ action (file)
   test {
    let (• scalars: Unicode scalars) start as (empty: Unicode scalars)
    if most efficient, append (“ ”: Unicode scalar) to (↓ scalars) by 16‐bit
+   affect (↓ scalars)
   }
   test {
    let (• scalars: Unicode scalars) start as (empty: Unicode scalars)
    if most efficient, append (“¤(10000)”: Unicode scalar) to (↓ scalars) by 16‐bit
+   affect (↓ scalars)
   }
  ]
  (
@@ -839,6 +852,7 @@ action (file)
   test {
    let (• scalars: Unicode scalars) start as (empty: Unicode scalars)
    if most efficient, append (example: Unicode scalar) to (↓ scalars) by replacement
+   affect (↓ scalars)
   }
  ]
  (
@@ -857,6 +871,7 @@ action (file)
   test {
    let (• scalars: Unicode scalars) start as (empty: Unicode scalars)
    if most efficient, append (example: Unicode scalar) to (↓ scalars) by changeable list
+   affect (↓ scalars)
   }
  ]
  (
@@ -874,6 +889,7 @@ action (file)
   test {
    let (• scalars: Unicode scalars) start as (empty: Unicode scalars)
    if most efficient, append (example: Unicode scalar) to (↓ scalars) by 8‐bit encoded
+   affect (↓ scalars)
   }
  ]
  (
@@ -1064,6 +1080,7 @@ action (file)
   test {
    let (• scalars: Unicode scalars) start as (example: Unicode scalars)
    if most efficient, replace (from (beginning of (scalars)) to (end of (scalars))) in (↓ scalars) with (scalars) by replacement
+   affect (↓ scalars)
   }
  ]
  (
@@ -1080,6 +1097,7 @@ action (file)
   test {
    let (• scalars: Unicode scalars) start as (example: Unicode scalars)
    if most efficient, replace (from (beginning of (scalars)) to (end of (scalars))) in (↓ scalars) with (scalars) by 8‐bit encoded
+   affect (↓ scalars)
   }
  ]
  (
@@ -1398,9 +1416,9 @@ use (clients)
 action (file)
  [
   test {
-   let (• list: list of (Unicode scalars)) be (non‐empty example: list of (Unicode scalars))
    let (• result: Unicode scalars) start as (empty: Unicode scalars)
-   if most efficient, (list) strung together by empty link, storing in (↓ result)
+   if most efficient, (non‐empty example: list of (Unicode scalars)) strung together by empty link, storing in (↓ result)
+   affect (↓ result)
   }
  ]
  (
@@ -1555,6 +1573,8 @@ action (file)
    let (• scalars: Unicode scalars) be (“ ”: Unicode scalars)
    let (• result: optional (slice of (Unicode scalars))) start as (nothing: optional (slice of (Unicode scalars)))
    if most efficient, first match for (scalars) in (scalars) by starting point, storing in (↓ result)
+   ignore (scalars)
+   affect (↓ result)
   }
  ]
  (
