@@ -4,7 +4,7 @@ public struct SpaceSyntax {
   }
 
   public var children: [SyntaxNode] {
-    return []
+    return [] as [SyntaxNode]
   }
 }
 

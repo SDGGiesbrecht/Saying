@@ -6,6 +6,6 @@ public struct ParsedOpeningBracketSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

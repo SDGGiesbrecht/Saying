@@ -4,7 +4,7 @@ public struct OpeningBracketSyntax {
   }
 
   public var children: [SyntaxNode] {
-    return []
+    return [] as [SyntaxNode]
   }
 }
 

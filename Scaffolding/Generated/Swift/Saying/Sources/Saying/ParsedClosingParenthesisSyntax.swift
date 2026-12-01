@@ -6,6 +6,6 @@ public struct ParsedClosingParenthesisSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

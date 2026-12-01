@@ -6,6 +6,6 @@ public struct ParsedSlashSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

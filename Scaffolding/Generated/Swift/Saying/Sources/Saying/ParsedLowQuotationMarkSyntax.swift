@@ -6,6 +6,6 @@ public struct ParsedLowQuotationMarkSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

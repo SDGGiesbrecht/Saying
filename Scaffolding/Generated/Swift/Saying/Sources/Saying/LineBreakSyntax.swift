@@ -4,7 +4,7 @@ public struct LineBreakSyntax {
   }
 
   public var children: [SyntaxNode] {
-    return []
+    return [] as [SyntaxNode]
   }
 }
 

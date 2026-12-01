@@ -4,7 +4,7 @@ public struct ClosingBraceSyntax {
   }
 
   public var children: [SyntaxNode] {
-    return []
+    return [] as [SyntaxNode]
   }
 }
 

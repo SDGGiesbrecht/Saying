@@ -6,6 +6,6 @@ public struct ParsedGreekQuestionMarkSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

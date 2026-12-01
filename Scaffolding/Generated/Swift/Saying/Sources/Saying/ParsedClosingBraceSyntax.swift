@@ -6,6 +6,6 @@ public struct ParsedClosingBraceSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

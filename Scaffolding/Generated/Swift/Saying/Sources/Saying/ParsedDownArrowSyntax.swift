@@ -6,6 +6,6 @@ public struct ParsedDownArrowSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

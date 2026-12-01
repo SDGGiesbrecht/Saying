@@ -6,6 +6,6 @@ public struct ParsedOpeningQuestionMarkSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

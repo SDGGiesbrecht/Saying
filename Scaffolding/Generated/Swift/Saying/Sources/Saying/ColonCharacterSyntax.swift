@@ -4,7 +4,7 @@ public struct ColonCharacterSyntax {
   }
 
   public var children: [SyntaxNode] {
-    return []
+    return [] as [SyntaxNode]
   }
 }
 
