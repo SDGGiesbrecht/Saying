@@ -2540,7 +2540,9 @@ extension Platform {
           actionTypeParameters: returnedActionParameters,
           actionTypeReturn: returnedActionReturn,
           rearrangementList: reference.rearrangedParameters,
-          native: nativeImplementation(of: referencedAction),
+          native: action.names.identifier() == bareAction.names.identifier()
+            ? nativeImplementation(of: referencedAction)
+            : nil,
           referenceLookup: referenceLookup,
           identifierIndex: &identifierIndex,
           lookupActionOutputName: {
