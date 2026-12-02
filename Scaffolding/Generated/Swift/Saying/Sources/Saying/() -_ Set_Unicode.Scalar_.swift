@@ -3,6 +3,6 @@ public func compute(_ compute: () -> Set<Unicode.Scalar>, cachingIn cache: inout
     return cached
   }
   let result: Set<Unicode.Scalar> = compute()
-  cache = result
+  cache = (result as Set<Unicode.Scalar>?)
   return result
 }

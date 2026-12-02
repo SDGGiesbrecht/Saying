@@ -2308,8 +2308,6 @@ extension Platform {
                   if // can escape hierarchy
                     (nativeExpression.textComponents[index].isEmpty
                       || (nativeExpression.textComponents[index...].dropFirst().first?.isEmpty ?? true))
-                    && // not outermost
-                    action.returnValue != nil
                   {
                     result = parenthesizeIfComplex(argument: result)
                   }

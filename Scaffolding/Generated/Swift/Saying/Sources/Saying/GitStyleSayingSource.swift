@@ -10,7 +10,7 @@ public struct GitStyleSayingSource {
   public func parsed() -> SayingSource {
     let code: UnicodeText = self.code
     var beginning_0020of_0020segment: Git_2010style_0020parsing_0020cursor? = nil
-    var segments: [Unicode_0020segment] = [] as [Unicode_0020segment]
+    var segments: [Unicode_0020segment] = ([] as [Unicode_0020segment])
     let indices: UnicodeText.Indices = code.indices
     let last_0020index: String.UnicodeScalarView.Index? = indices.last
     var offset_0020cursor1: UInt64 = UInt64.arithmeticZero
@@ -35,7 +35,7 @@ public struct GitStyleSayingSource {
         }
       } else {
         if beginning_0020of_0020segment == nil {
-          beginning_0020of_0020segment = Git_2010style_0020parsing_0020cursor(index, offset)
+          beginning_0020of_0020segment = (Git_2010style_0020parsing_0020cursor(index, offset) as Git_2010style_0020parsing_0020cursor?)
         }
         if index == last_0020index {
           parse_0020line_0020in_0020_0028_0029_0020from_0020_0028_0029_0020to_0020_0028_0029_0020into_0020_0028_0029_003AGitStyleSayingSource_003A_0028_003Aoptional_0020_0028_0029_003AGit_2010style_0020parsing_0020cursor_003A_0029_003AUnicode_0020scalar_0020boundary_003A_0028_003Alist_0020of_0020_0028_0029_003AUnicode_0020segment_003A_0029_003A(self, &beginning_0020of_0020segment, code.endIndex, &segments)

@@ -1,7 +1,7 @@
 extension [Unicode_0020segment] {
   func entryIndex(afterBoundary boundary: Int) -> Int? {
     if boundary < self.endIndex {
-      return boundary
+      return boundary as Int?
     }
     return nil
   }
@@ -16,7 +16,7 @@ extension [Unicode_0020segment] {
 extension [Unicode_0020segment] {
   func entryIndex(beforeBoundary boundary: Int) -> Int? {
     if boundary > self.startIndex {
-      return self.indexSkippingBoundsCheck(beforeBoundary: boundary)
+      return self.indexSkippingBoundsCheck(beforeBoundary: boundary) as Int?
     }
     return nil
   }

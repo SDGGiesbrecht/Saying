@@ -121,7 +121,7 @@ extension
    optional (thing)
    JavaScript: “” value “”
    Kotlin: “” value “”
-   Swift: “” value “”
+   Swift: “” value “ as ” thing “?”
    {
     ← wrap (value) as (something)
    }
