@@ -53,7 +53,7 @@ public struct UnicodeText {
           while scalar_0020before_0020_0028_0029_0020in_0020_0028_0029_0020is_0020reordrant_003AUnicode_0020scalar_0020boundary_003AUnicodeText_003Aערך_0020אמת(seam_0020start, self) {
             self.formIndex(before: &seam_0020start)
           }
-          let seam_0020overlap: Range<String.UnicodeScalarView.Index> = seam_0020start ..< self.endIndex
+          let seam_0020overlap: Range<String.UnicodeScalarView.Index> = (seam_0020start ..< self.endIndex)
           var seam: String.UnicodeScalarView = String.UnicodeScalarView(Slice(base: self.scalars, bounds: seam_0020overlap))
           self.removeSubrange(seam_0020overlap)
           var seam_0020end: String.UnicodeScalarView.Index = newElements.startIndex
@@ -85,7 +85,7 @@ public struct UnicodeText {
 
   public func boundary(beforeBoundary cursor: String.UnicodeScalarView.Index) -> String.UnicodeScalarView.Index? {
     if cursor > self.startIndex {
-      return self.index(before: cursor)
+      return self.index(before: cursor) as String.UnicodeScalarView.Index?
     }
     return nil
   }
@@ -124,7 +124,7 @@ public struct UnicodeText {
 
   public func entryIndex(afterBoundary boundary: String.UnicodeScalarView.Index) -> String.UnicodeScalarView.Index? {
     if boundary < self.endIndex {
-      return self.indexSkippingBoundsCheck(afterBoundary: boundary)
+      return self.indexSkippingBoundsCheck(afterBoundary: boundary) as String.UnicodeScalarView.Index?
     }
     return nil
   }
@@ -135,7 +135,7 @@ public struct UnicodeText {
 
   public func entryIndex(beforeBoundary boundary: String.UnicodeScalarView.Index) -> String.UnicodeScalarView.Index? {
     if boundary > self.startIndex {
-      return self.indexSkippingBoundsCheck(beforeBoundary: boundary)
+      return self.indexSkippingBoundsCheck(beforeBoundary: boundary) as String.UnicodeScalarView.Index?
     }
     return nil
   }
@@ -147,7 +147,7 @@ public struct UnicodeText {
   public func matches(of pattern: UnicodeText) -> [Slice<UnicodeText>] {
     var cursor: String.UnicodeScalarView.Index = self.startIndex
     let end: String.UnicodeScalarView.Index = self.endIndex
-    var matches: [Slice<UnicodeText>] = [] as [Slice<UnicodeText>]
+    var matches: [Slice<UnicodeText>] = ([] as [Slice<UnicodeText>])
     while let match = (Slice(base: self, bounds: cursor ..< end).firstMatch(of: pattern)) {
       cursor = match.contents.endIndex
       matches.append(match)
@@ -234,7 +234,7 @@ public struct UnicodeText {
         }
         let next_0020segment: Int = segments_0020of_0020whole.index(after: segment_0020of_0020cursor)
         if let next_0020index = segments_0020of_0020whole.entryIndex(afterBoundary: next_0020segment) {
-          cursor = UnicodeSegments.Boundary(next_0020segment, segments_0020of_0020whole[next_0020index].source.startIndex)
+          cursor = UnicodeSegments.Boundary(next_0020segment, segments_0020of_0020whole[next_0020index].source.startIndex as String.UnicodeScalarView.Index?)
         } else {
           cursor = UnicodeSegments.Boundary(next_0020segment, nil)
         }
@@ -269,5 +269,5 @@ func primary_0020match_0020for_0020_0028_0029_0020beginning_0020at_0020_0028_002
     pattern.formIndex(after: &cursor_0020in_0020pattern)
     haystack.formIndex(after: &cursor_0020in_0020haystack)
   }
-  return Slice(base: haystack.base, bounds: beginning ..< cursor_0020in_0020haystack)
+  return Slice(base: haystack.base, bounds: beginning ..< cursor_0020in_0020haystack) as Slice<UnicodeText>?
 }

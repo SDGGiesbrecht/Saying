@@ -1,9 +1,9 @@
 public func compare(_ first: Int, to second: Int) -> Bool? {
   if first < second {
-    return true
+    return true as Bool?
   }
   if first > second {
-    return false
+    return false as Bool?
   }
   return nil
 }

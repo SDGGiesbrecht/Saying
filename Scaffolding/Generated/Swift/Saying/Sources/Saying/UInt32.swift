@@ -1,9 +1,9 @@
 func _0028_0029의_0020자모_003AUnicode_0020scalar_0020numerical_0020value_003AUnicode_0020scalars(_ 글자_0020마디: UInt32) -> String.UnicodeScalarView {
-  let 글자_0020마디의_0020색인: UInt32 = 글자_0020마디 &- 첫_0020글자_0020마디_003AUnicode_0020scalar_0020numerical_0020value()
+  let 글자_0020마디의_0020색인: UInt32 = (글자_0020마디 &- 첫_0020글자_0020마디_003AUnicode_0020scalar_0020numerical_0020value())
   var 자모: String.UnicodeScalarView = "".unicodeScalars
   자모.append(Unicode.Scalar(skippingValidityCheck: 첫_0020초성_003AUnicode_0020scalar_0020numerical_0020value() &+ (글자_0020마디의_0020색인 / 최종_0020쌍의_0020수_003AUnicode_0020scalar_0020numerical_0020value())))
   자모.append(Unicode.Scalar(skippingValidityCheck: 첫_0020중성_003AUnicode_0020scalar_0020numerical_0020value() &+ ((글자_0020마디의_0020색인 % 최종_0020쌍의_0020수_003AUnicode_0020scalar_0020numerical_0020value()) / 종성의_0020개수_0020및_0020없음_003AUnicode_0020scalar_0020numerical_0020value())))
-  let 종성의_0020색인: UInt32 = 글자_0020마디의_0020색인 % 종성의_0020개수_0020및_0020없음_003AUnicode_0020scalar_0020numerical_0020value()
+  let 종성의_0020색인: UInt32 = (글자_0020마디의_0020색인 % 종성의_0020개수_0020및_0020없음_003AUnicode_0020scalar_0020numerical_0020value())
   if 종성의_0020색인 > 0x0 {
     자모.append(Unicode.Scalar(skippingValidityCheck: 첫_0020종성_0020직전_003AUnicode_0020scalar_0020numerical_0020value() &+ 종성의_0020색인))
   }

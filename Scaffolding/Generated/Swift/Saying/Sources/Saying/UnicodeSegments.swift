@@ -26,9 +26,9 @@ public struct UnicodeSegments {
         if next_0020segment_0020cursor == segment_0020list.endIndex {
           return UnicodeSegments.Boundary(next_0020segment_0020cursor, nil)
         }
-        return UnicodeSegments.Boundary(next_0020segment_0020cursor, segment_0020list[next_0020segment_0020cursor].source.startIndex)
+        return UnicodeSegments.Boundary(next_0020segment_0020cursor, segment_0020list[next_0020segment_0020cursor].source.startIndex as String.UnicodeScalarView.Index?)
       }
-      return UnicodeSegments.Boundary(segment_0020cursor, next_0020scalar)
+      return UnicodeSegments.Boundary(segment_0020cursor, next_0020scalar as String.UnicodeScalarView.Index?)
     }
     fatalError()
   }
@@ -87,7 +87,7 @@ public struct UnicodeSegments {
     let segment_0020list: [Unicode_0020segment] = self.segments
     let segment_0020cursor: Int = segment_0020list.startIndex
     if let first_0020segment = segment_0020list.first {
-      return UnicodeSegments.Boundary(segment_0020cursor, first_0020segment.source.startIndex)
+      return UnicodeSegments.Boundary(segment_0020cursor, first_0020segment.source.startIndex as String.UnicodeScalarView.Index?)
     }
     return UnicodeSegments.Boundary(segment_0020cursor, nil)
   }

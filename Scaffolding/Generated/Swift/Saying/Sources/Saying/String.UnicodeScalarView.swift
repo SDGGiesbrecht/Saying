@@ -114,7 +114,7 @@ extension String.UnicodeScalarView {
 extension String.UnicodeScalarView {
   public func entryIndex(beforeBoundary boundary: String.UnicodeScalarView.Index) -> String.UnicodeScalarView.Index? {
     if boundary > self.startIndex {
-      return self.indexSkippingBoundsCheck(beforeBoundary: boundary)
+      return self.indexSkippingBoundsCheck(beforeBoundary: boundary) as String.UnicodeScalarView.Index?
     }
     return nil
   }
