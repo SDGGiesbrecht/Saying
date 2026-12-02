@@ -6,6 +6,6 @@ public struct ParsedClosingExclamationMarkSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

@@ -6,6 +6,6 @@ public struct ParsedLeftArrowSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

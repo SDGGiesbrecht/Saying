@@ -4,7 +4,7 @@ public struct ClosingParenthesisSyntax {
   }
 
   public var children: [SyntaxNode] {
-    return []
+    return [] as [SyntaxNode]
   }
 }
 

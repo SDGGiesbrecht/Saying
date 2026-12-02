@@ -4,7 +4,7 @@ public struct SixesQuotationMarkSyntax {
   }
 
   public var children: [SyntaxNode] {
-    return []
+    return [] as [SyntaxNode]
   }
 }
 

@@ -6,6 +6,6 @@ public struct ParsedColonCharacterSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

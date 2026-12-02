@@ -6,6 +6,6 @@ public struct ParsedLineBreakSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

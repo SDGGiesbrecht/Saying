@@ -4,7 +4,7 @@ public struct OpeningQuestionMarkSyntax {
   }
 
   public var children: [SyntaxNode] {
-    return []
+    return [] as [SyntaxNode]
   }
 }
 

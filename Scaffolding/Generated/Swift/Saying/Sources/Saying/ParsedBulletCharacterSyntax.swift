@@ -6,6 +6,6 @@ public struct ParsedBulletCharacterSyntax {
   }
 
   public var children: [ParsedSyntaxNode] {
-    return []
+    return [] as [ParsedSyntaxNode]
   }
 }

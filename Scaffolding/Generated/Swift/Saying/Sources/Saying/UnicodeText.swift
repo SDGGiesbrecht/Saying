@@ -147,7 +147,7 @@ public struct UnicodeText {
   public func matches(of pattern: UnicodeText) -> [Slice<UnicodeText>] {
     var cursor: String.UnicodeScalarView.Index = self.startIndex
     let end: String.UnicodeScalarView.Index = self.endIndex
-    var matches: [Slice<UnicodeText>] = []
+    var matches: [Slice<UnicodeText>] = [] as [Slice<UnicodeText>]
     while let match = (Slice(base: self, bounds: cursor ..< end).firstMatch(of: pattern)) {
       cursor = match.contents.endIndex
       matches.append(match)

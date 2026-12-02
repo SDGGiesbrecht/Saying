@@ -4,7 +4,7 @@ public struct BulletCharacterSyntax {
   }
 
   public var children: [SyntaxNode] {
-    return []
+    return [] as [SyntaxNode]
   }
 }
 

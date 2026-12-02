@@ -4,7 +4,7 @@ public struct OpeningExclamationMarkSyntax {
   }
 
   public var children: [SyntaxNode] {
-    return []
+    return [] as [SyntaxNode]
   }
 }
 

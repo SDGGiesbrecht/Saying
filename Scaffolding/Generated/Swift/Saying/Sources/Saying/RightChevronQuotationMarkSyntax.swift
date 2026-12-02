@@ -4,7 +4,7 @@ public struct RightChevronQuotationMarkSyntax {
   }
 
   public var children: [SyntaxNode] {
-    return []
+    return [] as [SyntaxNode]
   }
 }
 
