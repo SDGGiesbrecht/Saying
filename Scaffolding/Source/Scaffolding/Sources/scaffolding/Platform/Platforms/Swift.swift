@@ -199,9 +199,9 @@ enum Swift: Platform {
   }
   static func literal(byte: String) -> String {
     if byte.unicodeScalars.count == 2 {
-      return "0x\(byte)"
+      return "0x\(byte) as UInt8"
     } else {
-      return "0b\(byte.replacingOccurrences(of: " ", with: "_"))"
+      return "0b\(byte.replacingOccurrences(of: " ", with: "_")) as UInt8"
     }
   }
   static func literal(unicodeScalarNumericalValue: String) -> String {
