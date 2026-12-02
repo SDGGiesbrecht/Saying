@@ -174,7 +174,28 @@ enum Swift: Platform {
     return "\u{22}\(contents)\u{22} as Unicode.Scalar"
   }
   static func literal(number: String, typeNames: Set<UnicodeText>) -> String {
-    return number.replacingOccurrences(of: "−", with: "-")
+    let value = number.replacingOccurrences(of: "−", with: "-")
+    let type: String?
+    if typeNames.contains(LiteralIntermediate.naturalNumberName) {
+      type = "UInt64"
+    } else if typeNames.contains(LiteralIntermediate.integerName) {
+      type = "Int64"
+    } else if typeNames.contains(LiteralIntermediate.platformFixedWidthNaturalNumberName) {
+      type = "UInt"
+    } else if typeNames.contains(LiteralIntermediate.platformFixedWidthIntegerName) {
+      type = nil // Int
+    } else if typeNames.contains(LiteralIntermediate.eightBitNaturalNumberName) {
+      type = "UInt8"
+    } else if typeNames.contains(LiteralIntermediate.memoryOffsetName) {
+      type = nil // Int
+    } else {
+      fatalError("Unknown number literal type: \(typeNames)")
+    }
+    if let type = type {
+      return "\(value) as \(type)"
+    } else {
+      return value
+    }
   }
   static func literal(byte: String) -> String {
     if byte.unicodeScalars.count == 2 {
