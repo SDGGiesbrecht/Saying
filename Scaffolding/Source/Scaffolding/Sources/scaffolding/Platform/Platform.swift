@@ -2301,8 +2301,8 @@ extension Platform {
                     delayUntilCleanUp: true,
                     cleanUpCode: &cleanUpCode
                   )
-                  if parameter.parenthesizeClosures,
-                     result.contains("{") {
+                  if parameter.parenthesizeBraces,
+                    result.contains(where: { $0 == "{" || $0 == "}" }) {
                     result = "(\(result))"
                   }
                   if // can escape hierarchy

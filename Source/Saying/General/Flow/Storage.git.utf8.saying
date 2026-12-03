@@ -52,7 +52,7 @@ extension
    )
    C: “(void)” result “”
    C♯: “¤(5F) = ” result “”
-   JavaScript: “” result “”
+   JavaScript: “” (result), parenthesizing braces “”
    Kotlin: “” result “”
    Swift: “¤(5F) = ” result “”
 
