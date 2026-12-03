@@ -116,19 +116,12 @@ enum Kotlin: Platform {
   }
   static func literal(byte: String) -> String {
     let base: String
-    var needsWraparound: Bool = false
     if byte.unicodeScalars.count == 2 {
       base = "0x\(byte)"
-      if byte.unicodeScalars.first!.value >= ("8" as Unicode.Scalar).value {
-        needsWraparound = true
-      }
     } else {
       base = "0b\(byte.replacingOccurrences(of: " ", with: "_"))"
-      if byte.unicodeScalars.first == "1" {
-        needsWraparound = true
-      }
     }
-    return needsWraparound ? "\(base).toByte()" : base
+    return "\(base).toByte()"
   }
   static func literal(unicodeScalarNumericalValue: String) -> String {
     return "0x\(unicodeScalarNumericalValue)"
