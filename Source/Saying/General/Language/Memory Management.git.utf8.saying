@@ -37,9 +37,11 @@ thing (unit)
    “stdlib”
   ) {
    “typedef struct reference¤(5F)tracker {¤(A)int tracked¤(5F)references;¤(A)int all¤(5F)references;¤(A)} reference¤(5F)tracker;”
-   “reference¤(5F)tracker¤(2A) hold¤(5F)reference¤(5F)tracker(reference¤(5F)tracker¤(2A) tracker)¤(A){¤(A)tracker¤(2D)>tracked¤(5F)references += 1;¤(A)tracker¤(2D)>all¤(5F)references += 1;¤(A)return tracker;¤(A)}”
-   “void release¤(5F)reference¤(5F)tracker(reference¤(5F)tracker¤(2A) tracker)¤(A){¤(A)tracker¤(2D)>tracked¤(5F)references ¤(2D)= 1;¤(A)tracker¤(2D)>all¤(5F)references ¤(2D)= 1;¤(A)if (tracker¤(2D)>all¤(5F)references == 0)¤(A){¤(A)free(tracker);¤(A)}¤(A)}”
+   “reference¤(5F)tracker¤(2A) hold¤(5F)reference¤(5F)tracker(reference¤(5F)tracker¤(2A) tracker);”
+   “void release¤(5F)reference¤(5F)tracker(reference¤(5F)tracker¤(2A) tracker);”
    “reference¤(5F)tracker¤(2A) copy¤(5F)reference¤(5F)tracker(reference¤(5F)tracker¤(2A) tracker)¤(A){¤(A)reference¤(5F)tracker¤(2A) copy = malloc(sizeof(reference¤(5F)tracker));¤(A)if (!copy)¤(A){¤(A)err(EXIT¤(5F)FAILURE, ¤(22)malloc¤(22));¤(A)}¤(A)¤(2A)copy = (reference¤(5F)tracker) {1, 1};¤(A)return copy;¤(A)}”
+   “reference¤(5F)tracker¤(2A) create¤(5F)reference¤(5F)tracker();”
+   “reference¤(5F)tracker¤(2A) restart¤(5F)reference¤(5F)tracker(reference¤(5F)tracker¤(2A) tracker);”
   }
  {
  }
@@ -92,14 +94,14 @@ action (unit)
  (
   English: hold (tracker: reference tracker)
  )
- C: “hold¤(5F)reference¤(5F)tracker(” tracker “)”
+ C: “hold¤(5F)reference¤(5F)tracker(” tracker “)” {“reference¤(5F)tracker¤(2A) hold¤(5F)reference¤(5F)tracker(reference¤(5F)tracker¤(2A) tracker)¤(A){¤(A)tracker¤(2D)>tracked¤(5F)references += 1;¤(A)tracker¤(2D)>all¤(5F)references += 1;¤(A)return tracker;¤(A)}”}
  {}
 
 action (unit)
  (
   English: release (tracker: reference tracker)
  )
- C: “release¤(5F)reference¤(5F)tracker(” tracker “)”
+ C: “release¤(5F)reference¤(5F)tracker(” tracker “)” {“void release¤(5F)reference¤(5F)tracker(reference¤(5F)tracker¤(2A) tracker)¤(A){¤(A)tracker¤(2D)>tracked¤(5F)references ¤(2D)= 1;¤(A)tracker¤(2D)>all¤(5F)references ¤(2D)= 1;¤(A)if (tracker¤(2D)>all¤(5F)references == 0)¤(A){¤(A)free(tracker);¤(A)}¤(A)}”}
  {}
 
 action (unit)
