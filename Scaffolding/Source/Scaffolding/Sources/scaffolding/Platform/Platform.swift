@@ -2296,7 +2296,8 @@ extension Platform {
                     result.contains(where: { $0 == "{" || $0 == "}" }) {
                     result = "(\(result))"
                   }
-                  if // can escape hierarchy
+                  if parameter.parenthesizeComplex
+                    || // can escape hierarchy
                     (nativeExpression.textComponents[index].isEmpty
                       || (nativeExpression.textComponents[index...].dropFirst().first?.isEmpty ?? true))
                   {

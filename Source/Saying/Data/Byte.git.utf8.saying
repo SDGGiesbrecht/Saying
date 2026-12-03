@@ -101,7 +101,7 @@ action (file)
  )
  byte
  C: “(unsigned char)” number “”
- C♯: “unchecked((byte)” number “)”
+ C♯: “unchecked((byte)” (number), parenthesizing complex “)”
  JavaScript: “” number “”
  Kotlin: “” number “.toByte()”
  Swift: “UInt8(truncatingIfNeeded: ” number “)”
