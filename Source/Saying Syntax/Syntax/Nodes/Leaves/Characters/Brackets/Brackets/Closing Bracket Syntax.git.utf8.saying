@@ -12,7 +12,7 @@ thing (clients)
 action (clients)
  (
   English: closing bracket scalar
-  C: closing‐brace‐scalar
+  C: closing‐bracket‐scalar
   Swift: var ClosingBracketSyntax.scalar
  )
  Unicode scalar
