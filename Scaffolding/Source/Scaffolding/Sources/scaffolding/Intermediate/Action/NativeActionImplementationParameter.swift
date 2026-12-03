@@ -14,7 +14,7 @@ struct NativeActionImplementationParameter {
   var inlined: Bool
   var sanitizedForIdentifier: Bool
   var remainderOfScope: Bool
-  var parenthesizeClosures: Bool
+  var parenthesizeBraces: Bool
 }
 
 extension NativeActionImplementationParameter {
@@ -39,7 +39,7 @@ extension NativeActionImplementationParameter {
     self.inlined = false
     self.sanitizedForIdentifier = false
     self.remainderOfScope = false
-    self.parenthesizeClosures = false
+    self.parenthesizeBraces = false
   }
 
   static func construct(
@@ -60,7 +60,7 @@ extension NativeActionImplementationParameter {
     var inlined = false
     var sanitizedForIdentifier = false
     var remainderOfScope = false
-    var parenthesizeClosures = false
+    var parenthesizeBraces = false
     switch parameter {
     case .simple(let simple):
       name = simple.identifierText()
@@ -83,9 +83,11 @@ extension NativeActionImplementationParameter {
         held = true
       case "() inlined":
         inlined = true
-      case "() inlined, parenthesizing closures":
+      case "() inlined, parenthesizing braces":
         inlined = true
-        parenthesizeClosures = true
+        parenthesizeBraces = true
+      case "(), parenthesizing braces":
+        parenthesizeBraces = true
       case "() sanitized for identifier":
         sanitizedForIdentifier = true
       case "remainder of ()":
@@ -113,7 +115,7 @@ extension NativeActionImplementationParameter {
         inlined: inlined,
         sanitizedForIdentifier: sanitizedForIdentifier,
         remainderOfScope: remainderOfScope,
-        parenthesizeClosures: parenthesizeClosures
+        parenthesizeBraces: parenthesizeBraces
       )
     )
   }
@@ -137,7 +139,7 @@ extension NativeActionImplementationParameter {
       inlined: inlined,
       sanitizedForIdentifier: sanitizedForIdentifier,
       remainderOfScope: remainderOfScope,
-      parenthesizeClosures: parenthesizeClosures
+      parenthesizeBraces: parenthesizeBraces
     )
   }
 }
