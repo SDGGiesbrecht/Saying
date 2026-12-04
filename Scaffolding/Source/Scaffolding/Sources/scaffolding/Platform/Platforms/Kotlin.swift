@@ -533,7 +533,16 @@ enum Kotlin: Platform {
     return "{ \(fromOutside) -> \(passedFunction)(\(forFurtherIn)) }"
   }
 
-  static let staticEvaluations: [String : String] = [:]
+  static let staticEvaluations: [String : String] = [
+    // These should be handled at the intermediate stage, but compile‐time evaluation is not available yet.
+    // Until then, these replacements are required in order to evade compiler warnings.
+    "null != null": "false",
+    "null == null": "true",
+    "null != true": "true",
+    "null == true": "false",
+    "true != null": "true",
+    "true == null": "false",
+  ]
   static let staticEvaluationEliminationPrefixes: [String] = []
 
   static var fileSettings: String? {
