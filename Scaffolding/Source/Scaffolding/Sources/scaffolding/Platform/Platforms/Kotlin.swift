@@ -344,7 +344,7 @@ enum Kotlin: Platform {
   static func prepareReference(to argument: String, type: String, update: Bool) -> String? {
     let keyword = update ? "" : "var "
     let name = sanitize(identifier: UnicodeText(argument), leading: true, entire: false)
-    return "\(keyword)\(name)Reference: MutableList<\(type)> = mutableListOf(\(argument))"
+    return "\(keyword)\(name)Reference = mutableListOf<\(type)>(\(argument))"
   }
   static func passReference(to argument: String, forwarding: Bool, isAddressee: Bool) -> String {
     if forwarding {
