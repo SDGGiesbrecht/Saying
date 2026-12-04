@@ -181,6 +181,7 @@ protocol Platform {
     returnType: String?
   ) -> String
   static var staticEvaluations: [String: String] { get }
+  static var staticEvaluationEliminationPrefixes: [String] { get }
 
   // Imports
   static var fileSettings: String? { get }
@@ -3290,37 +3291,38 @@ extension Platform {
       }
       var nestedEarlyReturnOpportunity = false
       var remainingExtractedArgumentsForReferenceCounting = extractedForReferenceCounting.unused
-      entry.append(
-        contentsOf: self.statement(
-          expression: call(
-            to: action,
-            expectedPassedActionParameters: nil,
-            context: context,
-            localLookup: localLookup,
-            referenceLookup: referenceLookup,
-            isNativeArgument: false,
-            extractedCoverageRegistrations: &extractedCoverageRegistrations,
-            earlyReturnOpportunity: &nestedEarlyReturnOpportunity,
-            coverageIndex: coverageIndex,
-            clashAvoidanceCounter: &clashAvoidanceCounter,
-            anonymousCounter: &anonymousCounter,
-            extractedArgumentsForReferenceUnpacking: &remainingExtractedArgumentsForReferenceUnpacking,
-            extractedArgumentsForReferenceCounting: &remainingExtractedArgumentsForReferenceCounting,
-            extractedAnonymousFunctions: &extractedAnonymousFunctions,
-            alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
-            isThrough: false,
-            isDirectReturn: statement.isReturn,
-            cleanUpCode: &cleanUpCode,
-            inlineClosure: false,
-            inliningLevel: inliningLevel,
-            inliningArguments: inliningArguments,
-            normalizeNextNestedLiteral: false,
-            mode: mode,
-            identifierIndex: &identifierIndex,
-            captures: &captures
-          ) + closingParenthesis
-        )
+      let mainStatementSource = self.statement(
+        expression: call(
+          to: action,
+          expectedPassedActionParameters: nil,
+          context: context,
+          localLookup: localLookup,
+          referenceLookup: referenceLookup,
+          isNativeArgument: false,
+          extractedCoverageRegistrations: &extractedCoverageRegistrations,
+          earlyReturnOpportunity: &nestedEarlyReturnOpportunity,
+          coverageIndex: coverageIndex,
+          clashAvoidanceCounter: &clashAvoidanceCounter,
+          anonymousCounter: &anonymousCounter,
+          extractedArgumentsForReferenceUnpacking: &remainingExtractedArgumentsForReferenceUnpacking,
+          extractedArgumentsForReferenceCounting: &remainingExtractedArgumentsForReferenceCounting,
+          extractedAnonymousFunctions: &extractedAnonymousFunctions,
+          alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
+          isThrough: false,
+          isDirectReturn: statement.isReturn,
+          cleanUpCode: &cleanUpCode,
+          inlineClosure: false,
+          inliningLevel: inliningLevel,
+          inliningArguments: inliningArguments,
+          normalizeNextNestedLiteral: false,
+          mode: mode,
+          identifierIndex: &identifierIndex,
+          captures: &captures
+        ) + closingParenthesis
       )
+      if staticEvaluationEliminationPrefixes.allSatisfy({ !mainStatementSource.starts(with: $0) }) {
+        entry.append(contentsOf: mainStatementSource)
+      }
       if !extractedCoverageRegistrations.isEmpty {
         entry = extractedCoverageRegistrations.joined(separator: "\n").appending("\n") + entry
       }

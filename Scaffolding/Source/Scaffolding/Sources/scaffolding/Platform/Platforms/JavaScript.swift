@@ -432,6 +432,7 @@ enum JavaScript: Platform {
   }
 
   static let staticEvaluations: [String : String] = [:]
+  static let staticEvaluationEliminationPrefixes: [String] = []
 
   static var fileSettings: String? {
     return nil

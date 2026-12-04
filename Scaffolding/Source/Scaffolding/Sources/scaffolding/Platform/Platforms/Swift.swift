@@ -678,6 +678,7 @@ enum Swift: Platform {
     "true != nil": "true",
     "true == nil": "false",
   ]
+  static let staticEvaluationEliminationPrefixes: [String] = []
 
   static var fileSettings: String? {
     return nil

@@ -636,6 +636,11 @@ enum CSharp: Platform {
   }
 
   static let staticEvaluations: [String : String] = [:]
+  static let staticEvaluationEliminationPrefixes: [String] = [
+    // These should be handled at the intermediate stage, but compile‐time evaluation is not available yet.
+    // Until then, these replacements are required in order to evade compiler warnings.
+    "if (false) {",
+  ]
 
   static var fileSettings: String? {
     return "using static Global;"
