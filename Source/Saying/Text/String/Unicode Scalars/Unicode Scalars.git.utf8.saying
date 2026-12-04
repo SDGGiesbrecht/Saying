@@ -212,6 +212,7 @@ action (file)
    let (• scalars: Unicode scalars) be (“ ”: Unicode scalars)
    let (• cursor: Unicode scalar boundary) start as (beginning of (scalars))
    if most efficient, advance (↓ cursor) to next in (scalars) skipping bounds check by 8‐bit encoded
+   ignore (scalars)
    affect (↓ cursor)
   }
  ]
@@ -363,6 +364,7 @@ action (file)
   test {
    let (• scalars: Unicode scalars) be (“”: Unicode scalars)
    ignore (if possible, (index after (beginning of (scalars)) in (scalars) skipping bounds check) offset by (“0”: platform fixed‐width integer) 16‐bit units, skipping bounds check)
+   ignore (scalars)
   }
  ]
  (
@@ -1595,6 +1597,7 @@ action (file)
    let (• scalars: Unicode scalars) be (“ ”: Unicode scalars)
    let (• result: optional (slice of (Unicode scalars))) start as (nothing: optional (slice of (Unicode scalars)))
    if most efficient, first match for (scalars) in (scalars) by default method, storing in (↓ result)
+   ignore (scalars)
   }
  ]
  (
