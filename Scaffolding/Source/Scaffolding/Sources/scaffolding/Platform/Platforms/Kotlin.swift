@@ -106,29 +106,52 @@ enum Kotlin: Platform {
     return "0x\(String(scalar.value, radix: 16, uppercase: true))"
   }
   static func literal(number: String, typeNames: Set<UnicodeText>) -> String {
-    var result = number.replacingOccurrences(of: "−", with: "-")
-    if typeNames.contains(LiteralIntermediate.naturalNumberName)
-      || typeNames.contains(LiteralIntermediate.platformFixedWidthNaturalNumberName)
-      || typeNames.contains(LiteralIntermediate.eightBitNaturalNumberName) {
-      result.append("u")
+    var value = number.replacingOccurrences(of: "−", with: "-")
+    let signSuffix: String
+    let lengthSuffix: String
+    let type: String?
+    if typeNames.contains(LiteralIntermediate.naturalNumberName) {
+      signSuffix = "u"
+      lengthSuffix = "L"
+      type = nil
+    } else if typeNames.contains(LiteralIntermediate.integerName) {
+      signSuffix = ""
+      lengthSuffix = "L"
+      type = nil
+    } else if typeNames.contains(LiteralIntermediate.platformFixedWidthNaturalNumberName) {
+      signSuffix = "u"
+      lengthSuffix = ""
+      type = nil
+    } else if typeNames.contains(LiteralIntermediate.platformFixedWidthIntegerName) {
+      signSuffix = ""
+      lengthSuffix = ""
+      type = nil
+    } else if typeNames.contains(LiteralIntermediate.eightBitNaturalNumberName) {
+      signSuffix = "u"
+      lengthSuffix = ""
+      type = "UByte"
+    } else if typeNames.contains(LiteralIntermediate.memoryOffsetName) {
+      signSuffix = ""
+      lengthSuffix = ""
+      type = nil // Int
+    } else {
+      fatalError("Unknown number literal type: \(typeNames)")
     }
-    return result
+    let literal = "\(value)\(signSuffix)\(lengthSuffix)"
+    if let type = type {
+      return "\(value).to\(type)()"
+    } else {
+      return literal
+    }
   }
   static func literal(byte: String) -> String {
     let base: String
-    var needsWraparound: Bool = false
     if byte.unicodeScalars.count == 2 {
       base = "0x\(byte)"
-      if byte.unicodeScalars.first!.value >= ("8" as Unicode.Scalar).value {
-        needsWraparound = true
-      }
     } else {
       base = "0b\(byte.replacingOccurrences(of: " ", with: "_"))"
-      if byte.unicodeScalars.first == "1" {
-        needsWraparound = true
-      }
     }
-    return needsWraparound ? "\(base).toByte()" : base
+    return "\(base).toByte()"
   }
   static func literal(unicodeScalarNumericalValue: String) -> String {
     return "0x\(unicodeScalarNumericalValue)"
@@ -348,10 +371,10 @@ enum Kotlin: Platform {
   static var needsReferencePreparation: Bool {
     return true
   }
-  static func prepareReference(to argument: String, update: Bool) -> String? {
+  static func prepareReference(to argument: String, type: String, update: Bool) -> String? {
     let keyword = update ? "" : "var "
     let name = sanitize(identifier: UnicodeText(argument), leading: true, entire: false)
-    return "\(keyword)\(name)Reference = mutableListOf(\(argument))"
+    return "\(keyword)\(name)Reference = mutableListOf<\(type)>(\(argument))"
   }
   static func passReference(to argument: String, forwarding: Bool, isAddressee: Bool) -> String {
     if forwarding {
@@ -466,7 +489,7 @@ enum Kotlin: Platform {
       "}",
     ])
     return UniqueDeclaration(
-      full: result.joined(separator: "\n"),
+      full: (extractedDeclarations + result).joined(separator: "\n"),
       uniquenessDefinition: result.joined(separator: "\n")
     )
   }
@@ -510,7 +533,17 @@ enum Kotlin: Platform {
     return "{ \(fromOutside) -> \(passedFunction)(\(forFurtherIn)) }"
   }
 
-  static let staticEvaluations: [String : String] = [:]
+  static let staticEvaluations: [String : String] = [
+    // These should be handled at the intermediate stage, but compile‐time evaluation is not available yet.
+    // Until then, these replacements are required in order to evade compiler warnings.
+    "null != null": "false",
+    "null == null": "true",
+    "null != true": "true",
+    "null == true": "false",
+    "true != null": "true",
+    "true == null": "false",
+  ]
+  static let staticEvaluationEliminationPrefixes: [String] = []
 
   static var fileSettings: String? {
     return nil

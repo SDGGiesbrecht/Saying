@@ -101,7 +101,7 @@ action (file)
  )
  byte
  C: “(unsigned char)” number “”
- C♯: “unchecked((byte)” number “)”
+ C♯: “unchecked((byte)” (number), parenthesizing complex “)”
  JavaScript: “” number “”
  Kotlin: “” number “.toByte()”
  Swift: “UInt8(truncatingIfNeeded: ” number “)”
@@ -537,6 +537,7 @@ action (file)
   test {
    let (• bits: byte) start as (“0000 0000”: byte)
    if most efficient, shift bits of (↓ bits) right (“0”: natural number), skipping excessive distance check, by binary representation
+   ignore (bits)
   }
  ]
  (

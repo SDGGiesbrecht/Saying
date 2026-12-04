@@ -26,7 +26,7 @@ extension
      )
      thing
      JavaScript: “” value “”/“let ” unique (resolved optional) “ = ” enumeration “; if (” unique (resolved optional) “ !== null) { const ” value “ = ” unique (resolved optional) “; {” consequence “}}”/“” enumeration “ !== null”
-     Kotlin: “” value “”/“val ” unique (resolved optional) “ = ” enumeration “; if (” unique (resolved optional) “ != null) { val ” value “ = ” unique (resolved optional) “;” consequence “}”/“” enumeration “ != null”
+     Kotlin: “” value “”/“val ” unique (resolved optional) “: ” thing “? = ” enumeration “; if (” unique (resolved optional) “ != null) { val ” value “ = ” unique (resolved optional) “;” consequence “}”/“” enumeration “ != null”
      Swift: “” value “ as ” thing “?”/“if let ” value “ = ” enumeration “ {” consequence “}”/“” enumeration “ != nil”
 
     case

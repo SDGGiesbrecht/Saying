@@ -123,7 +123,7 @@ protocol Platform {
   static func constructorSetter(name: String) -> String
   static func localStorage(named name: String, ofType type: String, containing contents: String) -> String
   static var needsReferencePreparation: Bool { get }
-  static func prepareReference(to argument: String, update: Bool) -> String?
+  static func prepareReference(to argument: String, type: String, update: Bool) -> String?
   static func passReference(to argument: String, forwarding: Bool, isAddressee: Bool) -> String
   static func unpackReference(to argument: String) -> String?
   static func dereference(throughParameter: String, forwarding: Bool) -> String
@@ -181,6 +181,7 @@ protocol Platform {
     returnType: String?
   ) -> String
   static var staticEvaluations: [String: String] { get }
+  static var staticEvaluationEliminationPrefixes: [String] { get }
 
   // Imports
   static var fileSettings: String? { get }
@@ -825,6 +826,7 @@ extension Platform {
     mode: CompilationMode,
     identifierIndex: inout [String: [String: Int]],
     relocatedActions: inout Set<String>,
+    alreadyHandledPassableWrappers: inout Set<String>,
     alreadyHandledNativeRequirements: inout Set<String>,
     coverageIndex: [UnicodeText: Int],
     anonymousCounter: inout Int,
@@ -962,6 +964,7 @@ extension Platform {
           identifierIndex: &identifierIndex,
           isAbsorbedMember: true,
           hasBeenRelocated: false,
+          alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
           alreadyHandledNativeRequirements: &alreadyHandledNativeRequirements,
           coverageIndex: coverageIndex,
           anonymousCounter: &anonymousCounter
@@ -1379,6 +1382,7 @@ extension Platform {
     extractedArgumentsForReferenceCounting: inout [String],
     isArgumentExtraction: Bool,
     extractedAnonymousFunctions: inout [String],
+    alreadyHandledPassableWrappers: inout Set<String>,
     isDirectReturn: Bool,
     cleanUpCode: inout String,
     inliningLevel: Int,
@@ -1404,6 +1408,7 @@ extension Platform {
         extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
         extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
         extractedAnonymousFunctions: &extractedAnonymousFunctions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         isThrough: false,
         isDirectReturn: isDirectReturn,
         cleanUpCode: &cleanUpCode,
@@ -1446,6 +1451,7 @@ extension Platform {
     extractedArgumentsForReferenceUnpacking: inout [String],
     extractedArgumentsForReferenceCounting: inout [String],
     extractedAnonymousFunctions: inout [String],
+    alreadyHandledPassableWrappers: inout Set<String>,
     cleanUpCode: inout String,
     inliningLevel: Int,
     inliningArguments: [UnicodeText: (argument: String, stillNeedsDereferencingIfNativeArgument: Bool, executionType: TypeReference?, executionArgument: String?)],
@@ -1472,6 +1478,7 @@ extension Platform {
           extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
           extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
           extractedAnonymousFunctions: &extractedAnonymousFunctions,
+          alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
           isThrough: false,
           isDirectReturn: false,
           cleanUpCode: &cleanUpCode,
@@ -1558,6 +1565,7 @@ extension Platform {
     clashAvoidanceCounter: inout Int,
     anonymousCounter: inout Int,
     extractedAnonymousFunctions: inout [String],
+    alreadyHandledPassableWrappers: inout Set<String>,
     inlined: Bool,
     inliningLevel: Int,
     inliningArguments: [UnicodeText: (argument: String, stillNeedsDereferencingIfNativeArgument: Bool, executionType: TypeReference?, executionArgument: String?)],
@@ -1614,6 +1622,7 @@ extension Platform {
         clashAvoidanceCounter: &clashAvoidanceCounter,
         anonymousCounter: &anonymousCounter,
         extractedAnonymousFunctions: &extractedAnonymousFunctions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         referenceLookup: referenceLookup,
         inliningLevel: inliningLevel,
         inliningArguments: inliningArguments,
@@ -1705,7 +1714,6 @@ extension Platform {
     actionTypeParameters: [ParsedTypeReference],
     actionTypeReturn: ParsedTypeReference?,
     rearrangementList: [UnicodeText],
-    native: NativeActionImplementationIntermediate?,
     referenceLookup: [ReferenceDictionary],
     identifierIndex: inout [String: [String: Int]],
     lookupActionOutputName: () -> UnicodeText?,
@@ -1717,71 +1725,63 @@ extension Platform {
     directPass: (inout Int, inout [String], inout [String: [String: Int]]) -> String,
     wrappedNode: (inout Int, inout [String], inout [String: [String: Int]]) -> String
   ) -> String {
-    if let native = native {
-      if native.expression.parameters.isEmpty {
-        return "{ \(native.expression.textComponents.joined()) }"
-      } else {
-        return String(native.expression.textComponents.joined())
-      }
+    if actionTypeParameters.count <= 1 {
+      return directPass(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex)
     } else {
-      if actionTypeParameters.count <= 1 {
-        return directPass(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex)
-      } else {
-        if !rearrangementList.isEmpty {
-          let actionOutputName = lookupActionOutputName()
-          let callOrder = lookupCallOrder(actionOutputName)
-          let reordering = expectedPassedActionParameters.map({ parameter in
-            return callOrder.firstIndex(where: { parameter.names.contains($0) })!
-          })
-          let sorted = reordering.sorted()
-          if reordering == sorted {
-            return directPass(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex)
-          } else {
-            let fromParameterTypes = lookupCallParameterTypes(actionOutputName)
-            let from = sorted.map({ index in
-              return numberedParameter(
-                position: index + 1,
-                type: source(
-                  for: fromParameterTypes[index],
-                  referenceLookup: referenceLookup,
-                  identifierIndex: &identifierIndex
-                )
-              )
-            }).joined(separator: ", ")
-            let to = reordering.map({ numberedParameter(position: $0 + 1, type: nil) }).joined(separator: ", ")
-            let returnType = actionTypeReturn.map({ thing in
-              return source(
-                for: thing,
+      if !rearrangementList.isEmpty {
+        let actionOutputName = lookupActionOutputName()
+        let callOrder = lookupCallOrder(actionOutputName)
+        let reordering = expectedPassedActionParameters.map({ parameter in
+          return callOrder.firstIndex(where: { parameter.names.contains($0) })!
+        })
+        let sorted = reordering.sorted()
+        if reordering == sorted {
+          return directPass(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex)
+        } else {
+          let fromParameterTypes = lookupCallParameterTypes(actionOutputName)
+          let from = sorted.map({ index in
+            return numberedParameter(
+              position: index + 1,
+              type: source(
+                for: fromParameterTypes[index],
                 referenceLookup: referenceLookup,
                 identifierIndex: &identifierIndex
               )
-            })
-            if needsFunctionLiteralsExtracted {
-              anonymousCounter += 1
-              let wrapperName = "anonymous_\(anonymousCounter)"
-              extractedAnonymousFunctions.append(
-                wrap(
-                  passedFunction: wrappedNode(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex),
-                  rearrangingParametersFrom: from,
-                  to: to,
-                  wrapperName: wrapperName,
-                  returnType: returnType
-                )
-              )
-              return wrapperName
-            } else {
-              return wrap(
+            )
+          }).joined(separator: ", ")
+          let to = reordering.map({ numberedParameter(position: $0 + 1, type: nil) }).joined(separator: ", ")
+          let returnType = actionTypeReturn.map({ thing in
+            return source(
+              for: thing,
+              referenceLookup: referenceLookup,
+              identifierIndex: &identifierIndex
+            )
+          })
+          if needsFunctionLiteralsExtracted {
+            anonymousCounter += 1
+            let wrapperName = "anonymous_\(anonymousCounter)"
+            extractedAnonymousFunctions.append(
+              wrap(
                 passedFunction: wrappedNode(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex),
                 rearrangingParametersFrom: from,
                 to: to,
-                wrapperName: nil,
+                wrapperName: wrapperName,
                 returnType: returnType
               )
-            }
+            )
+            return wrapperName
+          } else {
+            return wrap(
+              passedFunction: wrappedNode(&anonymousCounter, &extractedAnonymousFunctions, &identifierIndex),
+              rearrangingParametersFrom: from,
+              to: to,
+              wrapperName: nil,
+              returnType: returnType
+            )
           }
-        } else {
-          fatalError("Parameter rearrangement inference based on types has not been implemented yet.")
         }
+      } else {
+        fatalError("Parameter rearrangement inference based on types has not been implemented yet.")
       }
     }
   }
@@ -1802,6 +1802,7 @@ extension Platform {
     extractedArgumentsForReferenceCounting: inout [String],
     isArgumentExtraction: Bool = false,
     extractedAnonymousFunctions: inout [String],
+    alreadyHandledPassableWrappers: inout Set<String>,
     isThrough: Bool,
     isDetachment: Bool = false,
     isDirectReturn: Bool,
@@ -1842,6 +1843,7 @@ extension Platform {
         extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
         isArgumentExtraction: isArgumentExtraction,
         extractedAnonymousFunctions: &extractedAnonymousFunctions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         isDirectReturn: isDirectReturn,
         cleanUpCode: &cleanUpCode,
         inliningLevel: inliningLevel,
@@ -1876,6 +1878,7 @@ extension Platform {
         extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
         extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
         extractedAnonymousFunctions: &extractedAnonymousFunctions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         cleanUpCode: &cleanUpCode,
         inliningLevel: inliningLevel,
         inliningArguments: inliningArguments,
@@ -1891,7 +1894,6 @@ extension Platform {
         actionTypeParameters: assembledActionParameters,
         actionTypeReturn: assembledActionReturn,
         rearrangementList: reference.rearrangedParameters,
-        native: nil,
         referenceLookup: referenceLookup,
         identifierIndex: &identifierIndex,
         lookupActionOutputName: { nil },
@@ -1913,6 +1915,7 @@ extension Platform {
             clashAvoidanceCounter: &clashAvoidanceCounter,
             anonymousCounter: &anonymousCounter,
             extractedAnonymousFunctions: &extractedAnonymousFunctions,
+            alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
             inlined: inlineClosure,
             inliningLevel: inliningLevel,
             inliningArguments: inliningArguments,
@@ -1932,6 +1935,7 @@ extension Platform {
             clashAvoidanceCounter: &clashAvoidanceCounter,
             anonymousCounter: &anonymousCounter,
             extractedAnonymousFunctions: &extractedAnonymousFunctions,
+            alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
             inlined: inlineClosure,
             inliningLevel: inliningLevel,
             inliningArguments: inliningArguments,
@@ -2025,7 +2029,6 @@ extension Platform {
       } else {
         return call(
           to: parameter.executeAction!,
-          bareAction: parameter.executeAction!,
           reference: reference,
           expectedPassedActionParameters: expectedPassedActionParameters,
           context: context,
@@ -2040,6 +2043,7 @@ extension Platform {
           extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
           extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
           extractedAnonymousFunctions: &extractedAnonymousFunctions,
+          alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
           cleanUpCode: &cleanUpCode,
           inliningLevel: inliningLevel,
           inliningArguments: [:],
@@ -2050,25 +2054,11 @@ extension Platform {
         )
       }
     } else {
-      let bareAction = referenceLookup.lookupAction(
+      let action = referenceLookup.lookupAction(
         reference.actionName,
         signature: signature,
         specifiedReturnValue: reference.resolvedResultType
       )!
-      let redirectingToCoverageWrapper = mode.hasTestCoverage && !(context?.isCoverageWrapper ?? false)
-      let action = !redirectingToCoverageWrapper
-        ? bareAction
-        : referenceLookup.lookupAction(
-          bareAction.coverageTrackingIdentifier(),
-          signature: order(
-            signature,
-            for: bareAction.parameters.reordering(
-              from: reference.actionName,
-              to: bareAction.names.identifier()
-            )
-          ),
-          specifiedReturnValue: reference.resolvedResultType
-        )!
       if !isDirectReturn,
          !isArgumentExtraction {
         if !extractedArgumentsForReferenceCounting.isEmpty,
@@ -2087,8 +2077,7 @@ extension Platform {
         }
       }
       let basicCall: String = call(
-        to: bareAction.isFlow ? bareAction : action,
-        bareAction: bareAction,
+        to: action,
         reference: reference,
         expectedPassedActionParameters: expectedPassedActionParameters,
         context: context,
@@ -2103,6 +2092,7 @@ extension Platform {
         extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
         extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
         extractedAnonymousFunctions: &extractedAnonymousFunctions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         cleanUpCode: &cleanUpCode,
         inliningLevel: inliningLevel,
         inliningArguments: inliningArguments,
@@ -2112,16 +2102,17 @@ extension Platform {
         captures: &captures
       )
       if mode.hasTestCoverage,
-        bareAction.isFlow,
-        bareAction.deservesTesting,
-        let coveredIdentifier = action.coveredIdentifier,
-        let index = coverageIndex[coveredIdentifier] {
+        action.deservesTesting,
+         action.isFlow || action.isCreation || action.isMemberWrapper
+           || nativeImplementation(of: action) != nil,
+        let coverageIdentifier = action.coverageRegionIdentifier(),
+        let index = coverageIndex[coverageIdentifier] {
         extractedCoverageRegistrations.append(coverageRegistration(index: index))
       }
       if !isThrough,
         !isDetachment,
-        bareAction.isAccessor,
-        let returnType = bareAction.returnValue,
+        action.isAccessor,
+        let returnType = action.returnValue,
         let hold = nativeHold(
           on: returnType,
           referenceLookup: referenceLookup,
@@ -2140,7 +2131,6 @@ extension Platform {
   }
   static func call(
     to action: ActionIntermediate,
-    bareAction: ActionIntermediate,
     reference: ActionUse,
     expectedPassedActionParameters: [ParameterIntermediate]?,
     context: ActionIntermediate?,
@@ -2155,6 +2145,7 @@ extension Platform {
     extractedArgumentsForReferenceUnpacking: inout [String],
     extractedArgumentsForReferenceCounting: inout [String],
     extractedAnonymousFunctions: inout [String],
+    alreadyHandledPassableWrappers: inout Set<String>,
     cleanUpCode: inout String,
     inliningLevel: Int,
     inliningArguments: [UnicodeText: (argument: String, stillNeedsDereferencingIfNativeArgument: Bool, executionType: TypeReference?, executionArgument: String?)],
@@ -2248,6 +2239,7 @@ extension Platform {
                     extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
                     extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
                     extractedAnonymousFunctions: &extractedAnonymousFunctions,
+                    alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
                     isThrough: actionArgument.passage == .through,
                     isDirectReturn: false,
                     cleanUpCode: &cleanUpCode,
@@ -2305,7 +2297,8 @@ extension Platform {
                     result.contains(where: { $0 == "{" || $0 == "}" }) {
                     result = "(\(result))"
                   }
-                  if // can escape hierarchy
+                  if parameter.parenthesizeComplex
+                    || // can escape hierarchy
                     (nativeExpression.textComponents[index].isEmpty
                       || (nativeExpression.textComponents[index...].dropFirst().first?.isEmpty ?? true))
                   {
@@ -2337,6 +2330,7 @@ extension Platform {
                     clashAvoidanceCounter: &clashAvoidanceCounter,
                     anonymousCounter: &anonymousCounter,
                     extractedAnonymousFunctions: &extractedAnonymousFunctions,
+                    alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
                     referenceLookup: referenceLookup,
                     inliningLevel: inliningLevel,
                     inliningArguments: inliningArguments,
@@ -2417,6 +2411,7 @@ extension Platform {
               extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
               extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
               extractedAnonymousFunctions: &extractedAnonymousFunctions,
+              alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
               isThrough: action.passage == .through,
               isDirectReturn: false,
               cleanUpCode: &cleanUpCode,
@@ -2446,6 +2441,7 @@ extension Platform {
               extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
               extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
               extractedAnonymousFunctions: &extractedAnonymousFunctions,
+              alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
               isThrough: action.passage == .through,
               isDirectReturn: false,
               cleanUpCode: &cleanUpCode,
@@ -2475,6 +2471,7 @@ extension Platform {
             clashAvoidanceCounter: &clashAvoidanceCounter,
             anonymousCounter: &anonymousCounter,
             extractedAnonymousFunctions: &extractedAnonymousFunctions,
+            alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
             referenceLookup: referenceLookup,
             inliningLevel: inliningLevel,
             inliningArguments: inliningArguments,
@@ -2511,6 +2508,7 @@ extension Platform {
         clashAvoidanceCounter: &clashAvoidanceCounter,
         anonymousCounter: &anonymousCounter,
         extractedAnonymousFunctions: &extractedAnonymousFunctions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         referenceLookup: referenceLookup,
         inliningLevel: inliningLevel + 1,
         inliningArguments: newInliningArguments,
@@ -2521,14 +2519,33 @@ extension Platform {
       ).joined(separator: "\n")
     } else {
       if action.isReferenceWrapper {
-        guard case .action(let returnedActionParameters, let returnedActionReturn) = bareAction.returnValue! else { fatalError() }
-        let referencedIdentifier = bareAction.names.identifier()
-        let referencedAction = referenceLookup.lookupAction(referencedIdentifier, signature: returnedActionParameters, specifiedReturnValue: returnedActionReturn)!
-        let referencedName = nativeName(of: action, referenceLookup: referenceLookup)
+        guard case .action(let returnedActionParameters, let returnedActionReturn) = action.returnValue! else { fatalError() }
+        let referencedIdentifier = action.names.identifier()
+        var referencedAction = referenceLookup.lookupAction(referencedIdentifier, signature: returnedActionParameters, specifiedReturnValue: returnedActionReturn)!
+        if nativeImplementation(of: referencedAction) != nil {
+          referencedAction = referencedAction.passableWrapper()
+          var irrelevantRequirements: Set<String> = []
+          let passableWrapper = self.declaration(
+            for: referencedAction,
+            externalReferenceLookup: referenceLookup,
+            mode: mode,
+            identifierIndex: &identifierIndex,
+            isAbsorbedMember: false,
+            hasBeenRelocated: false,
+            alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
+            alreadyHandledNativeRequirements: &irrelevantRequirements,
+            coverageIndex: coverageIndex,
+            anonymousCounter: &anonymousCounter
+          )!.declaration.full
+          if alreadyHandledPassableWrappers.insert(passableWrapper).inserted {
+            extractedAnonymousFunctions.append(passableWrapper)
+          }
+        }
+        let referencedName = nativeName(of: referencedAction, referenceLookup: referenceLookup)
           ?? parameterName
           ?? capLengthOf(
             identifier:  sanitize(
-              identifier: action.globallyUniqueIdentifier(referenceLookup: referenceLookup),
+              identifier: referencedAction.globallyUniqueIdentifier(referenceLookup: referenceLookup),
               leading: true,
               entire: true
             ),
@@ -2538,9 +2555,6 @@ extension Platform {
           actionTypeParameters: returnedActionParameters,
           actionTypeReturn: returnedActionReturn,
           rearrangementList: reference.rearrangedParameters,
-          native: action.names.identifier() == bareAction.names.identifier()
-            ? nativeImplementation(of: referencedAction)
-            : nil,
           referenceLookup: referenceLookup,
           identifierIndex: &identifierIndex,
           lookupActionOutputName: {
@@ -2566,9 +2580,9 @@ extension Platform {
         )
       } else {
         var argumentsArray: [String] = []
-        let outputName = nativeNameDeclaration(of: action) ?? bareAction.names.identifier()
-        let parameters = bareAction.parameters.ordered(for: outputName)
-        let arguments = order(reference.arguments, for: bareAction.parameters.reordering(from: reference.actionName, to: outputName))
+        let outputName = nativeNameDeclaration(of: action) ?? action.names.identifier()
+        let parameters = action.parameters.ordered(for: outputName)
+        let arguments = order(reference.arguments, for: action.parameters.reordering(from: reference.actionName, to: outputName))
         for argumentIndex in arguments.indices {
           let argument = arguments[argumentIndex]
           let parameter = parameters[argumentIndex]
@@ -2592,6 +2606,7 @@ extension Platform {
                 extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
                 extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
                 extractedAnonymousFunctions: &extractedAnonymousFunctions,
+                alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
                 isThrough: actionArgument.passage == .through,
                 isDirectReturn: false,
                 cleanUpCode: &cleanUpCode,
@@ -2641,6 +2656,7 @@ extension Platform {
                 extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
                 extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
                 extractedAnonymousFunctions: &extractedAnonymousFunctions,
+                alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
                 isThrough: actionArgument.passage == .through,
                 isDirectReturn: false,
                 cleanUpCode: &cleanUpCode,
@@ -2764,6 +2780,7 @@ extension Platform {
     anonymousCounter: inout Int,
     extractedArgumentsForReferenceCounting: inout [String],
     extractedAnonymousFunctions: inout [String],
+    alreadyHandledPassableWrappers: inout Set<String>,
     cleanUpCode: inout String,
     inliningLevel: Int,
     inliningArguments: [UnicodeText: (argument: String, stillNeedsDereferencingIfNativeArgument: Bool, executionType: TypeReference?, executionArgument: String?)],
@@ -2796,6 +2813,7 @@ extension Platform {
       anonymousCounter: &anonymousCounter,
       extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
       extractedAnonymousFunctions: &extractedAnonymousFunctions,
+      alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
       cleanUpCode: &cleanUpCode,
       inliningLevel: inliningLevel,
       inliningArguments: inliningArguments,
@@ -2819,6 +2837,7 @@ extension Platform {
     anonymousCounter: inout Int,
     extractedArgumentsForReferenceCounting: inout [String],
     extractedAnonymousFunctions: inout [String],
+    alreadyHandledPassableWrappers: inout Set<String>,
     cleanUpCode: inout String,
     inliningLevel: Int,
     inliningArguments: [UnicodeText: (argument: String, stillNeedsDereferencingIfNativeArgument: Bool, executionType: TypeReference?, executionArgument: String?)],
@@ -2847,6 +2866,7 @@ extension Platform {
           anonymousCounter: &anonymousCounter,
           extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
           extractedAnonymousFunctions: &extractedAnonymousFunctions,
+          alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
           cleanUpCode: &cleanUpCode,
           inliningLevel: inliningLevel,
           inliningArguments: inliningArguments,
@@ -2883,6 +2903,7 @@ extension Platform {
             extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
             isArgumentExtraction: true,
             extractedAnonymousFunctions: &extractedAnonymousFunctions,
+            alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
             isThrough: action.passage == .through,
             isDirectReturn: false,
             cleanUpCode: &cleanUpCode,
@@ -2919,6 +2940,7 @@ extension Platform {
     anonymousCounter: inout Int,
     extractedArgumentsForReferenceUnpacking: inout [String],
     extractedAnonymousFunctions: inout [String],
+    alreadyHandledPassableWrappers: inout Set<String>,
     cleanUpCode: inout String,
     inliningLevel: Int,
     inliningArguments: [UnicodeText: (argument: String, stillNeedsDereferencingIfNativeArgument: Bool, executionType: TypeReference?, executionArgument: String?)],
@@ -2940,6 +2962,7 @@ extension Platform {
       anonymousCounter: &anonymousCounter,
       extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
       extractedAnonymousFunctions: &extractedAnonymousFunctions,
+      alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
       cleanUpCode: &cleanUpCode,
       inliningLevel: inliningLevel,
       inliningArguments: inliningArguments,
@@ -2963,6 +2986,7 @@ extension Platform {
     anonymousCounter: inout Int,
     extractedArgumentsForReferenceUnpacking: inout [String],
     extractedAnonymousFunctions: inout [String],
+    alreadyHandledPassableWrappers: inout Set<String>,
     cleanUpCode: inout String,
     inliningLevel: Int,
     inliningArguments: [UnicodeText: (argument: String, stillNeedsDereferencingIfNativeArgument: Bool, executionType: TypeReference?, executionArgument: String?)],
@@ -3015,6 +3039,7 @@ extension Platform {
             anonymousCounter: &anonymousCounter,
             extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
             extractedAnonymousFunctions: &extractedAnonymousFunctions,
+            alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
             cleanUpCode: &cleanUpCode,
             inliningLevel: inliningLevel,
             inliningArguments: inliningArguments,
@@ -3056,6 +3081,7 @@ extension Platform {
             extractedArgumentsForReferenceCounting: &entriesInThisBranch.unused,
             isArgumentExtraction: true,
             extractedAnonymousFunctions: &extractedAnonymousFunctions,
+            alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
             isThrough: action.passage == .through,
             isDirectReturn: false,
             cleanUpCode: &cleanUpCode,
@@ -3098,6 +3124,7 @@ extension Platform {
     clashAvoidanceCounter: inout Int,
     anonymousCounter: inout Int,
     extractedAnonymousFunctions: inout [String],
+    alreadyHandledPassableWrappers: inout Set<String>,
     cleanUpCode: inout String,
     inliningLevel: Int,
     inliningArguments: [UnicodeText: (argument: String, stillNeedsDereferencingIfNativeArgument: Bool, executionType: TypeReference?, executionArgument: String?)],
@@ -3109,7 +3136,7 @@ extension Platform {
   ) -> [String] {
     var entry = ""
     if let action = statement.action {
-      var referenceList: [String] = []
+      var referenceList: [(reference: String, type: String)] = []
       var extractedCoverageRegistrations: [String] = []
       var extractedForReferenceUnpacking = ReferencePassingExtractions()
       if needsReferencePreparation {
@@ -3126,6 +3153,7 @@ extension Platform {
           anonymousCounter: &anonymousCounter,
           extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
           extractedAnonymousFunctions: &extractedAnonymousFunctions,
+          alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
           cleanUpCode: &cleanUpCode,
           inliningLevel: inliningLevel,
           inliningArguments: inliningArguments,
@@ -3141,38 +3169,47 @@ extension Platform {
           .map({ reference in
             var extractedArgumentsForReferenceUnpacking: [String] = []
             var extractedArgumentsForReferenceCounting: [String] = []
-            return self.call(
-              to: reference,
-              expectedPassedActionParameters: nil,
-              context: context,
-              localLookup: localLookup,
-              referenceLookup: referenceLookup,
-              isNativeArgument: false,
-              extractedCoverageRegistrations: &extractedCoverageRegistrations,
-              earlyReturnOpportunity: &earlyReturnOpportunity,
-              coverageIndex: coverageIndex,
-              clashAvoidanceCounter: &clashAvoidanceCounter,
-              anonymousCounter: &anonymousCounter,
-              extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
-              extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
-              extractedAnonymousFunctions: &extractedAnonymousFunctions,
-              isThrough: false,
-              isDetachment: true,
-              isDirectReturn: false,
-              cleanUpCode: &cleanUpCode,
-              inlineClosure: false,
-              inliningLevel: inliningLevel,
-              inliningArguments: inliningArguments,
-              normalizeNextNestedLiteral: false,
-              mode: mode,
-              identifierIndex: &identifierIndex,
-              captures: &captures
+            return (
+              reference: self.call(
+                to: reference,
+                expectedPassedActionParameters: nil,
+                context: context,
+                localLookup: localLookup,
+                referenceLookup: referenceLookup,
+                isNativeArgument: false,
+                extractedCoverageRegistrations: &extractedCoverageRegistrations,
+                earlyReturnOpportunity: &earlyReturnOpportunity,
+                coverageIndex: coverageIndex,
+                clashAvoidanceCounter: &clashAvoidanceCounter,
+                anonymousCounter: &anonymousCounter,
+                extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
+                extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
+                extractedAnonymousFunctions: &extractedAnonymousFunctions,
+                alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
+                isThrough: false,
+                isDetachment: true,
+                isDirectReturn: false,
+                cleanUpCode: &cleanUpCode,
+                inlineClosure: false,
+                inliningLevel: inliningLevel,
+                inliningArguments: inliningArguments,
+                normalizeNextNestedLiteral: false,
+                mode: mode,
+                identifierIndex: &identifierIndex,
+                captures: &captures
+              ),
+              type: source(
+                for: reference.resolvedResultType!!,
+                referenceLookup: referenceLookup,
+                identifierIndex: &identifierIndex
+              )
             )
           })
         for reference in referenceList {
           if let preparation = prepareReference(
-            to: reference,
-            update: existingReferences.contains(reference)
+            to: reference.reference,
+            type: reference.type,
+            update: existingReferences.contains(reference.reference)
           ) {
             entry.append(preparation.appending("\n"))
           }
@@ -3182,7 +3219,7 @@ extension Platform {
             entry.append(argument.localStorageDeclaration.appending("\n"))
           }
           for reference in referenceList.reversed() {
-            if let unpack = unpackReference(to: reference) {
+            if let unpack = unpackReference(to: reference.reference) {
               entry.append(unpack.appending("\n"))
             }
           }
@@ -3202,6 +3239,7 @@ extension Platform {
         anonymousCounter: &anonymousCounter,
         extractedArgumentsForReferenceUnpacking: &remainingExtractedArgumentsForReferenceUnpacking,
         extractedAnonymousFunctions: &extractedAnonymousFunctions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         cleanUpCode: &cleanUpCode,
         inliningLevel: inliningLevel,
         inliningArguments: inliningArguments,
@@ -3253,36 +3291,38 @@ extension Platform {
       }
       var nestedEarlyReturnOpportunity = false
       var remainingExtractedArgumentsForReferenceCounting = extractedForReferenceCounting.unused
-      entry.append(
-        contentsOf: self.statement(
-          expression: call(
-            to: action,
-            expectedPassedActionParameters: nil,
-            context: context,
-            localLookup: localLookup,
-            referenceLookup: referenceLookup,
-            isNativeArgument: false,
-            extractedCoverageRegistrations: &extractedCoverageRegistrations,
-            earlyReturnOpportunity: &nestedEarlyReturnOpportunity,
-            coverageIndex: coverageIndex,
-            clashAvoidanceCounter: &clashAvoidanceCounter,
-            anonymousCounter: &anonymousCounter,
-            extractedArgumentsForReferenceUnpacking: &remainingExtractedArgumentsForReferenceUnpacking,
-            extractedArgumentsForReferenceCounting: &remainingExtractedArgumentsForReferenceCounting,
-            extractedAnonymousFunctions: &extractedAnonymousFunctions,
-            isThrough: false,
-            isDirectReturn: statement.isReturn,
-            cleanUpCode: &cleanUpCode,
-            inlineClosure: false,
-            inliningLevel: inliningLevel,
-            inliningArguments: inliningArguments,
-            normalizeNextNestedLiteral: false,
-            mode: mode,
-            identifierIndex: &identifierIndex,
-            captures: &captures
-          ) + closingParenthesis
-        )
+      let mainStatementSource = self.statement(
+        expression: call(
+          to: action,
+          expectedPassedActionParameters: nil,
+          context: context,
+          localLookup: localLookup,
+          referenceLookup: referenceLookup,
+          isNativeArgument: false,
+          extractedCoverageRegistrations: &extractedCoverageRegistrations,
+          earlyReturnOpportunity: &nestedEarlyReturnOpportunity,
+          coverageIndex: coverageIndex,
+          clashAvoidanceCounter: &clashAvoidanceCounter,
+          anonymousCounter: &anonymousCounter,
+          extractedArgumentsForReferenceUnpacking: &remainingExtractedArgumentsForReferenceUnpacking,
+          extractedArgumentsForReferenceCounting: &remainingExtractedArgumentsForReferenceCounting,
+          extractedAnonymousFunctions: &extractedAnonymousFunctions,
+          alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
+          isThrough: false,
+          isDirectReturn: statement.isReturn,
+          cleanUpCode: &cleanUpCode,
+          inlineClosure: false,
+          inliningLevel: inliningLevel,
+          inliningArguments: inliningArguments,
+          normalizeNextNestedLiteral: false,
+          mode: mode,
+          identifierIndex: &identifierIndex,
+          captures: &captures
+        ) + closingParenthesis
       )
+      if staticEvaluationEliminationPrefixes.allSatisfy({ !mainStatementSource.starts(with: $0) }) {
+        entry.append(contentsOf: mainStatementSource)
+      }
       if !extractedCoverageRegistrations.isEmpty {
         entry = extractedCoverageRegistrations.joined(separator: "\n").appending("\n") + entry
       }
@@ -3301,7 +3341,7 @@ extension Platform {
         entry.append(coverage)
       }
       for reference in referenceList.reversed() {
-        if let unpack = unpackReference(to: reference) {
+        if let unpack = unpackReference(to: reference.reference) {
           entry.append("\n" + unpack)
         }
       }
@@ -3311,7 +3351,7 @@ extension Platform {
           entry.append(contentsOf: delayedReturn)
         }
         for reference in referenceList {
-          existingReferences.insert(reference)
+          existingReferences.insert(reference.reference)
         }
       }
     } else if statement.isReturn {
@@ -3467,6 +3507,7 @@ extension Platform {
     clashAvoidanceCounter: inout Int,
     anonymousCounter: inout Int,
     extractedAnonymousFunctions: inout [String],
+    alreadyHandledPassableWrappers: inout Set<String>,
     referenceLookup: [ReferenceDictionary],
     inliningLevel: Int,
     inliningArguments: [UnicodeText: (argument: String, stillNeedsDereferencingIfNativeArgument: Bool, executionType: TypeReference?, executionArgument: String?)],
@@ -3491,6 +3532,7 @@ extension Platform {
         clashAvoidanceCounter: &clashAvoidanceCounter,
         anonymousCounter: &anonymousCounter,
         extractedAnonymousFunctions: &extractedAnonymousFunctions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         cleanUpCode: &cleanUpCode,
         inliningLevel: inliningLevel,
         inliningArguments: inliningArguments,
@@ -3528,6 +3570,7 @@ extension Platform {
     identifierIndex: inout [String: [String: Int]],
     isAbsorbedMember: Bool,
     hasBeenRelocated: Bool,
+    alreadyHandledPassableWrappers: inout Set<String>,
     alreadyHandledNativeRequirements: inout Set<String>,
     coverageIndex: [UnicodeText: Int],
     anonymousCounter: inout Int
@@ -3675,7 +3718,7 @@ extension Platform {
 
     let coverageRegistration: String?
     if mode.hasTestCoverage,
-      let identifier = action.coveredIdentifier,
+      let identifier = action.coverageRegionIdentifier(),
       let index = coverageIndex[identifier] {
       coverageRegistration = "\(indent)\(self.coverageRegistration(index: index))"
     } else {
@@ -3695,6 +3738,7 @@ extension Platform {
         clashAvoidanceCounter: &clashAvoidanceCounter,
         anonymousCounter: &anonymousCounter,
         extractedAnonymousFunctions: &extractedAnonymousFunctions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         referenceLookup: externalReferenceLookup
           + [action.parameterReferenceDictionary(externalLookup: externalReferenceLookup)],
         inliningLevel: 0,
@@ -3839,6 +3883,7 @@ extension Platform {
     of test: TestIntermediate,
     coverageIndex: [UnicodeText: Int],
     anonymousCounter: inout Int,
+    alreadyHandledPassableWrappers: inout Set<String>,
     referenceLookup: [ReferenceDictionary],
     identifierIndex: inout [String: [String: Int]],
     implementation generatedImplementation: inout [String]
@@ -3856,6 +3901,7 @@ extension Platform {
       clashAvoidanceCounter: &clashAvoidanceCounter,
       anonymousCounter: &anonymousCounter,
       extractedAnonymousFunctions: &extractedAnonymousFunctions,
+      alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
       referenceLookup: referenceLookup,
       inliningLevel: 0,
       inliningArguments: [:],
@@ -3993,6 +4039,7 @@ extension Platform {
     libraryName: String,
     identifierIndex: inout [String: [String: Int]],
     relocatedActions: inout Set<String>,
+    alreadyHandledPassableWrappers: inout Set<String>,
     alreadyHandledDeclarations: inout Set<String>,
     alreadyHandledNativeRequirements: inout Set<String>,
     coverageIndex: [UnicodeText: Int],
@@ -4011,6 +4058,7 @@ extension Platform {
         mode: mode,
         identifierIndex: &identifierIndex,
         relocatedActions: &relocatedActions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         alreadyHandledNativeRequirements: &alreadyHandledNativeRequirements,
         coverageIndex: coverageIndex,
         anonymousCounter: &anonymousCounter,
@@ -4034,6 +4082,7 @@ extension Platform {
     libraryName: String,
     moduleWideImports: [ReferenceDictionary],
     relocatedActions: Set<String>,
+    alreadyHandledPassableWrappers: inout Set<String>,
     alreadyHandledNativeRequirements: inout Set<String>,
     alreadyHandledActionDeclarations: inout Set<String>,
     coverageIndex: [UnicodeText: Int],
@@ -4073,6 +4122,7 @@ extension Platform {
           isAbsorbedMember: false,
           hasBeenRelocated: relocatedActions
             .contains(String(action.globallyUniqueIdentifier(referenceLookup: referenceLookup))),
+          alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
           alreadyHandledNativeRequirements: &alreadyHandledNativeRequirements,
           coverageIndex: coverageIndex,
           anonymousCounter: &anonymousCounter
@@ -4096,6 +4146,7 @@ extension Platform {
           of: test,
           coverageIndex: coverageIndex,
           anonymousCounter: &anonymousCounter,
+          alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
           referenceLookup: referenceLookup,
           identifierIndex: &identifierIndex,
           implementation: &implementation
@@ -4117,6 +4168,7 @@ extension Platform {
     moduleWideImports: [ModuleIntermediate]
   ) -> ParallelFiles {
     let moduleWideImportDictionary = moduleWideImports.map { $0.referenceDictionary }
+    var alreadyHandledPassableWrappers: Set<String> = []
     var alreadyHandledDeclarations: Set<String> = []
     var alreadyHandledNativeRequirements: Set<String> = preexistingNativeRequirements
     var anonymousCounter: Int = 0
@@ -4170,6 +4222,7 @@ extension Platform {
         libraryName: libraryName,
         identifierIndex: &identifierIndex,
         relocatedActions: &relocatedActions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         alreadyHandledDeclarations: &alreadyHandledDeclarations,
         alreadyHandledNativeRequirements: &alreadyHandledNativeRequirements,
         coverageIndex: coverageIndex,
@@ -4195,6 +4248,7 @@ extension Platform {
         libraryName: libraryName,
         moduleWideImports: moduleWideImportDictionary,
         relocatedActions: relocatedActions,
+        alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
         alreadyHandledNativeRequirements: &alreadyHandledNativeRequirements,
         alreadyHandledActionDeclarations: &alreadyHandledActionDeclarations,
         coverageIndex: coverageIndex,
@@ -4352,14 +4406,6 @@ extension Platform {
       if !requiredComponents.isEmpty {
         throw CompilationError.missingEntryPoints(
           requiredComponents.sorted(by: { $0.lexicographicallyPrecedes($1) })
-        )
-      }
-    }
-
-    if mode.hasTestCoverage {
-      for index in builtModules.indices {
-        builtModules[index].applyTestCoverageTracking(
-          externalReferenceLookup: getSayingModuleInCurrentState().map({ [$0.referenceDictionary] }) ?? []
         )
       }
     }

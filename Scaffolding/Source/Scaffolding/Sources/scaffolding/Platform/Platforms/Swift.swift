@@ -471,7 +471,7 @@ enum Swift: Platform {
   static var needsReferencePreparation: Bool {
     return false
   }
-  static func prepareReference(to argument: String, update: Bool) -> String? {
+  static func prepareReference(to argument: String, type: String, update: Bool) -> String? {
     return nil
   }
   static func passReference(to argument: String, forwarding: Bool, isAddressee: Bool) -> String {
@@ -631,7 +631,7 @@ enum Swift: Platform {
       ])
     }
     return UniqueDeclaration(
-      full: result.joined(separator: "\n"),
+      full: (extractedDeclarations + result).joined(separator: "\n"),
       uniquenessDefinition: uniquenessDefinition.joined(separator: "\n")
     )
   }
@@ -678,6 +678,7 @@ enum Swift: Platform {
     "true != nil": "true",
     "true == nil": "false",
   ]
+  static let staticEvaluationEliminationPrefixes: [String] = []
 
   static var fileSettings: String? {
     return nil

@@ -14,6 +14,7 @@ struct NativeActionImplementationParameter {
   var inlined: Bool
   var sanitizedForIdentifier: Bool
   var remainderOfScope: Bool
+  var parenthesizeComplex: Bool
   var parenthesizeBraces: Bool
 }
 
@@ -39,6 +40,7 @@ extension NativeActionImplementationParameter {
     self.inlined = false
     self.sanitizedForIdentifier = false
     self.remainderOfScope = false
+    self.parenthesizeComplex = false
     self.parenthesizeBraces = false
   }
 
@@ -60,6 +62,7 @@ extension NativeActionImplementationParameter {
     var inlined = false
     var sanitizedForIdentifier = false
     var remainderOfScope = false
+    var parenthesizeComplex = false
     var parenthesizeBraces = false
     switch parameter {
     case .simple(let simple):
@@ -83,6 +86,8 @@ extension NativeActionImplementationParameter {
         held = true
       case "() inlined":
         inlined = true
+      case "(), parenthesizing complex":
+        parenthesizeComplex = true
       case "() inlined, parenthesizing braces":
         inlined = true
         parenthesizeBraces = true
@@ -115,6 +120,7 @@ extension NativeActionImplementationParameter {
         inlined: inlined,
         sanitizedForIdentifier: sanitizedForIdentifier,
         remainderOfScope: remainderOfScope,
+        parenthesizeComplex: parenthesizeComplex,
         parenthesizeBraces: parenthesizeBraces
       )
     )
@@ -139,6 +145,7 @@ extension NativeActionImplementationParameter {
       inlined: inlined,
       sanitizedForIdentifier: sanitizedForIdentifier,
       remainderOfScope: remainderOfScope,
+      parenthesizeComplex: parenthesizeComplex,
       parenthesizeBraces: parenthesizeBraces
     )
   }

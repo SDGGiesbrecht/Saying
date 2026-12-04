@@ -181,7 +181,7 @@ extension ActionUse {
           signature: signature,
           specifiedReturnValue: resolvedResultType
         ),
-        action.isFlow {
+        action.isFlow || platform.nativeImplementation(of: action) != nil {
         skipNextLayer = true
       }
       return arguments.flatMap { argument in

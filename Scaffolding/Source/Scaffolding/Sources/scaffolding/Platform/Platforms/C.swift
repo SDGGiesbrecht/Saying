@@ -547,7 +547,7 @@ enum C: Platform {
   static var needsReferencePreparation: Bool {
     return false
   }
-  static func prepareReference(to argument: String, update: Bool) -> String? {
+  static func prepareReference(to argument: String, type: String, update: Bool) -> String? {
     return nil
   }
   static func passReference(to argument: String, forwarding: Bool, isAddressee: Bool) -> String {
@@ -703,6 +703,7 @@ enum C: Platform {
   }
 
   static let staticEvaluations: [String : String] = [:]
+  static let staticEvaluationEliminationPrefixes: [String] = []
 
   static var fileSettings: String? {
     return nil

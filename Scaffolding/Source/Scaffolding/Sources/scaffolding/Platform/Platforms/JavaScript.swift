@@ -289,7 +289,7 @@ enum JavaScript: Platform {
   static var needsReferencePreparation: Bool {
     return true
   }
-  static func prepareReference(to argument: String, update: Bool) -> String? {
+  static func prepareReference(to argument: String, type: String, update: Bool) -> String? {
     let keyword = update ? "" : "let "
     let name = sanitize(identifier: UnicodeText(argument), leading: true, entire: false)
     return "\(keyword)\(name)Reference = { value: \(argument) };"
@@ -392,7 +392,7 @@ enum JavaScript: Platform {
       "}",
     ])
     return UniqueDeclaration(
-      full: result.joined(separator: "\n"),
+      full: (extractedDeclarations + result).joined(separator: "\n"),
       uniquenessDefinition: result.joined(separator: "\n")
     )
   }
@@ -432,6 +432,7 @@ enum JavaScript: Platform {
   }
 
   static let staticEvaluations: [String : String] = [:]
+  static let staticEvaluationEliminationPrefixes: [String] = []
 
   static var fileSettings: String? {
     return nil
