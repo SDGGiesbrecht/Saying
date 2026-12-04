@@ -289,7 +289,7 @@ enum JavaScript: Platform {
   static var needsReferencePreparation: Bool {
     return true
   }
-  static func prepareReference(to argument: String, update: Bool) -> String? {
+  static func prepareReference(to argument: String, type: String, update: Bool) -> String? {
     let keyword = update ? "" : "let "
     let name = sanitize(identifier: UnicodeText(argument), leading: true, entire: false)
     return "\(keyword)\(name)Reference = { value: \(argument) };"

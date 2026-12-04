@@ -123,7 +123,7 @@ protocol Platform {
   static func constructorSetter(name: String) -> String
   static func localStorage(named name: String, ofType type: String, containing contents: String) -> String
   static var needsReferencePreparation: Bool { get }
-  static func prepareReference(to argument: String, update: Bool) -> String?
+  static func prepareReference(to argument: String, type: String, update: Bool) -> String?
   static func passReference(to argument: String, forwarding: Bool, isAddressee: Bool) -> String
   static func unpackReference(to argument: String) -> String?
   static func dereference(throughParameter: String, forwarding: Bool) -> String
@@ -3135,7 +3135,7 @@ extension Platform {
   ) -> [String] {
     var entry = ""
     if let action = statement.action {
-      var referenceList: [String] = []
+      var referenceList: [(reference: String, type: String)] = []
       var extractedCoverageRegistrations: [String] = []
       var extractedForReferenceUnpacking = ReferencePassingExtractions()
       if needsReferencePreparation {
@@ -3168,39 +3168,47 @@ extension Platform {
           .map({ reference in
             var extractedArgumentsForReferenceUnpacking: [String] = []
             var extractedArgumentsForReferenceCounting: [String] = []
-            return self.call(
-              to: reference,
-              expectedPassedActionParameters: nil,
-              context: context,
-              localLookup: localLookup,
-              referenceLookup: referenceLookup,
-              isNativeArgument: false,
-              extractedCoverageRegistrations: &extractedCoverageRegistrations,
-              earlyReturnOpportunity: &earlyReturnOpportunity,
-              coverageIndex: coverageIndex,
-              clashAvoidanceCounter: &clashAvoidanceCounter,
-              anonymousCounter: &anonymousCounter,
-              extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
-              extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
-              extractedAnonymousFunctions: &extractedAnonymousFunctions,
-              alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
-              isThrough: false,
-              isDetachment: true,
-              isDirectReturn: false,
-              cleanUpCode: &cleanUpCode,
-              inlineClosure: false,
-              inliningLevel: inliningLevel,
-              inliningArguments: inliningArguments,
-              normalizeNextNestedLiteral: false,
-              mode: mode,
-              identifierIndex: &identifierIndex,
-              captures: &captures
+            return (
+              reference: self.call(
+                to: reference,
+                expectedPassedActionParameters: nil,
+                context: context,
+                localLookup: localLookup,
+                referenceLookup: referenceLookup,
+                isNativeArgument: false,
+                extractedCoverageRegistrations: &extractedCoverageRegistrations,
+                earlyReturnOpportunity: &earlyReturnOpportunity,
+                coverageIndex: coverageIndex,
+                clashAvoidanceCounter: &clashAvoidanceCounter,
+                anonymousCounter: &anonymousCounter,
+                extractedArgumentsForReferenceUnpacking: &extractedArgumentsForReferenceUnpacking,
+                extractedArgumentsForReferenceCounting: &extractedArgumentsForReferenceCounting,
+                extractedAnonymousFunctions: &extractedAnonymousFunctions,
+                alreadyHandledPassableWrappers: &alreadyHandledPassableWrappers,
+                isThrough: false,
+                isDetachment: true,
+                isDirectReturn: false,
+                cleanUpCode: &cleanUpCode,
+                inlineClosure: false,
+                inliningLevel: inliningLevel,
+                inliningArguments: inliningArguments,
+                normalizeNextNestedLiteral: false,
+                mode: mode,
+                identifierIndex: &identifierIndex,
+                captures: &captures
+              ),
+              type: source(
+                for: reference.resolvedResultType!!,
+                referenceLookup: referenceLookup,
+                identifierIndex: &identifierIndex
+              )
             )
           })
         for reference in referenceList {
           if let preparation = prepareReference(
-            to: reference,
-            update: existingReferences.contains(reference)
+            to: reference.reference,
+            type: reference.type,
+            update: existingReferences.contains(reference.reference)
           ) {
             entry.append(preparation.appending("\n"))
           }
@@ -3210,7 +3218,7 @@ extension Platform {
             entry.append(argument.localStorageDeclaration.appending("\n"))
           }
           for reference in referenceList.reversed() {
-            if let unpack = unpackReference(to: reference) {
+            if let unpack = unpackReference(to: reference.reference) {
               entry.append(unpack.appending("\n"))
             }
           }
@@ -3331,7 +3339,7 @@ extension Platform {
         entry.append(coverage)
       }
       for reference in referenceList.reversed() {
-        if let unpack = unpackReference(to: reference) {
+        if let unpack = unpackReference(to: reference.reference) {
           entry.append("\n" + unpack)
         }
       }
@@ -3341,7 +3349,7 @@ extension Platform {
           entry.append(contentsOf: delayedReturn)
         }
         for reference in referenceList {
-          existingReferences.insert(reference)
+          existingReferences.insert(reference.reference)
         }
       }
     } else if statement.isReturn {
