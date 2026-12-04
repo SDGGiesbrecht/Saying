@@ -424,7 +424,7 @@ extension
      list of (thing)
      C♯: “new List<” thing “>()”
      JavaScript: “[]”
-     Kotlin: “listOf()”
+     Kotlin: “listOf<” thing “>()”
      Swift: “[] as [” thing “]”
      {
       ← create list with unmanaged list (empty: unmanaged list of (thing))
