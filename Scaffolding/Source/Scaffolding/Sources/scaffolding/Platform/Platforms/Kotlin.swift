@@ -106,7 +106,7 @@ enum Kotlin: Platform {
     return "0x\(String(scalar.value, radix: 16, uppercase: true))"
   }
   static func literal(number: String, typeNames: Set<UnicodeText>) -> String {
-    var value = number.replacingOccurrences(of: "−", with: "-")
+    let value = number.replacingOccurrences(of: "−", with: "-")
     let signSuffix: String
     let lengthSuffix: String
     let type: String?

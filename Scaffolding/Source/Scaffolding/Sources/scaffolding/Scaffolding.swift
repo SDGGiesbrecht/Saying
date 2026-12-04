@@ -3,16 +3,20 @@ import Foundation
 import Saying
 
 @main struct Scaffolding {
+
+  private static let thisFile = URL(fileURLWithPath: #filePath)
+  private static let packageRoot = thisFile
+      .deletingLastPathComponent()
+      .deletingLastPathComponent()
+      .deletingLastPathComponent()
+      .deletingLastPathComponent()
+      .deletingLastPathComponent()
+      .deletingLastPathComponent()
+  private static let package = Package(location: packageRoot)
+
+  private static let reportProgress: (String) -> Void = { print($0) }
+
   static func main() throws {
-    let thisFile = URL(fileURLWithPath: #filePath)
-    let packageRoot = thisFile
-      .deletingLastPathComponent()
-      .deletingLastPathComponent()
-      .deletingLastPathComponent()
-      .deletingLastPathComponent()
-      .deletingLastPathComponent()
-      .deletingLastPathComponent()
-    let package = Package(location: packageRoot)
 
     // Platforms:
 
@@ -46,8 +50,6 @@ import Saying
 
     // watchOS: from macOS, Xcode (Swift Package Manager), Swift
     // (2015‐04‐24)
-
-    let reportProgress: (String) -> Void = { print($0) }
     
     let arguments = ProcessInfo.processInfo.arguments.dropFirst()
     switch arguments.first {
@@ -73,8 +75,27 @@ import Saying
       try package.testIOS(reportProgress: reportProgress)
     case "test‐watchos":
       try package.testWatchOS(reportProgress: reportProgress)
+    case "list‐native":
+      try listNative(arguments: Array(arguments))
     default:
       try package.testSwift(reportProgress: reportProgress)
+    }
+  }
+
+  static func platform(fromArgument argument: String?) -> Platform.Type {
+    switch argument {
+    case "c":
+      return C.self
+    case "c‐sharp":
+      return CSharp.self
+    case "javascript":
+      return JavaScript.self
+    case "kotlin":
+      return Kotlin.self
+    case "swift":
+      return Swift.self
+    default:
+      fatalError("Unknown platform: “\(argument ?? "")”")
     }
   }
 
@@ -201,5 +222,10 @@ import Saying
       shims: shims.joined(separator: "\n"),
       reportProgress: reportProgress
     )
+  }
+
+  static func listNative(arguments: [String]) throws {
+    let platform = self.platform(fromArgument: arguments.dropFirst().first)
+    try package.listNative(for: platform, reportProgress: reportProgress)
   }
 }
