@@ -106,13 +106,43 @@ enum Kotlin: Platform {
     return "0x\(String(scalar.value, radix: 16, uppercase: true))"
   }
   static func literal(number: String, typeNames: Set<UnicodeText>) -> String {
-    var result = number.replacingOccurrences(of: "−", with: "-")
-    if typeNames.contains(LiteralIntermediate.naturalNumberName)
-      || typeNames.contains(LiteralIntermediate.platformFixedWidthNaturalNumberName)
-      || typeNames.contains(LiteralIntermediate.eightBitNaturalNumberName) {
-      result.append("u")
+    var value = number.replacingOccurrences(of: "−", with: "-")
+    let signSuffix: String
+    let lengthSuffix: String
+    let type: String?
+    if typeNames.contains(LiteralIntermediate.naturalNumberName) {
+      signSuffix = "u"
+      lengthSuffix = "L"
+      type = nil
+    } else if typeNames.contains(LiteralIntermediate.integerName) {
+      signSuffix = ""
+      lengthSuffix = "L"
+      type = nil
+    } else if typeNames.contains(LiteralIntermediate.platformFixedWidthNaturalNumberName) {
+      signSuffix = "u"
+      lengthSuffix = ""
+      type = nil
+    } else if typeNames.contains(LiteralIntermediate.platformFixedWidthIntegerName) {
+      signSuffix = ""
+      lengthSuffix = ""
+      type = nil
+    } else if typeNames.contains(LiteralIntermediate.eightBitNaturalNumberName) {
+      signSuffix = "u"
+      lengthSuffix = ""
+      type = "UByte"
+    } else if typeNames.contains(LiteralIntermediate.memoryOffsetName) {
+      signSuffix = ""
+      lengthSuffix = ""
+      type = nil // Int
+    } else {
+      fatalError("Unknown number literal type: \(typeNames)")
     }
-    return result
+    let literal = "\(value)\(signSuffix)\(lengthSuffix)"
+    if let type = type {
+      return "\(value).to\(type)()"
+    } else {
+      return literal
+    }
   }
   static func literal(byte: String) -> String {
     let base: String
