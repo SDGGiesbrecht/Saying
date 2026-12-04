@@ -23,6 +23,6 @@ extension
    C: “NULL” (“stddef”)
    C♯: “new List<” thing “>()”
    JavaScript: “[]”
-   Kotlin: “listOf()”
+   Kotlin: “listOf<” thing “>()”
    Swift: “[]”
  }
