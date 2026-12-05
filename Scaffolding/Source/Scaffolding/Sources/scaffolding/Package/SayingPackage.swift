@@ -186,7 +186,9 @@ struct Package {
   func listNative(for platform: Platform.Type, reportProgress: (String) -> Void) throws {
     let modules = try loadModules(mode: .debugging)
     for entry in modules
-      .flatMap({ $0.listNative(for: platform).map({ $0.implementation }) })
+      .lazy.map({ $0.listNative(for: platform) })
+      .reduce(Set<UniqueNativeImplementation>(), { $0.union($1) })
+      .lazy.map({ $0.implementation })
       .sorted(by: { $0.lexicographicallyPrecedes($1) }) {
       reportProgress(String(entry))
     }
