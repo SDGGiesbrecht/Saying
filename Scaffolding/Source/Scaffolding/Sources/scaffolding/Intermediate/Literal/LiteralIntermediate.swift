@@ -61,6 +61,9 @@ extension LiteralIntermediate {
   static var unicodeScalarName: UnicodeText {
     return "Unicode scalar"
   }
+  static var stringLiteralOfUnknownLengthName: UnicodeText {
+    return "string literal of unknown length"
+  }
 
   static var naturalNumberName: UnicodeText {
     return "natural number"
@@ -94,7 +97,8 @@ extension LiteralIntermediate {
     errors: inout [ReferenceError]
   ) {
     if type.names.contains(LiteralIntermediate.unicodeTextName)
-        || type.names.contains(LiteralIntermediate.unicodeScalarsName) {
+      || type.names.contains(LiteralIntermediate.unicodeScalarsName)
+      || type.names.contains(LiteralIntermediate.stringLiteralOfUnknownLengthName) {
       return
     } else if type.names.contains(LiteralIntermediate.unicodeScalarName) {
       if !string.unicodeScalars.dropFirst().isEmpty {

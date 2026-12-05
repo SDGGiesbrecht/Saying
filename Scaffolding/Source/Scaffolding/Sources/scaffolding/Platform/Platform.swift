@@ -1433,6 +1433,8 @@ extension Platform {
       return self.literal(byte: literal.string)
     } else if type.names.contains(LiteralIntermediate.unicodeScalarNumericalValueName) {
       return self.literal(unicodeScalarNumericalValue: literal.string)
+    } else if type.names.contains(LiteralIntermediate.stringLiteralOfUnknownLengthName) {
+      return "\u{22}\(sanitize(stringLiteral: literal.string))\u{22}"
     } else {
       return call(scalarLiteral: literal, normalize: normalizeNextNestedLiteral)
     }
