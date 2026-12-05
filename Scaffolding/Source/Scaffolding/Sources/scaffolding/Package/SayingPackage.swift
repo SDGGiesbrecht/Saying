@@ -70,6 +70,30 @@ struct Package {
     }
   }
 
+  func loadModules(mode: CompilationMode) throws -> [ModuleIntermediate] {
+    let sourceModules = try modules()
+    // No real way to declare interdependencies yet; this hard‐codes enough to build Saying itself.
+    assert(sourceModules.first?.isSayingModule == true, "Module interdepency is scrambled.")
+
+    var builtModules: [ModuleIntermediate] = []
+    var testedUses: Set<HashableSourceLocation> = []
+    func getSayingModuleInCurrentState() -> ModuleIntermediate? {
+      return builtModules.first
+    }
+    for module in sourceModules {
+      builtModules.append(
+        try module.build(
+          mode: mode,
+          moduleWideImports: getSayingModuleInCurrentState().map({ [$0] }) ?? [],
+          testedUses: &testedUses,
+          packageURL: location
+        )
+      )
+    }
+
+    return builtModules
+  }
+
   func build(reportProgress: @escaping (String) -> Void) throws {
     try buildSwift(reportProgress: reportProgress)
   }
@@ -157,5 +181,14 @@ struct Package {
       simulatorName = "Apple Watch Series 5 (40mm)"
     #endif
     try testXcode(platform: "watchOS", simulator: simulatorName, reportProgress: reportProgress)
+  }
+
+  func listNative(for platform: Platform.Type, reportProgress: (String) -> Void) throws {
+    let modules = try loadModules(mode: .debugging)
+    for entry in modules
+      .flatMap({ $0.listNative(for: platform).map({ $0.implementation }) })
+      .sorted(by: { $0.lexicographicallyPrecedes($1) }) {
+      reportProgress(String(entry))
+    }
   }
 }

@@ -4341,24 +4341,9 @@ extension Platform {
     shims: String? = nil,
     reportProgress: @escaping (String) -> Void
   ) throws {
-    let sourceModules = try package.modules()
-    // No real way to declare interdependencies yet; this hard‐codes enough to build Saying itself.
-    assert(sourceModules.first?.isSayingModule == true, "Module interdepency is scrambled.")
-
-    var builtModules: [ModuleIntermediate] = []
-    var testedUses: Set<HashableSourceLocation> = []
+    var builtModules = try package.loadModules(mode: mode)
     func getSayingModuleInCurrentState() -> ModuleIntermediate? {
       return builtModules.first
-    }
-    for module in sourceModules {
-      builtModules.append(
-        try module.build(
-          mode: mode,
-          moduleWideImports: getSayingModuleInCurrentState().map({ [$0] }) ?? [],
-          testedUses: &testedUses,
-          packageURL: package.location
-        )
-      )
     }
 
     var testCoverageRegions: Set<UnicodeText> = []

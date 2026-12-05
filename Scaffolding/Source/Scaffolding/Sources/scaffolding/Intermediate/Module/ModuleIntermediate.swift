@@ -502,4 +502,22 @@ extension ModuleIntermediate {
       platform: platform
     )
   }
+
+  func listNative(for platform: Platform.Type) -> Set<UniqueNativeImplementation> {
+    var result: Set<UniqueNativeImplementation> = []
+    for thing in referenceDictionary.allThings() {
+      if let native = platform.nativeType(of: thing) {
+        result.insert(UniqueNativeImplementation(native: native, declaration: thing.declaration))
+      }
+    }
+    for copyReducing in referenceDictionary.allActions() {
+      let action = copyReducing.value
+      if let native = platform.nativeImplementation(of: action),
+        let declaration = action.declaration,
+        let unique = UniqueNativeImplementation(native: native, declaration: declaration) {
+        result.insert(unique)
+      }
+    }
+    return result
+  }
 }
