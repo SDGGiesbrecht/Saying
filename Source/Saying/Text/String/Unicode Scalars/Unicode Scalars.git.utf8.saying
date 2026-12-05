@@ -65,7 +65,7 @@ action (clients)
   [
    English: Skipping the validity check is usually more efficient, because the string literal is most often visible at the call site and obviously valid. However, the caller takes responsibility for the logical soundness of the call. Decoding invalid data may cause a fatal error or result in invalid program state.
   ]
-  test (hidden) {ignore (Unicode scalars of string literal (empty: string literal of unknown length) ending at (“0”: memory offset) skipping validity check)}
+  test (hidden) {ignore (Unicode scalars of string literal (“”: string literal of unknown length) ending at (“0”: memory offset) skipping validity check)}
  ]
  (
   English: Unicode scalars of string literal (uncounted: string literal of unknown length) ending at (end: memory offset) skipping validity check
