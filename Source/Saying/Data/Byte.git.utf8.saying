@@ -29,7 +29,7 @@ action (file)
  [
   test {
    let (• hasher: hasher) start as (create hasher)
-   if most efficient, hash key (example: thing) with (↓ hasher) by hash code
+   if most efficient, hash key (example: byte) with (↓ hasher) by hash code
    affect (↓ hasher)
   }
  ]
@@ -47,7 +47,7 @@ action (file)
  [
   test {
    let (• hasher: hasher) start as (create hasher)
-   if most efficient, hash key (example: thing) with (↓ hasher) by widening
+   if most efficient, hash key (example: byte) with (↓ hasher) by widening
    affect (↓ hasher)
   }
  ]
@@ -86,8 +86,8 @@ use (clients)
    hash key (key: byte) with (hasher: ↓ hasher)
    Swift: “” key “.hash(into: ¤(26)” hasher “)”
    {
-    if most efficient, hash key (key) into (↓ hasher) by hash code
-    if most efficient, hash key (key) into (↓ hasher) by widening
+    if most efficient, hash key (key) with (↓ hasher) by hash code
+    if most efficient, hash key (key) with (↓ hasher) by widening
    }
 
   action (unit)
