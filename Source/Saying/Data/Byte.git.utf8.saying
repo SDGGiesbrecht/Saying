@@ -27,15 +27,39 @@ use (clients)
 
 action (file)
  [
-  test {ignore (direct hash value of (example: byte))}
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: thing) with (↓ hasher) by hash code
+   affect (↓ hasher)
+  }
  ]
- direct hash value of (number: byte)
- hash value
- C: “(unsigned)” number “”
- C♯: “” number “.GetHashCode()”
- JavaScript: “” number “”
- Kotlin: “” number “.hashCode()”
- Swift: “Int(” number “)”
+ (
+  English: if most efficient, hash key (key: byte) with (hasher: ↓ hasher) by hash code
+ )
+ C: “”
+ JavaScript: “”
+ Swift: “”
+ {
+  feed (hash value of (key)) into (↓ hasher)
+ }
+
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: thing) with (↓ hasher) by widening
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: byte) with (hasher: ↓ hasher) by widening
+ )
+ C♯: “”
+ Kotlin: “”
+ Swift: “”
+ {
+  feed (direct hash value of (widen (key))) into (↓ hasher)
+ }
 
 use (clients)
  comparison of (byte) for equality
@@ -62,7 +86,8 @@ use (clients)
    hash key (key: byte) with (hasher: ↓ hasher)
    Swift: “” key “.hash(into: ¤(26)” hasher “)”
    {
-    feed (direct hash value of (key)) into (↓ hasher)
+    if most efficient, hash key (key) into (↓ hasher) by hash code
+    if most efficient, hash key (key) into (↓ hasher) by widening
    }
 
   action (unit)
