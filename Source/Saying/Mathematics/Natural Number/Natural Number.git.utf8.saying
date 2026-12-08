@@ -104,20 +104,6 @@ action (clients)
  Kotlin: “” number “.toULong()”
  Swift: “UInt64(” number “)”
 
-action (unit)
- [
-  test {verify (((“0”: memory offset) as natural number, skipping underflow check) is (zero: natural number))}
- ]
- (
-  English: (offset: memory offset) as natural number, skipping underflow check
- )
- natural number
- C: “(uintmax¤(5F)t)” offset “”
- C♯: “(ulong)” offset “”
- JavaScript: “” offset “”
- Kotlin: “” offset “.toULong()”
- Swift: “UInt64(” offset “)”
-
 use (clients)
  general containers of (natural number)
  {
@@ -127,6 +113,42 @@ use (clients)
    {
     ← zero
    }
+ }
+
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: natural number) with (↓ hasher) by hash code
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: natural number) with (hasher: ↓ hasher) by hash code
+ )
+ C: “”
+ JavaScript: “”
+ Swift: “”
+ {
+  feed (hash value of (key)) into (↓ hasher)
+ }
+
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: natural number) with (↓ hasher) by truncation
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: natural number) with (hasher: ↓ hasher) by truncation
+ )
+ C♯: “”
+ Kotlin: “”
+ Swift: “”
+ {
+  hash part (truncate (key) into platform fixed‐width natural number) with (↓ hasher)
  }
 
 use (clients)
@@ -154,7 +176,8 @@ use (clients)
    hash key (key: natural number) with (hasher: ↓ hasher)
    Swift: “” key “.hash(into: ¤(26)” hasher “)”
    {
-    feed (direct hash value of (key)) into (↓ hasher)
+    if most efficient, hash key (key) with (↓ hasher) by hash code
+    if most efficient, hash key (key) with (↓ hasher) by truncation
    }
 
   action (unit)
@@ -175,18 +198,6 @@ use (clients)
     ← greater example
    }
  }
-
-action (file)
- [
-  test {ignore (direct hash value of (zero: natural number))}
- ]
- direct hash value of (number: natural number)
- hash value
- C: “(unsigned)” number “”
- C♯: “” number “.GetHashCode()”
- JavaScript: “” number “”
- Kotlin: “” number “.hashCode()”
- Swift: “Int(truncatingIfNeeded: ” number “)”
 
 use (clients)
  comparison of (natural number) for order

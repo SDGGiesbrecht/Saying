@@ -71,6 +71,20 @@ action (clients)
  Kotlin: “” number “.toUByte()”
  Swift: “UInt8(” number “)”
 
+action (unit)
+ [
+  test {ignore (reinterpret bits of (example: 8‐bit Unicode code unit) as 8‐bit natural number)}
+ ]
+ (
+  English: reinterpret bits of (unit: 8‐bit Unicode code unit) as 8‐bit natural number
+ )
+ 8‐bit natural number
+ C: “(uint8¤(5F)t)” unit “”
+ C♯: “” unit “”
+ JavaScript: “” unit “”
+ Kotlin: “” unit “.toUByte()”
+ Swift: “” unit “”
+
 use (clients)
  general containers of (8‐bit natural number)
  {
@@ -80,6 +94,42 @@ use (clients)
    {
     ← zero
    }
+ }
+
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: 8‐bit natural number) with (↓ hasher) by hash code
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: 8‐bit natural number) with (hasher: ↓ hasher) by hash code
+ )
+ C: “”
+ JavaScript: “”
+ Swift: “”
+ {
+  feed (hash value of (key)) into (↓ hasher)
+ }
+
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: 8‐bit natural number) with (↓ hasher) by widening
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: 8‐bit natural number) with (hasher: ↓ hasher) by widening
+ )
+ C♯: “”
+ Kotlin: “”
+ Swift: “”
+ {
+  hash part ((key) as platform fixed‐width natural number) with (↓ hasher)
  }
 
 use (clients)
@@ -107,7 +157,8 @@ use (clients)
    hash key (key: 8‐bit natural number) with (hasher: ↓ hasher)
    Swift: “” key “.hash(into: ¤(26)” hasher “)”
    {
-    feed (direct hash value of (key)) into (↓ hasher)
+    if most efficient, hash key (key) with (↓ hasher) by hash code
+    if most efficient, hash key (key) with (↓ hasher) by widening
    }
 
   action (unit)
@@ -128,18 +179,6 @@ use (clients)
     ← greater example
    }
  }
-
-action (file)
- [
-  test {ignore (direct hash value of (zero: 8‐bit natural number))}
- ]
- direct hash value of (number: 8‐bit natural number)
- hash value
- C: “(unsigned)” number “”
- C♯: “” number “.GetHashCode()”
- JavaScript: “” number “”
- Kotlin: “” number “.hashCode()”
- Swift: “Int(” number “)”
 
 use (clients)
  comparison of (8‐bit natural number) for order
