@@ -43,11 +43,25 @@ action (clients)
   English: (number: integer) as platform fixed‐width natural number, skipping overflow check
  )
  platform fixed‐width natural number
- C: “(unsigned)” number “”
  C♯: “(uint)” number “”
+ Swift: “UInt(” number “)”
+ {
+  ← truncate and reinterpret bits of (number) as platform fixed‐width natural number
+ }
+
+action (unit)
+ [
+  test {ignore (truncate and reinterpret bits of (example: integer) as platform fixed‐width natural number)}
+ ]
+ (
+  English: truncate and reinterpret bits of (number: integer) as platform fixed‐width natural number
+ )
+ platform fixed‐width natural number
+ C: “(unsigned)” number “”
+ C♯: “unchecked((uint)” number “)”
  JavaScript: “” number “”
  Kotlin: “” number “.toUInt()”
- Swift: “UInt(” number “)”
+ Swift: “UInt(truncatingIfNeeded: ” number “)”
 
 action (clients)
  [
