@@ -96,6 +96,42 @@ use (clients)
    }
  }
 
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: platform fixed‐width integer) with (↓ hasher) by hash code
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: platform fixed‐width integer) with (hasher: ↓ hasher) by hash code
+ )
+ C: “”
+ JavaScript: “”
+ Swift: “”
+ {
+  feed (hash value of (key)) into (↓ hasher)
+ }
+
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: platform fixed‐width integer) with (↓ hasher) by reinterpretation
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: platform fixed‐width integer) with (hasher: ↓ hasher) by reinterpretation
+ )
+ C♯: “”
+ Kotlin: “”
+ Swift: “”
+ {
+  hash part (reinterpret bits of (key) as platform fixed‐width natural number) with (↓ hasher)
+ }
+
 use (clients)
  comparison of (platform fixed‐width integer) for equality
  {
@@ -121,7 +157,8 @@ use (clients)
    hash key (key: platform fixed‐width integer) with (hasher: ↓ hasher)
    Swift: “” key “.hash(into: ¤(26)” hasher “)”
    {
-    feed (direct hash value of (key)) into (↓ hasher)
+    if most efficient, hash key (key) with (↓ hasher) by hash code
+    if most efficient, hash key (key) with (↓ hasher) by reinterpretation
    }
 
   action (unit)
@@ -142,18 +179,6 @@ use (clients)
     ← greater example
    }
  }
-
-action (file)
- [
-  test {ignore (direct hash value of (zero: platform fixed‐width integer))}
- ]
- direct hash value of (integer: platform fixed‐width integer)
- hash value
- C: “(unsigned)” integer “”
- C♯: “” integer “”
- JavaScript: “” integer “”
- Kotlin: “” integer “”
- Swift: “” integer “”
 
 use (clients)
  comparison of (platform fixed‐width integer) for order

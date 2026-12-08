@@ -57,11 +57,26 @@ action (clients)
   English: (number: platform fixed‐width integer) as platform fixed‐width natural number, skipping underflow check
  )
  platform fixed‐width natural number
- C: “(unsigned)” number “”
  C♯: “(uint)” number “”
+ Swift: “UInt(” number “)”
+ {
+  ← reinterpret bits of (number) as platform fixed‐width natural number
+ }
+
+action (unit)
+ [
+  test {ignore (reinterpret bits of (greatest representable: platform fixed‐width integer) as platform fixed‐width natural number)}
+  test {ignore (reinterpret bits of (least representable: platform fixed‐width integer) as platform fixed‐width natural number)}
+ ]
+ (
+  English: reinterpret bits of (number: platform fixed‐width integer) as platform fixed‐width natural number
+ )
+ platform fixed‐width natural number
+ C: “(unsigned)” number “”
+ C♯: “unchecked((uint)” number “)”
  JavaScript: “” number “”
  Kotlin: “” number “.toUInt()”
- Swift: “UInt(” number “)”
+ Swift: “UInt(bitPattern: ” number “)”
 
 action (clients)
  [
@@ -135,7 +150,7 @@ use (clients)
    }
  }
 
-action (unit)
+action (file)
  [
   test {ignore (direct hash value of (zero: platform fixed‐width natural number))}
  ]

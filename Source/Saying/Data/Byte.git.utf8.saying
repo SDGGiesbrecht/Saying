@@ -58,7 +58,7 @@ action (file)
  Kotlin: “”
  Swift: “”
  {
-  feed (direct hash value of (widen (key))) into (↓ hasher)
+  hash part (widen (key)) with (↓ hasher)
  }
 
 use (clients)
