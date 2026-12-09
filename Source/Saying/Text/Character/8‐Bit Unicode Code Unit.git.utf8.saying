@@ -57,6 +57,21 @@ action (unit)
  Kotlin: “” value “.toByte()”
  Swift: “UInt8(” value “)”
 
+action (file)
+ [
+  test {ignore (widen and reinterpret bits of (example: 8‐bit Unicode code unit) as platform fixed‐width natural number)}
+ ]
+ (
+  English: widen and reinterpret bits of (unit: 8‐bit Unicode code unit) as platform fixed‐width natural number
+ )
+ platform fixed‐width natural number
+ C: “(unsigned)” unit “”
+ JavaScript: “” unit “”
+ Kotlin: “” unit “.toUInt()”
+ {
+  ← (reinterpret bits of (unit) as 8‐bit natural number) as platform fixed‐width natural number
+ }
+
 use (clients)
  general containers of (8‐bit Unicode code unit)
  {
@@ -70,15 +85,39 @@ use (clients)
 
 action (file)
  [
-  test {ignore (direct hash value of (example: 8‐bit Unicode code unit))}
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: 8‐bit Unicode code unit) with (↓ hasher) by hash code
+   affect (↓ hasher)
+  }
  ]
- direct hash value of (number: 8‐bit Unicode code unit)
- hash value
- C: “(unsigned)” number “”
- C♯: “” number “.GetHashCode()”
- JavaScript: “” number “”
- Kotlin: “” number “.hashCode()”
- Swift: “Int(” number “)”
+ (
+  English: if most efficient, hash key (key: 8‐bit Unicode code unit) with (hasher: ↓ hasher) by hash code
+ )
+ C: “”
+ JavaScript: “”
+ Swift: “”
+ {
+  feed (hash value of (key)) into (↓ hasher)
+ }
+
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: 8‐bit Unicode code unit) with (↓ hasher) by widening
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: 8‐bit Unicode code unit) with (hasher: ↓ hasher) by widening
+ )
+ C♯: “”
+ Kotlin: “”
+ Swift: “”
+ {
+  hash part (widen and reinterpret bits of (key) as platform fixed‐width natural number) with (↓ hasher)
+ }
 
 use (clients)
  comparison of (8‐bit Unicode code unit) for equality
@@ -105,7 +144,8 @@ use (clients)
    hash key (key: 8‐bit Unicode code unit) with (hasher: ↓ hasher)
    Swift: “” key “.hash(into: ¤(26)” hasher “)”
    {
-    feed (direct hash value of (key)) into (↓ hasher)
+    if most efficient, hash key (key) with (↓ hasher) by hash code
+    if most efficient, hash key (key) with (↓ hasher) by widening
    }
 
   action (unit)

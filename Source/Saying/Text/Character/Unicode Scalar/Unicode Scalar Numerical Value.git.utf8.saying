@@ -74,17 +74,56 @@ action (unit)
  Kotlin: “” unit “.code”
  Swift: “UInt32(” unit “)”
 
+action (unit)
+ [
+  test {ignore (truncate and reinterpret bits of (example: Unicode scalar numerical value) as platform fixed‐width natural number)}
+ ]
+ (
+  English: truncate and reinterpret bits of (number: Unicode scalar numerical value) as platform fixed‐width natural number
+ )
+ platform fixed‐width natural number
+ C: “(unsigned)” number “”
+ JavaScript: “” number “”
+ Swift: “UInt(” number “)”
+ {
+  ← reinterpret bits of (truncate and reinterpret bits of (number) as platform fixed‐width integer) as platform fixed‐width natural number
+ }
+
 action (file)
  [
-  test {ignore (direct hash value of (example: Unicode scalar numerical value))}
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: Unicode scalar numerical value) with (↓ hasher) by hash code
+   affect (↓ hasher)
+  }
  ]
- direct hash value of (number: Unicode scalar numerical value)
- hash value
- C: “(unsigned)” number “”
- C♯: “” number “.GetHashCode()”
- JavaScript: “” number “”
- Kotlin: “” number “.hashCode()”
- Swift: “Int(truncatingIfNeeded: ” number “)”
+ (
+  English: if most efficient, hash key (key: Unicode scalar numerical value) with (hasher: ↓ hasher) by hash code
+ )
+ C: “”
+ JavaScript: “”
+ Swift: “”
+ {
+  feed (hash value of (key)) into (↓ hasher)
+ }
+
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: Unicode scalar numerical value) with (↓ hasher) by truncation
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: Unicode scalar numerical value) with (hasher: ↓ hasher) by truncation
+ )
+ C♯: “”
+ Kotlin: “”
+ Swift: “”
+ {
+  hash part (truncate and reinterpret bits of (key) as platform fixed‐width natural number) with (↓ hasher)
+ }
 
 use (clients)
  comparison of (Unicode scalar numerical value) for equality
@@ -111,7 +150,8 @@ use (clients)
    hash key (key: Unicode scalar numerical value) with (hasher: ↓ hasher)
    Swift: “” key “.hash(into: ¤(26)” hasher “)”
    {
-    feed (direct hash value of (key)) into (↓ hasher)
+    if most efficient, hash key (key) with (↓ hasher) by hash code
+    if most efficient, hash key (key) with (↓ hasher) by truncation
    }
 
   action (unit)
