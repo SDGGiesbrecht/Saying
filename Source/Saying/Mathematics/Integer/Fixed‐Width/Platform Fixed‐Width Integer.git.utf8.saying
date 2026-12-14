@@ -73,17 +73,17 @@ action (clients)
 
 action (unit)
  [
-  test {verify (((“0”: memory offset) as platform fixed‐width integer, skipping overflow check) is (zero: platform fixed‐width integer))}
+  test {ignore (truncate and reinterpret bits of (example: Unicode scalar numerical value) as platform fixed‐width integer)}
  ]
  (
-  English: (offset: memory offset) as platform fixed‐width integer, skipping overflow check
+  English: truncate and reinterpret bits of (number: Unicode scalar numerical value) as platform fixed‐width integer
  )
  platform fixed‐width integer
- C: “(int)” offset “”
- C♯: “(int)” offset “”
- JavaScript: “” offset “”
- Kotlin: “” offset “.toInt()”
- Swift: “Int(” offset “)”
+ C: “(int)” number “”
+ C♯: “” number “”
+ JavaScript: “” number “”
+ Kotlin: “” number “”
+ Swift: “Int(truncatingIfNeeded: ” number “)”
 
 use (clients)
  general containers of (platform fixed‐width integer)

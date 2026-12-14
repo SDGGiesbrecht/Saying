@@ -29,11 +29,25 @@ action (clients)
   English: (number: natural number) as platform fixed‐width natural number, skipping overflow check
  )
  platform fixed‐width natural number
- C: “(unsigned)” number “”
  C♯: “(uint)” number “”
+ Swift: “UInt(” number “)”
+ {
+  ← truncate (number) into platform fixed‐width natural number
+ }
+
+action (unit)
+ [
+  test {ignore (truncate (example: natural number) into platform fixed‐width natural number)}
+ ]
+ (
+  English: truncate (number: natural number) into platform fixed‐width natural number
+ )
+ platform fixed‐width natural number
+ C: “(unsigned)” number “”
+ C♯: “unchecked((uint)” number “)”
  JavaScript: “” number “”
  Kotlin: “” number “.toUInt()”
- Swift: “UInt(” number “)”
+ Swift: “UInt(truncatingIfNeeded: ” number “)”
 
 action (clients)
  [
@@ -117,6 +131,54 @@ use (clients)
    }
  }
 
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: platform fixed‐width natural number) with (↓ hasher) by hash code
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: platform fixed‐width natural number) with (hasher: ↓ hasher) by hash code
+ )
+ C: “”
+ JavaScript: “”
+ Swift: “”
+ {
+  feed (hash value of (key)) into (↓ hasher)
+ }
+
+action (file)
+ [
+  test {ignore (if possible, (zero: platform fixed‐width natural number) as hash value)}
+ ]
+ if possible, (number: platform fixed‐width natural number) as hash value
+ hash value
+ C: “” number “”
+ JavaScript: “” number “”
+ {
+  ← empty placeholder
+ }
+
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: platform fixed‐width natural number) with (↓ hasher) directly
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: platform fixed‐width natural number) with (hasher: ↓ hasher) directly
+ )
+ C♯: “”
+ Kotlin: “”
+ Swift: “”
+ {
+  feed (if possible, (key) as hash value) into (↓ hasher)
+ }
+
 use (clients)
  comparison of (platform fixed‐width natural number) for equality
  {
@@ -142,7 +204,8 @@ use (clients)
    hash key (key: platform fixed‐width natural number) with (hasher: ↓ hasher)
    Swift: “” key “.hash(into: ¤(26)” hasher “)”
    {
-    feed (direct hash value of (key)) into (↓ hasher)
+    if most efficient, hash key (key) with (↓ hasher) by hash code
+    if most efficient, hash key (key) with (↓ hasher) directly
    }
 
   action (unit)
@@ -163,18 +226,6 @@ use (clients)
     ← greater example
    }
  }
-
-action (file)
- [
-  test {ignore (direct hash value of (zero: platform fixed‐width natural number))}
- ]
- direct hash value of (number: platform fixed‐width natural number)
- hash value
- C: “(unsigned)” number “”
- C♯: “” number “.GetHashCode()”
- JavaScript: “” number “”
- Kotlin: “” number “.hashCode()”
- Swift: “Int(bitPattern: ” number “)”
 
 use (clients)
  comparison of (platform fixed‐width natural number) for order

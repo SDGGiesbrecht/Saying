@@ -61,65 +61,168 @@ action (unit)
  Kotlin: “” integer “”
  Swift: “” integer “”
 
-use (unit)
- general use of (memory offset)
- {
- }
-
 action (unit)
+ [
+  test {verify (((“0”: memory offset) as natural number, skipping underflow check) is (zero: natural number))}
+ ]
  (
-  English: (first: memory offset) is (second: memory offset)
-  English +: (first: [first]) = (second: [second])
-  Deutsch: (erste: [first]) ist (zweite: [second])
-  Deutsch +: (erste: [first]) = (zweite: [second])
-  français : (première: [first]) est (deuxième: [second])
-  français +: (première: [first]) = (deuxième: [second])
-  ελληνικά: (πρώτη: [first]) είναι (δεύτερα: [second])
-  ελληνικά +: (πρώτη: [first]) = (δεύτερα: [second])
-  עברית: (ראשון: [first]) (שני: [second])
-  עברית +: (ראשון: [first]) = (שני: [second])
-  C♯: override (this: [first]).Equals (obj: [second])
-  Kotlin: override (this: [first]).equals (other: [second])
-  Swift: == (lhs: [first]) (rhs: [second])
+  English: (offset: memory offset) as natural number, skipping underflow check
  )
- truth value
- C: “” first “ == ” second “”
- C♯: “” first “ == ” second “”
- JavaScript: “” first “ == ” second “”
- Kotlin: “” first “ == ” second “”
- Swift: «» first “ == ” second „“
-
-action (unit)
- (
-  English: (first: memory offset) is not (second: memory offset)
-  English +: (first: [first]) ≠ (second: [second])
-  Deutsch: (erste: [first]) ist nicht (zweite: [second])
-  Deutsch +: (erste: [first]) ≠ (zweite: [second])
-  français : (première: [first]) n’est pas (deuxième: [second])
-  français +: (première: [first]) ≠ (deuxième: [second])
-  ελληνικά: (πρώτη: [first]) δεν είναι (δεύτερα: [second])
-  ελληνικά +: (πρώτη: [first]) ≠ (δεύτερα: [second])
-  עברית: (ראשון: [first]) לא (שני: [second])
-  עברית +: (ראשון: [first]) ≠ (שני: [second])
- )
- truth value
- C: “” first “ != ” second “”
- C♯: “” first “ != ” second “”
- JavaScript: “” first “ != ” second “”
- Kotlin: “” first “ != ” second “”
- Swift: «» first “ != ” second „“
+ natural number
+ C: “(uintmax¤(5F)t)” offset “”
+ C♯: “(ulong)” offset “”
+ JavaScript: “” offset “”
+ Kotlin: “” offset “.toULong()”
+ Swift: “UInt64(” offset “)”
 
 action (unit)
  [
-  test {ignore (direct hash value of (“0”: memory offset))}
+  test {verify (((“0”: memory offset) as integer) is (zero: integer))}
  ]
- direct hash value of (offset: memory offset)
- hash value
+ (
+  English: (offset: memory offset) as integer
+ )
+ integer
+ C: “(intmax¤(5F)t)” offset “”
+ C♯: “(long)” offset “”
+ JavaScript: “” offset “”
+ Kotlin: “” offset “.toLong()”
+ Swift: “Int64(” offset “)”
+
+action (unit)
+ [
+  test {ignore (truncate and reinterpret bits of (“0”: memory offset) as platform fixed‐width natural number)}
+ ]
+ (
+  English: truncate and reinterpret bits of (offset: memory offset) as platform fixed‐width natural number
+ )
+ platform fixed‐width natural number
  C: “(unsigned)” offset “”
+ JavaScript: “” offset “”
+ {
+  ← reinterpret bits of (truncate and reinterpret bits of (offset) as platform fixed‐width integer) as platform fixed‐width natural number
+ }
+
+action (unit)
+ [
+  test {verify (((“0”: memory offset) as platform fixed‐width integer, skipping overflow check) is (zero: platform fixed‐width integer))}
+ ]
+ (
+  English: (offset: memory offset) as platform fixed‐width integer, skipping overflow check
+ )
+ platform fixed‐width integer
+ {
+  ← truncate and reinterpret bits of (offset) as platform fixed‐width integer
+ }
+
+action (unit)
+ [
+  test {ignore (truncate and reinterpret bits of (“0”: memory offset) as platform fixed‐width integer)}
+ ]
+ (
+  English: truncate and reinterpret bits of (offset: memory offset) as platform fixed‐width integer
+ )
+ platform fixed‐width integer
+ C: “(int)” offset “”
  C♯: “” offset “”
  JavaScript: “” offset “”
  Kotlin: “” offset “”
  Swift: “” offset “”
+
+use (unit)
+ general containers of (memory offset)
+ {
+  action (unit)
+   example
+   memory offset
+   {
+    ← “0”
+   }
+ }
+
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: memory offset) with (↓ hasher) by hash code
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: memory offset) with (hasher: ↓ hasher) by hash code
+ )
+ C: “”
+ JavaScript: “”
+ Swift: “”
+ {
+  feed (hash value of (key)) into (↓ hasher)
+ }
+
+action (file)
+ [
+  test {
+   let (• hasher: hasher) start as (create hasher)
+   if most efficient, hash key (example: memory offset) with (↓ hasher) by truncation
+   affect (↓ hasher)
+  }
+ ]
+ (
+  English: if most efficient, hash key (key: memory offset) with (hasher: ↓ hasher) by truncation
+ )
+ C♯: “”
+ Kotlin: “”
+ Swift: “”
+ {
+  hash part (truncate and reinterpret bits of (key) as platform fixed‐width natural number) with (↓ hasher)
+ }
+
+use (unit)
+ comparison of (memory offset) for equality
+ {
+  action (unit)
+   (first: memory offset) is (second: memory offset)
+   truth value
+   C: “” first “ == ” second “”
+   C♯: “” first “ == ” second “”
+   JavaScript: “” first “ == ” second “”
+   Kotlin: “” first “ == ” second “”
+   Swift: «» first “ == ” second „“
+
+  action (unit)
+   (first: memory offset) is not (second: memory offset)
+   truth value
+   C: “” first “ != ” second “”
+   C♯: “” first “ != ” second “”
+   JavaScript: “” first “ != ” second “”
+   Kotlin: “” first “ != ” second “”
+   Swift: «» first “ != ” second „“
+
+  action (unit)
+   hash key (key: memory offset) with (hasher: ↓ hasher)
+   Swift: “” key “.hash(into: ¤(26)” hasher “)”
+   {
+    if most efficient, hash key (key) with (↓ hasher) by hash code
+    if most efficient, hash key (key) with (↓ hasher) by truncation
+   }
+
+  action (unit)
+   (
+    English: hash value of (key: memory offset)
+   )
+   hash value
+   C♯: “” key “.GetHashCode()”
+   Kotlin: “” key “.hashCode()”
+   {
+    ← hash value of (key) according to default comparison for equality
+   }
+
+  action (unit)
+   differing example
+   memory offset
+   {
+    ← “1”
+   }
+ }
 
 action (unit)
  [

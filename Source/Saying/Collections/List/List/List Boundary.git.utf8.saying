@@ -101,7 +101,7 @@ use (clients)
    hash key (key: list boundary) with (hasher: ↓ hasher)
    Swift: “” key “.hash(into: ¤(26)” hasher “)”
    {
-    feed (direct hash value of ((offset) of (key))) into (↓ hasher)
+    hash part ((offset) of (key)) with (↓ hasher)
    }
 
   action (unit)

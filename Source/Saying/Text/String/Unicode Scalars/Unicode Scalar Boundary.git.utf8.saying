@@ -66,47 +66,34 @@ use (clients)
 
 action (file)
  [
-  test {ignore (direct hash value of (example: Unicode scalar boundary))}
- ]
- direct hash value of (boundary: Unicode scalar boundary)
- hash value
- C♯: “” boundary “”
- JavaScript: “” boundary “”
- Kotlin: “” boundary “”
- {
-  ← empty placeholder
- }
-
-action (file)
- [
   test {
    let (• hasher: hasher) start as (create hasher)
-   if most efficient, hash key (example: Unicode scalar boundary) with (↓ hasher) directly
+   if most efficient, hash key (example: Unicode scalar boundary) with (↓ hasher) by hash code
    affect (↓ hasher)
   }
  ]
  (
-  English: if most efficient, hash key (key: Unicode scalar boundary) with (hasher: ↓ hasher) directly
+  English: if most efficient, hash key (key: Unicode scalar boundary) with (hasher: ↓ hasher) by hash code
  )
  C: “”
+ JavaScript: “”
  Swift: “”
  {
-  feed (direct hash value of (key)) into (↓ hasher)
+  feed (hash value of (key)) into (↓ hasher)
  }
 
 action (file)
  [
   test {
    let (• hasher: hasher) start as (create hasher)
-   if most efficient, hash key (example: Unicode scalar boundary) with (↓ hasher) by 8‐bit
+   if most efficient, hash key (example: Unicode scalar boundary) with (↓ hasher) by parts
    affect (↓ hasher)
   }
  ]
  (
-  English: if most efficient, hash key (key: Unicode scalar boundary) with (hasher: ↓ hasher) by 8‐bit
+  English: if most efficient, hash key (key: Unicode scalar boundary) with (hasher: ↓ hasher) by parts
  )
  C♯: “”
- JavaScript: “”
  Kotlin: “”
  Swift: “”
  {
@@ -142,8 +129,8 @@ use (clients)
    hash key (key: Unicode scalar boundary) with (hasher: ↓ hasher)
    Swift: “” key “.hash(into: ¤(26)” hasher “)”
    {
-    if most efficient, hash key (key) with (↓ hasher) directly
-    if most efficient, hash key (key) with (↓ hasher) by 8‐bit
+    if most efficient, hash key (key) with (↓ hasher) by hash code
+    if most efficient, hash key (key) with (↓ hasher) by parts
    }
 
   action (unit)
