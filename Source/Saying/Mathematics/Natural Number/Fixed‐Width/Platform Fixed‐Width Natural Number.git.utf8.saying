@@ -158,7 +158,7 @@ action (file)
  C: “” number “”
  JavaScript: “” number “”
  {
-  ← empty placeholder
+  ← starting value
  }
 
 action (file)

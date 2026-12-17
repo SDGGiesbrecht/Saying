@@ -21,16 +21,31 @@ thing (clients)
    Swift: “”
  }
 
+action (file)
+ [
+  test {ignore (if possible, hasher with (starting value))}
+ ]
+ (
+  English: if possible, hasher with (value: hash value)
+ )
+ hasher
+ C: “” value “”
+ JavaScript: “” value “”
+ Kotlin: “” value “”
+ {
+  ← create hasher
+ }
+
 action (clients)
  (
   English: create hasher
  )
  hasher
- C: “0”
  C♯: “new HashCode()”
- JavaScript: “0”
- Kotlin: “0”
  Swift: “Hasher()”
+ {
+  ← if possible, hasher with (starting value)
+ }
 
 use (clients)
  general use of (hasher)
