@@ -12,6 +12,20 @@ use (unit)
  {
  }
 
+action (file)
+ [
+  test {ignore (starting value: hash value)}
+ ]
+ (
+  English: literal hash value from (natural: platform fixed‐width natural number) or (integer: platform fixed‐width integer)
+ )
+ hash value
+ C: “” natural “”
+ C♯: “” integer “”
+ JavaScript: “” natural “”
+ Kotlin: “” integer “”
+ Swift: “” integer “”
+
 action (unit)
  [
   test {ignore (starting value: hash value)}
@@ -20,11 +34,9 @@ action (unit)
   English: starting value
  )
  hash value
- C: “0”
- C♯: “0”
- JavaScript: “0”
- Kotlin: “0”
- Swift: “0”
+ {
+  ← literal hash value from (“0”: platform fixed‐width natural number) or (“0”: platform fixed‐width integer)
+ }
 
 action (unit)
  [
