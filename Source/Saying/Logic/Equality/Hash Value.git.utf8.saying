@@ -14,10 +14,10 @@ use (unit)
 
 action (unit)
  [
-  test {ignore (empty placeholder: hash value)}
+  test {ignore (starting value: hash value)}
  ]
  (
-  English: empty placeholder
+  English: starting value
  )
  hash value
  C: “0”
