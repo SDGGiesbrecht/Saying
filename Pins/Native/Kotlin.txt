@@ -1,0 +1,347 @@
+!◌
+++◌
+++◌
+++◌
+++◌
+++◌
+++◌
+++◌
+++◌
+--◌
+--◌
+--◌
+--◌
+--◌
+--◌
+--◌
+-◌
+-◌
+-◌
+0
+0
+1
+Boolean
+Byte
+Byte
+Char
+Int
+Int
+Int
+Int
+Int
+Int
+Int
+Int
+Int
+Int
+Int.MAX_VALUE
+Int.MAX_VALUE
+Int.MIN_VALUE
+List<◌>
+List<◌>
+Long
+Math.addExact(◌, ◌)
+Math.multiplyExact(◌, ◌)
+Set<◌>
+String
+String
+String(◌.toByteArray(), Charsets.UTF_8)
+StringBuilder(◌).appendCodePoint(◌).toString()
+StringBuilder(◌).insert(◌, ◌).toString()
+UByte
+UByte.MAX_VALUE
+UByte.MIN_VALUE
+UInt
+UInt.MAX_VALUE
+UInt.MIN_VALUE
+ULong
+assert(◌) { currentTest }
+break
+continue
+if (◌) {◌}
+if (◌) {◌} else {◌}
+listOf<◌>()
+listOf<◌>()
+setOf()
+try {◌} finally {◌}
+val ◌ = ◌; if (◌ != null) { val ◌ = ◌◌}
+val ◌ = ◌; if (◌ != null) { val ◌ = ◌◌} else {◌}
+val ◌: ◌ = ◌
+var ◌: ◌ = ◌
+while (◌) {◌}
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌ != null
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ % ◌
+◌ && ◌
+◌ * ◌
+◌ * ◌
+◌ + 1
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ -= ◌
+◌ -= ◌
+◌ -= ◌
+◌ -= ◌
+◌ -= ◌
+◌ / ◌
+◌ / ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ = Objects.hash(◌, ◌)
+◌ = ◌
+◌ == null
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ and ◌
+◌ and ◌
+◌ or ◌
+◌ or ◌
+◌ shl ◌
+◌ shl ◌
+◌ shr ◌
+◌ ushr ◌
+◌ xor ◌
+◌ xor ◌
+◌ || ◌
+◌.code
+◌.codePointAt(◌)
+◌.codePointAt(◌)
+◌.firstOrNull()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.hashCode()
+◌.indexOf(◌)
+◌.inv()
+◌.isEmpty()
+◌.isEmpty()
+◌.isNotEmpty()
+◌.isNotEmpty()
+◌.joinToString(◌)
+◌.lastOrNull()
+◌.length
+◌.offsetByCodePoints(◌, -1)
+◌.offsetByCodePoints(◌, 1)
+◌.removeRange(◌, ◌)
+◌.replace(◌, ◌)
+◌.replaceRange(◌, ◌, ◌)
+◌.size
+◌.size
+◌.slice(◌..<◌)
+◌.slice(◌..<◌)
+◌.toByte()
+◌.toByte()
+◌.toByte()
+◌.toByte()
+◌.toChar()
+◌.toInt()
+◌.toInt()
+◌.toInt()
+◌.toInt()
+◌.toInt()
+◌.toInt()
+◌.toInt()
+◌.toInt()
+◌.toLong()
+◌.toLong()
+◌.toLong()
+◌.toLong()
+◌.toLong()
+◌.toMutableList().apply { add(◌) }.toList()
+◌.toMutableList().apply { add(◌, ◌) }.toList()
+◌.toMutableList().apply { addAll(◌, ◌) }.toList()
+◌.toMutableList().apply { removeAt(◌) }.toList()
+◌.toMutableList().apply { this[◌] = ◌ }.toList()
+◌.toUByte()
+◌.toUByte()
+◌.toUByte()
+◌.toUByte()
+◌.toUByte()
+◌.toUInt()
+◌.toUInt()
+◌.toUInt()
+◌.toUInt()
+◌.toUInt()
+◌.toUInt()
+◌.toULong()
+◌.toULong()
+◌.toULong()
+◌.toULong()
+◌.toULong()
+◌.toULong()
+◌?
+◌[◌]
+◌[◌]
+◌[◌]
