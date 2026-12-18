@@ -12,6 +12,24 @@ extension
    {
    }
 
+  use (file)
+   general use of (list literal of unknown length containing (thing))
+   {
+   }
+
+  action (file)
+   [
+    test {ignore (if possible, list literal of unknown length at (unallocated): list literal of unknown length containing (truth value))}
+   ]
+   (
+    English: if possible, list literal of unknown length at (address: memory address)
+   )
+   list literal of unknown length containing (thing)
+   C: “” address “”
+   {
+    ← empty
+   }
+
   action (unit)
    (
     English: empty
@@ -20,9 +38,11 @@ extension
     ελληνικά: άδειος
    )
    list literal of unknown length containing (thing)
-   C: “NULL” (“stddef”)
    C♯: “new List<” thing “>()”
    JavaScript: “[]”
    Kotlin: “listOf<” thing “>()”
    Swift: “[]”
+   {
+    ← if possible, list literal of unknown length at (unallocated)
+   }
  }
