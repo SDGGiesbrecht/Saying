@@ -187,10 +187,21 @@ struct Package {
     return try loadModules(mode: .debugging)
   }
   func listNative(in modules: [ModuleIntermediate], platform: Platform.Type) -> [UnicodeText] {
-    return modules
+    let entries = modules
       .lazy.map({ $0.listNative(for: platform) })
-      .reduce(Set<UniqueNativeImplementation>(), { $0.union($1) })
-      .lazy.map({ $0.implementation })
+      .reduce([UniqueNativeImplementation: [UnicodeText]](), { UniqueNativeImplementation.union($0, $1) })
+    var counts: [UnicodeText: Int] = [:]
+    for entry in entries.keys {
+      counts[entry.implementation, default: 0] += 1
+    }
+    return entries
+      .lazy.map({ implementation, annotation in
+        if annotation.isEmpty || counts[implementation.implementation] ?? 0 <= 1 {
+          return implementation.implementation
+        } else {
+          return "\(implementation.implementation) • \(annotation.joined(separator: ", "))"
+        }
+      })
       .sorted(by: { $0.lexicographicallyPrecedes($1) })
   }
 }

@@ -1,24 +1,24 @@
 !◌
 ++◌
 ++◌
-++◌
-++◌
-++◌
-++◌
-++◌
-++◌
+++◌ • Int
+++◌ • Int
+++◌ • Long
+++◌ • UByte
+++◌ • UInt
+++◌ • ULong
 --◌
---◌
---◌
---◌
---◌
---◌
---◌
--◌
--◌
--◌
+--◌ • Int
+--◌ • Int
+--◌ • Long
+--◌ • UByte
+--◌ • UInt
+--◌ • ULong
+-◌ • Int
+-◌ • Int
+-◌ • Long
 0
-0
+0 • String
 1
 Boolean
 Byte
@@ -69,128 +69,91 @@ val ◌ = ◌; if (◌ != null) { val ◌ = ◌◌} else {◌}
 val ◌: ◌ = ◌
 var ◌: ◌ = ◌
 while (◌) {◌}
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
 ◌ != null
 ◌ != ◌
 ◌ != ◌
 ◌ != ◌
 ◌ != ◌
 ◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
+◌ != ◌ • Boolean
+◌ != ◌ • Byte
+◌ != ◌ • Byte
+◌ != ◌ • Int
+◌ != ◌ • Int
+◌ != ◌ • Int
+◌ != ◌ • Int
+◌ != ◌ • Int
+◌ != ◌ • Int
+◌ != ◌ • Int
+◌ != ◌ • Int
+◌ != ◌ • Long
+◌ != ◌ • String
+◌ != ◌ • UByte
+◌ != ◌ • UInt
+◌ != ◌ • ULong
 ◌ % ◌
 ◌ && ◌
-◌ * ◌
-◌ * ◌
+◌ * ◌ • Int
+◌ * ◌ • Int
 ◌ + 1
 ◌ + ◌
 ◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
+◌ + ◌ • Int
+◌ + ◌ • Int
+◌ + ◌ • Int
+◌ + ◌ • Int
+◌ + ◌ • Int
+◌ + ◌ • Long
+◌ + ◌ • String
+◌ + ◌ • String
+◌ + ◌ • UByte
+◌ + ◌ • UInt
+◌ + ◌ • ULong
 ◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
+◌ += ◌ • Char, String
+◌ += ◌ • Int
+◌ += ◌ • Int
+◌ += ◌ • Long
+◌ += ◌ • String
+◌ += ◌ • UInt
+◌ += ◌ • ULong
 ◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ / ◌
-◌ / ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
+◌ - ◌ • Int
+◌ - ◌ • Int
+◌ - ◌ • Int
+◌ - ◌ • Long
+◌ - ◌ • UByte
+◌ - ◌ • UInt
+◌ - ◌ • ULong
+◌ -= ◌ • Int
+◌ -= ◌ • Int
+◌ -= ◌ • Long
+◌ -= ◌ • UInt
+◌ -= ◌ • ULong
+◌ / ◌ • Int
+◌ / ◌ • Int
+◌ < ◌ • Int
+◌ < ◌ • Int
+◌ < ◌ • Int
+◌ < ◌ • Int
+◌ < ◌ • Int
+◌ < ◌ • Int
+◌ < ◌ • Int
+◌ < ◌ • Long
+◌ < ◌ • UByte
+◌ < ◌ • UInt
+◌ < ◌ • ULong
+◌ <= ◌ • Int
+◌ <= ◌ • Int
+◌ <= ◌ • Int
+◌ <= ◌ • Int
+◌ <= ◌ • Int
+◌ <= ◌ • Int
+◌ <= ◌ • Int
+◌ <= ◌ • Long
+◌ <= ◌ • UByte
+◌ <= ◌ • UInt
+◌ <= ◌ • ULong
 ◌ = Objects.hash(◌, ◌)
 ◌ = ◌
 ◌ == null
@@ -205,59 +168,59 @@ while (◌) {◌}
 ◌ == ◌
 ◌ == ◌
 ◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ and ◌
-◌ and ◌
-◌ or ◌
-◌ or ◌
-◌ shl ◌
-◌ shl ◌
+◌ == ◌ • Boolean
+◌ == ◌ • Byte
+◌ == ◌ • Byte
+◌ == ◌ • Int
+◌ == ◌ • Int
+◌ == ◌ • Int
+◌ == ◌ • Int
+◌ == ◌ • Int
+◌ == ◌ • Int
+◌ == ◌ • Int
+◌ == ◌ • Int
+◌ == ◌ • Long
+◌ == ◌ • String
+◌ == ◌ • String
+◌ == ◌ • UByte
+◌ == ◌ • UInt
+◌ == ◌ • ULong
+◌ > ◌ • Int
+◌ > ◌ • Int
+◌ > ◌ • Int
+◌ > ◌ • Int
+◌ > ◌ • Int
+◌ > ◌ • Int
+◌ > ◌ • Int
+◌ > ◌ • Long
+◌ > ◌ • UByte
+◌ > ◌ • UInt
+◌ > ◌ • ULong
+◌ >= ◌ • Int
+◌ >= ◌ • Int
+◌ >= ◌ • Int
+◌ >= ◌ • Int
+◌ >= ◌ • Int
+◌ >= ◌ • Int
+◌ >= ◌ • Int
+◌ >= ◌ • Long
+◌ >= ◌ • UByte
+◌ >= ◌ • UInt
+◌ >= ◌ • ULong
+◌ and ◌ • Int
+◌ and ◌ • UInt
+◌ or ◌ • Int
+◌ or ◌ • UInt
+◌ shl ◌ • Int
+◌ shl ◌ • Int, UInt
 ◌ shr ◌
 ◌ ushr ◌
-◌ xor ◌
-◌ xor ◌
+◌ xor ◌ • Int
+◌ xor ◌ • UInt
 ◌ || ◌
 ◌.code
-◌.codePointAt(◌)
-◌.codePointAt(◌)
+◌.codePointAt(◌) • Int, String
+◌.codePointAt(◌) • Int, String
 ◌.firstOrNull()
 ◌.hashCode()
 ◌.hashCode()
@@ -266,29 +229,29 @@ while (◌) {◌}
 ◌.hashCode()
 ◌.hashCode()
 ◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
+◌.hashCode() • Boolean
+◌.hashCode() • Boolean
+◌.hashCode() • Byte
+◌.hashCode() • Byte
+◌.hashCode() • Int
+◌.hashCode() • Int
+◌.hashCode() • Int
+◌.hashCode() • Int
+◌.hashCode() • Int
+◌.hashCode() • Int
+◌.hashCode() • Int
+◌.hashCode() • Int
+◌.hashCode() • Long
+◌.hashCode() • String
+◌.hashCode() • UByte
+◌.hashCode() • UInt
+◌.hashCode() • ULong
 ◌.indexOf(◌)
 ◌.inv()
 ◌.isEmpty()
-◌.isEmpty()
+◌.isEmpty() • String
 ◌.isNotEmpty()
-◌.isNotEmpty()
+◌.isNotEmpty() • String
 ◌.joinToString(◌)
 ◌.lastOrNull()
 ◌.length
@@ -300,48 +263,48 @@ while (◌) {◌}
 ◌.size
 ◌.size
 ◌.slice(◌..<◌)
-◌.slice(◌..<◌)
-◌.toByte()
-◌.toByte()
-◌.toByte()
-◌.toByte()
+◌.slice(◌..<◌) • Int, String
+◌.toByte() • Int
+◌.toByte() • Int
+◌.toByte() • UInt
+◌.toByte() • ULong
 ◌.toChar()
-◌.toInt()
-◌.toInt()
-◌.toInt()
-◌.toInt()
-◌.toInt()
-◌.toInt()
-◌.toInt()
-◌.toInt()
-◌.toLong()
-◌.toLong()
-◌.toLong()
-◌.toLong()
-◌.toLong()
+◌.toInt() • Byte
+◌.toInt() • Byte
+◌.toInt() • Int
+◌.toInt() • Long
+◌.toInt() • UByte
+◌.toInt() • UInt
+◌.toInt() • ULong
+◌.toInt() • ULong
+◌.toLong() • Int
+◌.toLong() • Int
+◌.toLong() • UByte
+◌.toLong() • UInt
+◌.toLong() • ULong
 ◌.toMutableList().apply { add(◌) }.toList()
 ◌.toMutableList().apply { add(◌, ◌) }.toList()
 ◌.toMutableList().apply { addAll(◌, ◌) }.toList()
 ◌.toMutableList().apply { removeAt(◌) }.toList()
 ◌.toMutableList().apply { this[◌] = ◌ }.toList()
-◌.toUByte()
-◌.toUByte()
-◌.toUByte()
-◌.toUByte()
-◌.toUByte()
-◌.toUInt()
-◌.toUInt()
-◌.toUInt()
-◌.toUInt()
-◌.toUInt()
-◌.toUInt()
-◌.toULong()
-◌.toULong()
-◌.toULong()
-◌.toULong()
-◌.toULong()
-◌.toULong()
+◌.toUByte() • Byte
+◌.toUByte() • Int
+◌.toUByte() • Long
+◌.toUByte() • UInt
+◌.toUByte() • ULong
+◌.toUInt() • Byte
+◌.toUInt() • Byte
+◌.toUInt() • Int
+◌.toUInt() • Long
+◌.toUInt() • UByte
+◌.toUInt() • ULong
+◌.toULong() • Int
+◌.toULong() • Int
+◌.toULong() • Int
+◌.toULong() • Long
+◌.toULong() • UByte
+◌.toULong() • UInt
 ◌?
 ◌[◌]
 ◌[◌]
-◌[◌]
+◌[◌] • Int, String

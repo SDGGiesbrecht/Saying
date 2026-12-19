@@ -1,57 +1,57 @@
 !◌
-(byte)◌
-(byte)◌
-(byte)◌
-(byte)◌
-(byte)◌
-(byte)◌
-(byte)◌
+(byte)◌ • int
+(byte)◌ • int
+(byte)◌ • int
+(byte)◌ • long
+(byte)◌ • uint
+(byte)◌ • ulong
+(byte)◌ • ulong
 (char)◌
-(int)◌
-(int)◌
-(int)◌
-(int)◌
-(int)◌
-(int)◌
-(int)◌
-(int)◌
-(int)◌
-(long)◌
-(long)◌
-(long)◌
-(long)◌
-(long)◌
-(uint)◌
-(uint)◌
-(uint)◌
-(uint)◌
-(uint)◌
-(ulong)◌
-(ulong)◌
-(ulong)◌
-(ulong)◌
-(ulong)◌
-(ulong)◌
+(int)◌ • byte
+(int)◌ • byte
+(int)◌ • byte
+(int)◌ • char
+(int)◌ • int
+(int)◌ • long
+(int)◌ • uint
+(int)◌ • ulong
+(int)◌ • ulong
+(long)◌ • byte
+(long)◌ • int
+(long)◌ • int
+(long)◌ • uint
+(long)◌ • ulong
+(uint)◌ • byte
+(uint)◌ • byte
+(uint)◌ • int
+(uint)◌ • long
+(uint)◌ • ulong
+(ulong)◌ • byte
+(ulong)◌ • int
+(ulong)◌ • int
+(ulong)◌ • int
+(ulong)◌ • long
+(ulong)◌ • uint
 ++◌
 ++◌
-++◌
-++◌
-++◌
-++◌
-++◌
-++◌
+++◌ • byte
+++◌ • int
+++◌ • int
+++◌ • long
+++◌ • uint
+++◌ • ulong
 --◌
---◌
---◌
---◌
---◌
---◌
---◌
--◌
--◌
--◌
+--◌ • byte
+--◌ • int
+--◌ • int
+--◌ • long
+--◌ • uint
+--◌ • ulong
+-◌ • int
+-◌ • int
+-◌ • long
 0
-0
+0 • string
 0xD800 <= ◌[◌] && ◌[◌] < 0xDC00 ? ◌ + 2 : ◌ + 1
 0xDC00 <= ◌[◌ - 1] && ◌[◌ - 1] < 0xE000 ? ◌ - 2 : ◌ - 1
 1
@@ -62,8 +62,8 @@ HashSet<◌>
 List<◌>
 List<◌>
 Rune
-Rune.GetRuneAt(◌, ◌)
-Rune.GetRuneAt(◌, ◌)
+Rune.GetRuneAt(◌, ◌) • int, string
+Rune.GetRuneAt(◌, ◌) • int, string
 String.Join(◌, ◌)
 StringComparison
 StringComparison.Ordinal
@@ -107,182 +107,149 @@ uint.MinValue
 ulong
 unchecked { ◌ <<= ◌; }
 unchecked((byte)◌)
-unchecked((uint)◌)
-unchecked((uint)◌)
-unchecked((uint)◌)
+unchecked((uint)◌) • int
+unchecked((uint)◌) • long
+unchecked((uint)◌) • ulong
 while (◌) {◌}
 ~◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
+◌ != ◌ • Rune
+◌ != ◌ • bool
+◌ != ◌ • byte
+◌ != ◌ • byte
+◌ != ◌ • byte
+◌ != ◌ • int
+◌ != ◌ • int
+◌ != ◌ • int
+◌ != ◌ • int
+◌ != ◌ • int
+◌ != ◌ • int
+◌ != ◌ • int
+◌ != ◌ • long
+◌ != ◌ • string
+◌ != ◌ • uint
+◌ != ◌ • ulong
 ◌ % ◌
-◌ & ◌
-◌ & ◌
+◌ & ◌ • int
+◌ & ◌ • uint
 ◌ && ◌
-◌ &= ◌
-◌ &= ◌
-◌ * ◌
-◌ * ◌
+◌ &= ◌ • byte
+◌ &= ◌ • int
+◌ * ◌ • int
+◌ * ◌ • int
 ◌ + 1
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
+◌ + ◌ • int
+◌ + ◌ • int
+◌ + ◌ • int
+◌ + ◌ • int
+◌ + ◌ • int
+◌ + ◌ • long
+◌ + ◌ • string
+◌ + ◌ • string
+◌ + ◌ • uint
+◌ + ◌ • ulong
+◌ += ◌ • byte
+◌ += ◌ • char, string
+◌ += ◌ • int
+◌ += ◌ • int
+◌ += ◌ • long
+◌ += ◌ • string
+◌ += ◌ • uint
+◌ += ◌ • ulong
 ◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ / ◌
-◌ / ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
+◌ - ◌ • int
+◌ - ◌ • int
+◌ - ◌ • int
+◌ - ◌ • long
+◌ - ◌ • uint
+◌ - ◌ • ulong
+◌ -= ◌ • byte
+◌ -= ◌ • int
+◌ -= ◌ • int
+◌ -= ◌ • long
+◌ -= ◌ • uint
+◌ -= ◌ • ulong
+◌ / ◌ • int
+◌ / ◌ • int
+◌ < ◌ • byte
+◌ < ◌ • int
+◌ < ◌ • int
+◌ < ◌ • int
+◌ < ◌ • int
+◌ < ◌ • int
+◌ < ◌ • int
+◌ < ◌ • int
+◌ < ◌ • long
+◌ < ◌ • uint
+◌ < ◌ • ulong
 ◌ << ◌
 ◌ <<= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
+◌ <= ◌ • byte
+◌ <= ◌ • int
+◌ <= ◌ • int
+◌ <= ◌ • int
+◌ <= ◌ • int
+◌ <= ◌ • int
+◌ <= ◌ • int
+◌ <= ◌ • int
+◌ <= ◌ • long
+◌ <= ◌ • uint
+◌ <= ◌ • ulong
 ◌ = ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
+◌ == ◌ • Rune
+◌ == ◌ • bool
+◌ == ◌ • byte
+◌ == ◌ • byte
+◌ == ◌ • byte
+◌ == ◌ • int
+◌ == ◌ • int
+◌ == ◌ • int
+◌ == ◌ • int
+◌ == ◌ • int
+◌ == ◌ • int
+◌ == ◌ • int
+◌ == ◌ • long
+◌ == ◌ • string
+◌ == ◌ • string
+◌ == ◌ • uint
+◌ == ◌ • ulong
+◌ > ◌ • byte
+◌ > ◌ • int
+◌ > ◌ • int
+◌ > ◌ • int
+◌ > ◌ • int
+◌ > ◌ • int
+◌ > ◌ • int
+◌ > ◌ • int
+◌ > ◌ • long
+◌ > ◌ • uint
+◌ > ◌ • ulong
+◌ >= ◌ • byte
+◌ >= ◌ • int
+◌ >= ◌ • int
+◌ >= ◌ • int
+◌ >= ◌ • int
+◌ >= ◌ • int
+◌ >= ◌ • int
+◌ >= ◌ • int
+◌ >= ◌ • long
+◌ >= ◌ • uint
+◌ >= ◌ • ulong
 ◌ >> ◌
-◌ >>= ◌
-◌ >>= ◌
-◌ ^ ◌
-◌ ^ ◌
-◌ ^= ◌
-◌ ^= ◌
-◌ | ◌
-◌ | ◌
-◌ |= ◌
-◌ |= ◌
+◌ >>= ◌ • byte, int
+◌ >>= ◌ • int
+◌ ^ ◌ • int
+◌ ^ ◌ • uint
+◌ ^= ◌ • byte
+◌ ^= ◌ • int
+◌ | ◌ • int
+◌ | ◌ • uint
+◌ |= ◌ • byte
+◌ |= ◌ • int
 ◌ || ◌
 ◌ ◌ = ◌
 ◌ ◌ = ◌
 ◌.Add(◌)
-◌.Add(◌)
+◌.Add(◌) • HashCode, int
 ◌.AddRange(◌)
 ◌.Concat(◌).ToList()
 ◌.Count
@@ -291,27 +258,27 @@ while (◌) {◌}
 ◌.GetHashCode()
 ◌.GetHashCode()
 ◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
+◌.GetHashCode() • Rune
+◌.GetHashCode() • bool
+◌.GetHashCode() • bool
+◌.GetHashCode() • byte
+◌.GetHashCode() • byte
+◌.GetHashCode() • byte
+◌.GetHashCode() • int
+◌.GetHashCode() • int
+◌.GetHashCode() • int
+◌.GetHashCode() • int
+◌.GetHashCode() • int
+◌.GetHashCode() • int
+◌.GetHashCode() • int
+◌.GetHashCode() • long
+◌.GetHashCode() • string
+◌.GetHashCode() • uint
+◌.GetHashCode() • ulong
 ◌.GetRange(◌, ◌ - ◌)
 ◌.IndexOf(◌, ◌)
 ◌.Insert(◌, ◌)
-◌.Insert(◌, ◌)
+◌.Insert(◌, ◌) • int, string
 ◌.InsertRange(◌, ◌)
 ◌.Length
 ◌.Prepend(◌).ToList()
@@ -328,5 +295,5 @@ while (◌) {◌}
 ◌.ToString()
 ◌[◌]
 ◌[◌]
-◌[◌]
 ◌[◌] = ◌
+◌[◌] • int, string
