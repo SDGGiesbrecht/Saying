@@ -503,11 +503,12 @@ extension ModuleIntermediate {
     )
   }
 
-  func listNative(for platform: Platform.Type) -> Set<UniqueNativeImplementation> {
-    var result: Set<UniqueNativeImplementation> = []
+  func listNative(for platform: Platform.Type) -> [UniqueNativeImplementation: [UnicodeText]] {
+    var result: [UniqueNativeImplementation: [UnicodeText]] = [:]
     for thing in referenceDictionary.allThings() {
       if let native = platform.nativeType(of: thing) {
-        result.insert(UniqueNativeImplementation(native: native, declaration: thing.declaration))
+        UniqueNativeImplementation(native: native, declaration: thing.declaration)
+          .insert(with: [], into: &result)
       }
     }
     for copyReducing in referenceDictionary.allActions() {
@@ -515,7 +516,17 @@ extension ModuleIntermediate {
       if let native = platform.nativeImplementation(of: action),
         let declaration = action.declaration,
         let unique = UniqueNativeImplementation(native: native, declaration: declaration) {
-        result.insert(unique)
+        unique.insert(
+          with: Set(
+            action.parameters.inAnyOrder.compactMap({ parameter in
+              let textComponents = referenceDictionary.lookupThing(parameter.type.key)
+                .flatMap({ platform.nativeType(of: $0) })?
+                .textComponents ?? []
+              return textComponents.count == 1 ? textComponents.joined() : nil
+            })
+          ),
+          into: &result
+        )
       }
     }
     return result

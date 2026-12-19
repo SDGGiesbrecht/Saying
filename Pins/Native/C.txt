@@ -1,67 +1,67 @@
 !◌
-(char)◌
-(char)◌
+(char)◌ • uint_least32_t
+(char)◌ • unsigned char
 (char16_t)◌
 (char32_t)◌
-(int)◌
-(int)◌
-(int)◌
-(int)◌
-(int)◌
-(int)◌
-(intmax_t)◌
-(intmax_t)◌
-(intmax_t)◌
-(intmax_t)◌
-(intmax_t)◌
+(int)◌ • intmax_t
+(int)◌ • size_t
+(int)◌ • uint8_t
+(int)◌ • uint_least32_t
+(int)◌ • uintmax_t
+(int)◌ • unsigned
+(intmax_t)◌ • int
+(intmax_t)◌ • size_t
+(intmax_t)◌ • uint8_t
+(intmax_t)◌ • uintmax_t
+(intmax_t)◌ • unsigned
 (list_◌*)◌
-(size_t)◌
-(size_t)◌
-(uint8_t)◌
-(uint8_t)◌
-(uint8_t)◌
-(uint8_t)◌
-(uint8_t)◌
-(uint_least32_t)◌
-(uint_least32_t)◌
-(uint_least32_t)◌
-(uintmax_t)◌
-(uintmax_t)◌
-(uintmax_t)◌
-(uintmax_t)◌
-(uintmax_t)◌
-(unsigned char)◌
-(unsigned char)◌
-(unsigned char)◌
-(unsigned char)◌
-(unsigned)◌
-(unsigned)◌
-(unsigned)◌
-(unsigned)◌
-(unsigned)◌
-(unsigned)◌
-(unsigned)◌
-(unsigned)◌
+(size_t)◌ • int
+(size_t)◌ • uintmax_t
+(uint8_t)◌ • char
+(uint8_t)◌ • int
+(uint8_t)◌ • intmax_t
+(uint8_t)◌ • uintmax_t
+(uint8_t)◌ • unsigned
+(uint_least32_t)◌ • char
+(uint_least32_t)◌ • char16_t
+(uint_least32_t)◌ • unsigned char
+(uintmax_t)◌ • int
+(uintmax_t)◌ • intmax_t
+(uintmax_t)◌ • size_t
+(uintmax_t)◌ • uint8_t
+(uintmax_t)◌ • unsigned
+(unsigned char)◌ • char
+(unsigned char)◌ • uint_least32_t
+(unsigned char)◌ • uintmax_t
+(unsigned char)◌ • unsigned
+(unsigned)◌ • char
+(unsigned)◌ • int
+(unsigned)◌ • intmax_t
+(unsigned)◌ • size_t
+(unsigned)◌ • uint8_t
+(unsigned)◌ • uint_least32_t
+(unsigned)◌ • uintmax_t
+(unsigned)◌ • unsigned char
 (void)◌
 (void)◌
 (void*)◌
 (void*)◌
 (◌*)◌
 *◌ = ◌
-++◌
-++◌
-++◌
-++◌
-++◌
-++◌
---◌
---◌
---◌
---◌
---◌
---◌
--◌
--◌
+++◌ • int
+++◌ • intmax_t
+++◌ • size_t
+++◌ • uint8_t
+++◌ • uintmax_t
+++◌ • unsigned
+--◌ • int
+--◌ • intmax_t
+--◌ • size_t
+--◌ • uint8_t
+--◌ • uintmax_t
+--◌ • unsigned
+-◌ • int
+-◌ • intmax_t
 INT_MAX
 INT_MIN
 NULL
@@ -117,125 +117,107 @@ unsigned char
 void*
 while (◌) {◌}
 ~◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
+◌ != ◌ • bool
+◌ != ◌ • char
+◌ != ◌ • char32_t
+◌ != ◌ • int
+◌ != ◌ • intmax_t
+◌ != ◌ • size_t
+◌ != ◌ • uint8_t
+◌ != ◌ • uint_least32_t
+◌ != ◌ • uintmax_t
+◌ != ◌ • unsigned
+◌ != ◌ • unsigned char
 ◌ % ◌
-◌ & ◌
-◌ & ◌
+◌ & ◌ • uint_least32_t
+◌ & ◌ • unsigned
 ◌ && ◌
-◌ &= ◌
-◌ &= ◌
-◌ * ◌
-◌ * ◌
+◌ &= ◌ • uint_least32_t
+◌ &= ◌ • unsigned char
+◌ * ◌ • size_t
+◌ * ◌ • uint_least32_t
 ◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ - ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ / ◌
-◌ / ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
+◌ + ◌ • int
+◌ + ◌ • intmax_t
+◌ + ◌ • size_t
+◌ + ◌ • uint_least32_t
+◌ + ◌ • uintmax_t
+◌ + ◌ • unsigned
+◌ += ◌ • int
+◌ += ◌ • intmax_t
+◌ += ◌ • uint8_t
+◌ += ◌ • uint_least32_t
+◌ += ◌ • uintmax_t
+◌ += ◌ • unsigned
+◌ - ◌ • int
+◌ - ◌ • intmax_t
+◌ - ◌ • size_t
+◌ - ◌ • uint_least32_t
+◌ - ◌ • uintmax_t
+◌ - ◌ • unsigned
+◌ -= ◌ • int
+◌ -= ◌ • intmax_t
+◌ -= ◌ • uint8_t
+◌ -= ◌ • uint_least32_t
+◌ -= ◌ • uintmax_t
+◌ -= ◌ • unsigned
+◌ / ◌ • size_t
+◌ / ◌ • uint_least32_t
+◌ < ◌ • int
+◌ < ◌ • intmax_t
+◌ < ◌ • size_t
+◌ < ◌ • uint8_t
+◌ < ◌ • uint_least32_t
+◌ < ◌ • uintmax_t
+◌ < ◌ • unsigned
 ◌ << ◌
-◌ <<= ◌
-◌ <<= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
+◌ <<= ◌ • int, unsigned char
+◌ <<= ◌ • uint_least32_t
+◌ <= ◌ • int
+◌ <= ◌ • intmax_t
+◌ <= ◌ • size_t
+◌ <= ◌ • uint8_t
+◌ <= ◌ • uint_least32_t
+◌ <= ◌ • uintmax_t
+◌ <= ◌ • unsigned
+◌ == ◌ • bool
+◌ == ◌ • char
+◌ == ◌ • char32_t
+◌ == ◌ • int
+◌ == ◌ • intmax_t
+◌ == ◌ • size_t
+◌ == ◌ • uint8_t
+◌ == ◌ • uint_least32_t
+◌ == ◌ • uintmax_t
+◌ == ◌ • unsigned
+◌ == ◌ • unsigned char
+◌ == ◌ • void*
+◌ > ◌ • int
+◌ > ◌ • intmax_t
+◌ > ◌ • size_t
+◌ > ◌ • uint8_t
+◌ > ◌ • uint_least32_t
+◌ > ◌ • uintmax_t
+◌ > ◌ • unsigned
+◌ >= ◌ • int
+◌ >= ◌ • intmax_t
+◌ >= ◌ • size_t
+◌ >= ◌ • uint8_t
+◌ >= ◌ • uint_least32_t
+◌ >= ◌ • uintmax_t
+◌ >= ◌ • unsigned
 ◌ >> ◌
-◌ >>= ◌
-◌ >>= ◌
-◌ ^ ◌
-◌ ^ ◌
-◌ ^= ◌
-◌ ^= ◌
+◌ >>= ◌ • int, unsigned char
+◌ >>= ◌ • uint_least32_t
+◌ ^ ◌ • unsigned
+◌ ^ ◌ • unsigned
+◌ ^= ◌ • unsigned
+◌ ^= ◌ • unsigned char
 ◌ const ◌ = ◌
-◌ | ◌
-◌ | ◌
-◌ |= ◌
-◌ |= ◌
+◌ | ◌ • uint_least32_t
+◌ | ◌ • unsigned
+◌ |= ◌ • uint_least32_t
+◌ |= ◌ • unsigned char
 ◌ || ◌
 ◌ ◌ = ◌
 ◌*

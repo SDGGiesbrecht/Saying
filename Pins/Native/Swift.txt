@@ -1,7 +1,7 @@
 !◌
 "".unicodeScalars.startIndex
--◌
--◌
+-◌ • Int
+-◌ • Int64
 .notReordered
 // ◌
 0
@@ -15,22 +15,22 @@ Int
 Int
 Int
 Int(truncatingIfNeeded: ◌)
-Int(◌)
-Int(◌)
-Int(◌)
-Int(◌)
-Int(◌)
-Int(◌)
+Int(◌) • Int
+Int(◌) • Int64
+Int(◌) • UInt
+Int(◌) • UInt64
+Int(◌) • UInt64
+Int(◌) • UInt8
 Int.max
 Int.max
 Int.min
 Int.zero
 Int64
-Int64(◌)
-Int64(◌)
-Int64(◌)
-Int64(◌)
-Int64(◌)
+Int64(◌) • Int
+Int64(◌) • Int
+Int64(◌) • UInt
+Int64(◌) • UInt64
+Int64(◌) • UInt8
 Int64.zero
 MemoryLayout<◌>.stride
 Range<◌>
@@ -41,7 +41,7 @@ String
 String
 String(bytes: ◌, encoding: .utf8)!.unicodeScalars
 String(◌)
-String(◌)
+String(◌) • String.UnicodeScalarView
 String(◌).unicodeScalars
 String.UnicodeScalarView
 String.UnicodeScalarView()
@@ -49,42 +49,42 @@ String.UnicodeScalarView.Index
 String.UnicodeScalarView.Index
 UInt
 UInt(bitPattern: ◌)
-UInt(truncatingIfNeeded: ◌)
-UInt(truncatingIfNeeded: ◌)
-UInt(◌)
-UInt(◌)
-UInt(◌)
-UInt(◌)
-UInt(◌)
-UInt(◌)
+UInt(truncatingIfNeeded: ◌) • Int64
+UInt(truncatingIfNeeded: ◌) • UInt64
+UInt(◌) • Int
+UInt(◌) • Int64
+UInt(◌) • UInt32
+UInt(◌) • UInt64
+UInt(◌) • UInt8
+UInt(◌) • UInt8
 UInt.max
 UInt.min
 UInt.zero
 UInt16
 UInt16(◌)
 UInt32
-UInt32(◌)
-UInt32(◌)
-UInt32(◌)
+UInt32(◌) • UInt16
+UInt32(◌) • UInt8
+UInt32(◌) • UInt8
 UInt64
-UInt64(◌)
-UInt64(◌)
-UInt64(◌)
-UInt64(◌)
-UInt64(◌)
-UInt64(◌)
+UInt64(◌) • Int
+UInt64(◌) • Int
+UInt64(◌) • Int
+UInt64(◌) • Int64
+UInt64(◌) • UInt
+UInt64(◌) • UInt8
 UInt64.zero
 UInt8
 UInt8
 UInt8
 UInt8(truncatingIfNeeded: ◌)
-UInt8(◌)
-UInt8(◌)
-UInt8(◌)
-UInt8(◌)
-UInt8(◌)
-UInt8(◌)
-UInt8(◌)
+UInt8(◌) • Int
+UInt8(◌) • Int64
+UInt8(◌) • UInt
+UInt8(◌) • UInt32
+UInt8(◌) • UInt32
+UInt8(◌) • UInt64
+UInt8(◌) • UInt64
 UInt8.max
 UInt8.min
 UInt8.zero
@@ -111,138 +111,107 @@ let ◌: ◌ = ◌
 var ◌: ◌ = ◌
 while let ◌ = (◌) {◌}
 while ◌ {◌}
-~◌
-~◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
-◌
+~◌ • UInt
+~◌ • UInt8
 ◌ != nil
 ◌ != ◌
 ◌ != ◌
 ◌ != ◌
 ◌ != ◌
 ◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
+◌ != ◌ • Bool
+◌ != ◌ • Int
+◌ != ◌ • Int
+◌ != ◌ • Int
+◌ != ◌ • Int
+◌ != ◌ • Int64
+◌ != ◌ • String.UnicodeScalarView
+◌ != ◌ • String.UnicodeScalarView.Index
+◌ != ◌ • String.UnicodeScalarView.Index
+◌ != ◌ • UInt
+◌ != ◌ • UInt32
+◌ != ◌ • UInt64
+◌ != ◌ • UInt8
+◌ != ◌ • UInt8
+◌ != ◌ • UInt8
+◌ != ◌ • Unicode.CanonicalCombiningClass
+◌ != ◌ • Unicode.Scalar
 ◌ % ◌
-◌ & ◌
-◌ & ◌
-◌ & ◌
+◌ & ◌ • UInt
+◌ & ◌ • UInt32
+◌ & ◌ • UInt8
 ◌ && ◌
-◌ &* ◌
-◌ &* ◌
-◌ &+ ◌
-◌ &+ ◌
-◌ &+ ◌
-◌ &+ ◌
-◌ &+ ◌
-◌ &- ◌
-◌ &- ◌
-◌ &- ◌
-◌ &- ◌
-◌ &- ◌
-◌ &- ◌
-◌ &= ◌
-◌ &= ◌
+◌ &* ◌ • Int
+◌ &* ◌ • UInt32
+◌ &+ ◌ • Int
+◌ &+ ◌ • Int
+◌ &+ ◌ • UInt
+◌ &+ ◌ • UInt32
+◌ &+ ◌ • UInt8
+◌ &- ◌ • Int
+◌ &- ◌ • Int
+◌ &- ◌ • UInt
+◌ &- ◌ • UInt32
+◌ &- ◌ • UInt64
+◌ &- ◌ • UInt8
+◌ &= ◌ • UInt32
+◌ &= ◌ • UInt8
 ◌ * ◌
 ◌ + ◌
 ◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
-◌ + ◌
+◌ + ◌ • Int
+◌ + ◌ • Int64
+◌ + ◌ • String.UnicodeScalarView
+◌ + ◌ • String.UnicodeScalarView
+◌ + ◌ • UInt64
 ◌ += 1
 ◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
-◌ += ◌
+◌ += ◌ • Int
+◌ += ◌ • Int64
+◌ += ◌ • String.UnicodeScalarView
+◌ += ◌ • UInt
+◌ += ◌ • UInt32
+◌ += ◌ • UInt64
+◌ += ◌ • UInt8
 ◌ - ◌
 ◌ -= 1
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
-◌ -= ◌
+◌ -= ◌ • Int
+◌ -= ◌ • Int64
+◌ -= ◌ • UInt
+◌ -= ◌ • UInt32
+◌ -= ◌ • UInt64
+◌ -= ◌ • UInt8
 ◌ ..< ◌
-◌ / ◌
-◌ / ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
-◌ < ◌
+◌ / ◌ • Int
+◌ / ◌ • UInt32
+◌ < ◌ • Int
+◌ < ◌ • Int
+◌ < ◌ • Int
+◌ < ◌ • Int
+◌ < ◌ • Int64
+◌ < ◌ • String.UnicodeScalarView.Index
+◌ < ◌ • String.UnicodeScalarView.Index
+◌ < ◌ • UInt
+◌ < ◌ • UInt32
+◌ < ◌ • UInt64
+◌ < ◌ • UInt8
+◌ < ◌ • Unicode.CanonicalCombiningClass
 ◌ << ◌
-◌ <<= ◌
-◌ <<= ◌
+◌ <<= ◌ • UInt32
+◌ <<= ◌ • UInt8
 ◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
-◌ <= ◌
+◌ <= ◌ • Int
+◌ <= ◌ • Int
+◌ <= ◌ • Int
+◌ <= ◌ • Int
+◌ <= ◌ • Int64
+◌ <= ◌ • String.UnicodeScalarView.Index
+◌ <= ◌ • String.UnicodeScalarView.Index
+◌ <= ◌ • UInt
+◌ <= ◌ • UInt32
+◌ <= ◌ • UInt64
+◌ <= ◌ • UInt8
+◌ <= ◌ • Unicode.CanonicalCombiningClass
 ◌ = ◌
 ◌ == nil
 ◌ == ◌
@@ -256,174 +225,174 @@ while ◌ {◌}
 ◌ == ◌
 ◌ == ◌
 ◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
+◌ == ◌ • Bool
+◌ == ◌ • Int
+◌ == ◌ • Int
+◌ == ◌ • Int
+◌ == ◌ • Int
+◌ == ◌ • Int64
+◌ == ◌ • String.UnicodeScalarView.Index
+◌ == ◌ • String.UnicodeScalarView.Index
+◌ == ◌ • UInt
+◌ == ◌ • UInt32
+◌ == ◌ • UInt64
+◌ == ◌ • UInt8
+◌ == ◌ • UInt8
+◌ == ◌ • UInt8
+◌ == ◌ • Unicode.CanonicalCombiningClass
+◌ == ◌ • Unicode.Scalar
 ◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
-◌ > ◌
+◌ > ◌ • Int
+◌ > ◌ • Int
+◌ > ◌ • Int
+◌ > ◌ • Int
+◌ > ◌ • Int64
+◌ > ◌ • String.UnicodeScalarView.Index
+◌ > ◌ • String.UnicodeScalarView.Index
+◌ > ◌ • UInt
+◌ > ◌ • UInt32
+◌ > ◌ • UInt64
+◌ > ◌ • UInt8
+◌ > ◌ • Unicode.CanonicalCombiningClass
 ◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
-◌ >= ◌
+◌ >= ◌ • Int
+◌ >= ◌ • Int
+◌ >= ◌ • Int
+◌ >= ◌ • Int
+◌ >= ◌ • Int64
+◌ >= ◌ • String.UnicodeScalarView.Index
+◌ >= ◌ • String.UnicodeScalarView.Index
+◌ >= ◌ • UInt
+◌ >= ◌ • UInt32
+◌ >= ◌ • UInt64
+◌ >= ◌ • UInt8
+◌ >= ◌ • Unicode.CanonicalCombiningClass
 ◌ >> ◌
-◌ >>= ◌
-◌ >>= ◌
-◌ ^ ◌
-◌ ^ ◌
-◌ ^ ◌
-◌ ^= ◌
-◌ ^= ◌
+◌ >>= ◌ • UInt32
+◌ >>= ◌ • UInt8
+◌ ^ ◌ • Int
+◌ ^ ◌ • UInt
+◌ ^ ◌ • UInt8
+◌ ^= ◌ • Int
+◌ ^= ◌ • UInt8
 ◌ as ◌?
-◌ | ◌
-◌ | ◌
-◌ | ◌
-◌ |= ◌
-◌ |= ◌
+◌ | ◌ • UInt
+◌ | ◌ • UInt32
+◌ | ◌ • UInt8
+◌ |= ◌ • UInt32
+◌ |= ◌ • UInt8
 ◌ || ◌
 ◌.Indices
 ◌.SubSequence
 ◌.append(contentsOf: ◌)
-◌.append(contentsOf: ◌)
+◌.append(contentsOf: ◌) • String.UnicodeScalarView
 ◌.append(◌)
-◌.append(◌)
+◌.append(◌) • String.UnicodeScalarView, Unicode.Scalar
 ◌.combine(◌)
-◌.combine(◌)
+◌.combine(◌) • Hasher, Int
 ◌.count
 ◌.count
 ◌.count
 ◌.count
-◌.count
+◌.count • String.UnicodeScalarView
 ◌.distance(from: ◌, to: ◌)
 ◌.distance(from: ◌, to: ◌)
 ◌.distance(from: ◌, to: ◌)
-◌.distance(from: ◌, to: ◌)
-◌.distance(from: ◌, to: ◌)
+◌.distance(from: ◌, to: ◌) • String.UnicodeScalarView, String.UnicodeScalarView.Index
+◌.distance(from: ◌, to: ◌) • String.UnicodeScalarView.Index
 ◌.elementsEqual(◌)
 ◌.endIndex
 ◌.endIndex
 ◌.endIndex
-◌.endIndex
+◌.endIndex • String.UnicodeScalarView
 ◌.finalize()
 ◌.first
 ◌.first
 ◌.first
 ◌.first
-◌.first
+◌.first • String.UnicodeScalarView
 ◌.formIndex(after: &◌)
 ◌.formIndex(after: &◌)
-◌.formIndex(after: &◌)
-◌.formIndex(after: &◌)
+◌.formIndex(after: &◌) • String.UnicodeScalarView, String.UnicodeScalarView.Index
+◌.formIndex(after: &◌) • String.UnicodeScalarView.Index
 ◌.formIndex(before: &◌)
 ◌.formIndex(before: &◌)
-◌.formIndex(before: &◌)
-◌.formIndex(before: &◌)
+◌.formIndex(before: &◌) • String.UnicodeScalarView, String.UnicodeScalarView.Index
+◌.formIndex(before: &◌) • String.UnicodeScalarView.Index
 ◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
-◌.hash(into: &◌)
+◌.hash(into: &◌) • Bool, Hasher
+◌.hash(into: &◌) • Hasher
+◌.hash(into: &◌) • Hasher
+◌.hash(into: &◌) • Hasher
+◌.hash(into: &◌) • Hasher
+◌.hash(into: &◌) • Hasher
+◌.hash(into: &◌) • Hasher
+◌.hash(into: &◌) • Hasher
+◌.hash(into: &◌) • Hasher
+◌.hash(into: &◌) • Hasher, Int
+◌.hash(into: &◌) • Hasher, Int
+◌.hash(into: &◌) • Hasher, Int
+◌.hash(into: &◌) • Hasher, Int
+◌.hash(into: &◌) • Hasher, Int64
+◌.hash(into: &◌) • Hasher, String.UnicodeScalarView.Index
+◌.hash(into: &◌) • Hasher, String.UnicodeScalarView.Index
+◌.hash(into: &◌) • Hasher, UInt
+◌.hash(into: &◌) • Hasher, UInt32
+◌.hash(into: &◌) • Hasher, UInt64
+◌.hash(into: &◌) • Hasher, UInt8
+◌.hash(into: &◌) • Hasher, UInt8
+◌.hash(into: &◌) • Hasher, UInt8
+◌.hash(into: &◌) • Hasher, Unicode.CanonicalCombiningClass
+◌.hash(into: &◌) • Hasher, Unicode.Scalar
 ◌.index(after: ◌)
 ◌.index(after: ◌)
-◌.index(after: ◌)
-◌.index(after: ◌)
+◌.index(after: ◌) • String.UnicodeScalarView, String.UnicodeScalarView.Index
+◌.index(after: ◌) • String.UnicodeScalarView.Index
 ◌.index(before: ◌)
 ◌.index(before: ◌)
-◌.index(before: ◌)
-◌.index(before: ◌)
+◌.index(before: ◌) • String.UnicodeScalarView, String.UnicodeScalarView.Index
+◌.index(before: ◌) • String.UnicodeScalarView.Index
 ◌.indices
 ◌.insert(contentsOf: ◌, at: ◌)
 ◌.insert(contentsOf: ◌, at: ◌)
-◌.insert(contentsOf: ◌, at: ◌)
-◌.insert(contentsOf: ◌, at: ◌)
+◌.insert(contentsOf: ◌, at: ◌) • String.UnicodeScalarView, String.UnicodeScalarView.Index
+◌.insert(contentsOf: ◌, at: ◌) • String.UnicodeScalarView, String.UnicodeScalarView.Index
 ◌.insert(◌, at: ◌)
-◌.insert(◌, at: ◌)
+◌.insert(◌, at: ◌) • String.UnicodeScalarView, String.UnicodeScalarView.Index, Unicode.Scalar
 ◌.isEmpty
 ◌.isEmpty
 ◌.isEmpty
 ◌.isEmpty
-◌.isEmpty
+◌.isEmpty • String.UnicodeScalarView
 ◌.last
 ◌.last
 ◌.last
 ◌.last
-◌.last
-◌.negate()
-◌.negate()
+◌.last • String.UnicodeScalarView
+◌.negate() • Int
+◌.negate() • Int64
 ◌.remove(at: ◌)
-◌.remove(at: ◌)
+◌.remove(at: ◌) • String.UnicodeScalarView, String.UnicodeScalarView.Index
 ◌.removeFirst()
 ◌.removeSubrange(◌)
-◌.removeSubrange(◌)
+◌.removeSubrange(◌) • String.UnicodeScalarView
 ◌.replaceSubrange(◌, with: ◌)
 ◌.replaceSubrange(◌, with: ◌)
-◌.replaceSubrange(◌, with: ◌)
-◌.replaceSubrange(◌, with: ◌)
+◌.replaceSubrange(◌, with: ◌) • String.UnicodeScalarView
+◌.replaceSubrange(◌, with: ◌) • String.UnicodeScalarView
 ◌.reserveCapacity(◌)
 ◌.startIndex
 ◌.startIndex
 ◌.startIndex
-◌.startIndex
-◌.unicodeScalars
-◌.unicodeScalars
+◌.startIndex • String.UnicodeScalarView
+◌.unicodeScalars • Int, String
+◌.unicodeScalars • String
 ◌?
 ◌[◌]
 ◌[◌]
 ◌[◌]
 ◌[◌]
-◌[◌]
-◌[◌]
-◌[◌]
 ◌[◌] = ◌
+◌[◌] • String.UnicodeScalarView, String.UnicodeScalarView.Index
+◌[◌] • String.UnicodeScalarView, String.UnicodeScalarView.Index
+◌[◌] • String.UnicodeScalarView.Index
