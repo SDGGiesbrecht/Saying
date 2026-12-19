@@ -183,14 +183,14 @@ struct Package {
     try testXcode(platform: "watchOS", simulator: simulatorName, reportProgress: reportProgress)
   }
 
-  func listNative(for platform: Platform.Type, reportProgress: (String) -> Void) throws {
-    let modules = try loadModules(mode: .debugging)
-    for entry in modules
+  func loadModulesForNativeListing() throws -> [ModuleIntermediate] {
+    return try loadModules(mode: .debugging)
+  }
+  func listNative(in modules: [ModuleIntermediate], platform: Platform.Type) -> [UnicodeText] {
+    return modules
       .lazy.map({ $0.listNative(for: platform) })
       .reduce(Set<UniqueNativeImplementation>(), { $0.union($1) })
       .lazy.map({ $0.implementation })
-      .sorted(by: { $0.lexicographicallyPrecedes($1) }) {
-      reportProgress(String(entry))
-    }
+      .sorted(by: { $0.lexicographicallyPrecedes($1) })
   }
 }

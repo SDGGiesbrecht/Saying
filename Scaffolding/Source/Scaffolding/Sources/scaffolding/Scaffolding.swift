@@ -75,8 +75,8 @@ import Saying
       try package.testIOS(reportProgress: reportProgress)
     case "test‐watchos":
       try package.testWatchOS(reportProgress: reportProgress)
-    case "list‐native":
-      try listNative(arguments: Array(arguments))
+    case "repin":
+      try repin()
     default:
       try package.testSwift(reportProgress: reportProgress)
     }
@@ -224,8 +224,17 @@ import Saying
     )
   }
 
-  static func listNative(arguments: [String]) throws {
-    let platform = self.platform(fromArgument: arguments.dropFirst().first)
-    try package.listNative(for: platform, reportProgress: reportProgress)
+  static func repin() throws {
+    let modules = try package.loadModulesForNativeListing()
+    var cache = Cache(
+      location: packageRoot.appendingPathComponent("Pins"),
+      reportProgress: reportProgress,
+      ignoredSubdirectories: []
+    )
+    for platform in allPlatforms {
+      let list = package.listNative(in: modules, platform: platform)
+      let git = list.joined(separator: "\n") + "\n" as UnicodeText
+      try cache.update(["Native", "\(platform.directoryName).txt"], to: String(git))
+    }
   }
 }

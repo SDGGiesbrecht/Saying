@@ -1,0 +1,332 @@
+!◌
+(byte)◌
+(byte)◌
+(byte)◌
+(byte)◌
+(byte)◌
+(byte)◌
+(byte)◌
+(char)◌
+(int)◌
+(int)◌
+(int)◌
+(int)◌
+(int)◌
+(int)◌
+(int)◌
+(int)◌
+(int)◌
+(long)◌
+(long)◌
+(long)◌
+(long)◌
+(long)◌
+(uint)◌
+(uint)◌
+(uint)◌
+(uint)◌
+(uint)◌
+(ulong)◌
+(ulong)◌
+(ulong)◌
+(ulong)◌
+(ulong)◌
+(ulong)◌
+++◌
+++◌
+++◌
+++◌
+++◌
+++◌
+++◌
+++◌
+--◌
+--◌
+--◌
+--◌
+--◌
+--◌
+--◌
+-◌
+-◌
+-◌
+0
+0
+0xD800 <= ◌[◌] && ◌[◌] < 0xDC00 ? ◌ + 2 : ◌ + 1
+0xDC00 <= ◌[◌ - 1] && ◌[◌ - 1] < 0xE000 ? ◌ - 2 : ◌ - 1
+1
+Assert(◌, CurrentTest.Test.ToString())
+Encoding.UTF8.GetString(◌.ToArray())
+HashCode
+HashSet<◌>
+List<◌>
+List<◌>
+Rune
+Rune.GetRuneAt(◌, ◌)
+Rune.GetRuneAt(◌, ◌)
+String.Join(◌, ◌)
+StringComparison
+StringComparison.Ordinal
+_ = ◌
+bool
+break
+byte
+byte
+byte
+byte.MaxValue
+byte.MinValue
+char
+checked(◌ * ◌)
+checked(◌ + ◌)
+continue
+if (◌) {◌}
+if (◌) {◌} else {◌}
+int
+int
+int
+int
+int
+int
+int
+int
+int.MaxValue
+int.MaxValue
+int.MinValue
+long
+new HashCode()
+new HashSet<◌>()
+new List<◌>()
+new List<◌>()
+new Rune(◌)
+string
+string
+try {◌} finally {◌}
+uint
+uint.MaxValue
+uint.MinValue
+ulong
+unchecked { ◌ <<= ◌; }
+unchecked((byte)◌)
+unchecked((uint)◌)
+unchecked((uint)◌)
+unchecked((uint)◌)
+while (◌) {◌}
+~◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ % ◌
+◌ & ◌
+◌ & ◌
+◌ && ◌
+◌ &= ◌
+◌ &= ◌
+◌ * ◌
+◌ * ◌
+◌ + 1
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ -= ◌
+◌ -= ◌
+◌ -= ◌
+◌ -= ◌
+◌ -= ◌
+◌ -= ◌
+◌ / ◌
+◌ / ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ << ◌
+◌ <<= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ = ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >> ◌
+◌ >>= ◌
+◌ >>= ◌
+◌ ^ ◌
+◌ ^ ◌
+◌ ^= ◌
+◌ ^= ◌
+◌ | ◌
+◌ | ◌
+◌ |= ◌
+◌ |= ◌
+◌ || ◌
+◌ ◌ = ◌
+◌ ◌ = ◌
+◌.Add(◌)
+◌.Add(◌)
+◌.AddRange(◌)
+◌.Concat(◌).ToList()
+◌.Count
+◌.Count
+◌.EnsureCapacity(◌)
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetHashCode()
+◌.GetRange(◌, ◌ - ◌)
+◌.IndexOf(◌, ◌)
+◌.Insert(◌, ◌)
+◌.Insert(◌, ◌)
+◌.InsertRange(◌, ◌)
+◌.Length
+◌.Prepend(◌).ToList()
+◌.Remove(◌, ◌ - ◌)
+◌.RemoveAt(◌)
+◌.RemoveRange(◌, ◌ - ◌)
+◌.Replace(◌, ◌)
+◌.SequenceEqual(◌)
+◌.SequenceEqual(◌)
+◌.SequenceEqual(◌)
+◌.SequenceEqual(◌)
+◌.Substring(◌, ◌ - ◌)
+◌.ToHashCode()
+◌.ToString()
+◌[◌]
+◌[◌]
+◌[◌]
+◌[◌] = ◌

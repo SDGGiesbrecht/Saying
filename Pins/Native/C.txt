@@ -1,0 +1,247 @@
+!◌
+(char)◌
+(char)◌
+(char16_t)◌
+(char32_t)◌
+(int)◌
+(int)◌
+(int)◌
+(int)◌
+(int)◌
+(int)◌
+(intmax_t)◌
+(intmax_t)◌
+(intmax_t)◌
+(intmax_t)◌
+(intmax_t)◌
+(list_◌*)◌
+(size_t)◌
+(size_t)◌
+(uint8_t)◌
+(uint8_t)◌
+(uint8_t)◌
+(uint8_t)◌
+(uint8_t)◌
+(uint_least32_t)◌
+(uint_least32_t)◌
+(uint_least32_t)◌
+(uintmax_t)◌
+(uintmax_t)◌
+(uintmax_t)◌
+(uintmax_t)◌
+(uintmax_t)◌
+(unsigned char)◌
+(unsigned char)◌
+(unsigned char)◌
+(unsigned char)◌
+(unsigned)◌
+(unsigned)◌
+(unsigned)◌
+(unsigned)◌
+(unsigned)◌
+(unsigned)◌
+(unsigned)◌
+(unsigned)◌
+(void)◌
+(void)◌
+(void*)◌
+(void*)◌
+(◌*)◌
+*◌ = ◌
+++◌
+++◌
+++◌
+++◌
+++◌
+++◌
+--◌
+--◌
+--◌
+--◌
+--◌
+--◌
+-◌
+-◌
+INT_MAX
+INT_MIN
+NULL
+NULL
+SIZE_MAX
+UINT8_MAX
+UINT_MAX
+assert_noting_test(◌)
+bool
+break
+char
+char*
+char16_t
+char32_t
+continue
+create_reference_tracker()
+free(◌)
+hold_reference_tracker(◌)
+if (◌)
+{
+err(EXIT_FAILURE, "[...] * [...] > SIZE_MAX");
+}
+if (◌)
+{
+err(EXIT_FAILURE, "[...] + [...] > SIZE_MAX");
+}
+if (◌)
+{
+err(EXIT_FAILURE, "malloc([...]) == NULL");
+}
+if (◌) {◌}
+if (◌) {◌} else {◌}
+int
+intmax_t
+list_◌*
+malloc(◌)
+memcmp(◌, ◌, ◌)
+memmove(◌, ◌, ◌)
+realloc(◌, ◌)
+reference_tracker*
+reference_tracker* ◌ = ◌
+release_reference_tracker(◌)
+restart_reference_tracker(◌)
+size_t
+sizeof(◌)
+uint8_t
+uint_least32_t
+uintmax_t
+unsigned
+unsigned
+unsigned
+unsigned char
+void*
+while (◌) {◌}
+~◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ != ◌
+◌ % ◌
+◌ & ◌
+◌ & ◌
+◌ && ◌
+◌ &= ◌
+◌ &= ◌
+◌ * ◌
+◌ * ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ + ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ += ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ - ◌
+◌ -= ◌
+◌ -= ◌
+◌ -= ◌
+◌ -= ◌
+◌ -= ◌
+◌ -= ◌
+◌ / ◌
+◌ / ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ < ◌
+◌ << ◌
+◌ <<= ◌
+◌ <<= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ <= ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ == ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ > ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >= ◌
+◌ >> ◌
+◌ >>= ◌
+◌ >>= ◌
+◌ ^ ◌
+◌ ^ ◌
+◌ ^= ◌
+◌ ^= ◌
+◌ const ◌ = ◌
+◌ | ◌
+◌ | ◌
+◌ |= ◌
+◌ |= ◌
+◌ || ◌
+◌ ◌ = ◌
+◌*
+◌*
+◌->tracked_references == ◌
+◌; ◌ = ◌
+◌[◌] = ◌
+◌◌
+◌◌[◌]

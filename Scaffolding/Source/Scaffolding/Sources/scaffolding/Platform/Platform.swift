@@ -234,6 +234,14 @@ protocol Platform {
   static var initializerName: UnicodeText { get }
 }
 
+let allPlatforms: [Platform.Type] = [
+  C.self,
+  CSharp.self,
+  JavaScript.self,
+  Kotlin.self,
+  Swift.self
+]
+
 func existsForAnyPlatform<T>(
   c: T?,
   cSharp: T?,
