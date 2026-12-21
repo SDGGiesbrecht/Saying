@@ -522,7 +522,7 @@ extension ModuleIntermediate {
               let textComponents = referenceDictionary.lookupThing(parameter.type.key)
                 .flatMap({ platform.nativeType(of: $0) })?
                 .textComponents ?? []
-              return textComponents.count == 1 ? textComponents.joined() : nil
+              return textComponents.isEmpty ? nil : textComponents.joined(separator: "◌")
             })
           ),
           into: &result
