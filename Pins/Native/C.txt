@@ -44,8 +44,8 @@
 (unsigned)◌ • unsigned char
 (void)◌
 (void)◌
-(void*)◌
-(void*)◌
+(void*)◌ • list_◌*
+(void*)◌ • ◌*
 (◌*)◌
 *◌ = ◌
 ++◌ • int
@@ -136,10 +136,10 @@ while (◌) {◌}
 ◌ &= ◌ • unsigned char
 ◌ * ◌ • size_t
 ◌ * ◌ • uint_least32_t
-◌ + ◌
 ◌ + ◌ • int
 ◌ + ◌ • intmax_t
 ◌ + ◌ • size_t
+◌ + ◌ • size_t, ◌*
 ◌ + ◌ • uint_least32_t
 ◌ + ◌ • uintmax_t
 ◌ + ◌ • unsigned

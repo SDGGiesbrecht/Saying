@@ -1,15 +1,15 @@
 !◌
 ++◌
-++◌
 ++◌ • Int
 ++◌ • Int
+++◌ • Int, List<◌>
 ++◌ • Long
 ++◌ • UByte
 ++◌ • UInt
 ++◌ • ULong
---◌
 --◌ • Int
 --◌ • Int
+--◌ • Int, List<◌>
 --◌ • Long
 --◌ • UByte
 --◌ • UInt
@@ -17,7 +17,7 @@
 -◌ • Int
 -◌ • Int
 -◌ • Long
-0
+0 • List<◌>
 0 • String
 1
 Boolean
@@ -72,10 +72,9 @@ while (◌) {◌}
 ◌ != null
 ◌ != ◌
 ◌ != ◌
-◌ != ◌
-◌ != ◌
-◌ != ◌
 ◌ != ◌ • Boolean
+◌ != ◌ • Boolean, ◌?
+◌ != ◌ • Boolean, ◌?
 ◌ != ◌ • Byte
 ◌ != ◌ • Byte
 ◌ != ◌ • Int
@@ -91,36 +90,37 @@ while (◌) {◌}
 ◌ != ◌ • UByte
 ◌ != ◌ • UInt
 ◌ != ◌ • ULong
+◌ != ◌ • ◌?
 ◌ % ◌
 ◌ && ◌
 ◌ * ◌ • Int
 ◌ * ◌ • Int
 ◌ + 1
-◌ + ◌
-◌ + ◌
 ◌ + ◌ • Int
 ◌ + ◌ • Int
 ◌ + ◌ • Int
 ◌ + ◌ • Int
 ◌ + ◌ • Int
+◌ + ◌ • List<◌>
+◌ + ◌ • List<◌>
 ◌ + ◌ • Long
 ◌ + ◌ • String
 ◌ + ◌ • String
 ◌ + ◌ • UByte
 ◌ + ◌ • UInt
 ◌ + ◌ • ULong
-◌ += ◌
 ◌ += ◌ • Char, String
 ◌ += ◌ • Int
 ◌ += ◌ • Int
+◌ += ◌ • List<◌>
 ◌ += ◌ • Long
 ◌ += ◌ • String
 ◌ += ◌ • UInt
 ◌ += ◌ • ULong
-◌ - ◌
 ◌ - ◌ • Int
 ◌ - ◌ • Int
 ◌ - ◌ • Int
+◌ - ◌ • Int, List<◌>
 ◌ - ◌ • Long
 ◌ - ◌ • UByte
 ◌ - ◌ • UInt
@@ -157,18 +157,9 @@ while (◌) {◌}
 ◌ = Objects.hash(◌, ◌)
 ◌ = ◌
 ◌ == null
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
-◌ == ◌
 ◌ == ◌ • Boolean
+◌ == ◌ • Boolean, ◌?
+◌ == ◌ • Boolean, ◌?
 ◌ == ◌ • Byte
 ◌ == ◌ • Byte
 ◌ == ◌ • Int
@@ -179,12 +170,21 @@ while (◌) {◌}
 ◌ == ◌ • Int
 ◌ == ◌ • Int
 ◌ == ◌ • Int
+◌ == ◌ • List<◌>
+◌ == ◌ • List<◌>
+◌ == ◌ • List<◌>
+◌ == ◌ • List<◌>
 ◌ == ◌ • Long
 ◌ == ◌ • String
 ◌ == ◌ • String
 ◌ == ◌ • UByte
 ◌ == ◌ • UInt
 ◌ == ◌ • ULong
+◌ == ◌ • ◌?
+◌ == ◌ • ◌?
+◌ == ◌ • ◌?
+◌ == ◌ • ◌?
+◌ == ◌ • ◌?
 ◌ > ◌ • Int
 ◌ > ◌ • Int
 ◌ > ◌ • Int
@@ -222,13 +222,6 @@ while (◌) {◌}
 ◌.codePointAt(◌) • Int, String
 ◌.codePointAt(◌) • Int, String
 ◌.firstOrNull()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
-◌.hashCode()
 ◌.hashCode() • Boolean
 ◌.hashCode() • Boolean
 ◌.hashCode() • Byte
@@ -241,16 +234,23 @@ while (◌) {◌}
 ◌.hashCode() • Int
 ◌.hashCode() • Int
 ◌.hashCode() • Int
+◌.hashCode() • List<◌>
+◌.hashCode() • List<◌>
+◌.hashCode() • List<◌>
 ◌.hashCode() • Long
 ◌.hashCode() • String
 ◌.hashCode() • UByte
 ◌.hashCode() • UInt
 ◌.hashCode() • ULong
+◌.hashCode() • ◌?
+◌.hashCode() • ◌?
+◌.hashCode() • ◌?
+◌.hashCode() • ◌?
 ◌.indexOf(◌)
 ◌.inv()
-◌.isEmpty()
+◌.isEmpty() • List<◌>
 ◌.isEmpty() • String
-◌.isNotEmpty()
+◌.isNotEmpty() • List<◌>
 ◌.isNotEmpty() • String
 ◌.joinToString(◌)
 ◌.lastOrNull()
@@ -260,9 +260,9 @@ while (◌) {◌}
 ◌.removeRange(◌, ◌)
 ◌.replace(◌, ◌)
 ◌.replaceRange(◌, ◌, ◌)
-◌.size
-◌.size
-◌.slice(◌..<◌)
+◌.size • List<◌>
+◌.size • List<◌>
+◌.slice(◌..<◌) • Int, List<◌>
 ◌.slice(◌..<◌) • Int, String
 ◌.toByte() • Int
 ◌.toByte() • Int
@@ -305,6 +305,6 @@ while (◌) {◌}
 ◌.toULong() • UByte
 ◌.toULong() • UInt
 ◌?
-◌[◌]
-◌[◌]
+◌[◌] • Int, List<◌>
+◌[◌] • Int, List<◌>
 ◌[◌] • Int, String

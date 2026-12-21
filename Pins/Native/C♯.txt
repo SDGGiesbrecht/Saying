@@ -33,14 +33,14 @@
 (ulong)◌ • long
 (ulong)◌ • uint
 ++◌
-++◌
+++◌ • List<◌>
 ++◌ • byte
 ++◌ • int
 ++◌ • int
 ++◌ • long
 ++◌ • uint
 ++◌ • ulong
---◌
+--◌ • List<◌>
 --◌ • byte
 --◌ • int
 --◌ • int
@@ -50,7 +50,7 @@
 -◌ • int
 -◌ • int
 -◌ • long
-0
+0 • List<◌>
 0 • string
 0xD800 <= ◌[◌] && ◌[◌] < 0xDC00 ? ◌ + 2 : ◌ + 1
 0xDC00 <= ◌[◌ - 1] && ◌[◌ - 1] < 0xE000 ? ◌ - 2 : ◌ - 1
@@ -155,7 +155,7 @@ while (◌) {◌}
 ◌ += ◌ • string
 ◌ += ◌ • uint
 ◌ += ◌ • ulong
-◌ - ◌
+◌ - ◌ • List<◌>
 ◌ - ◌ • int
 ◌ - ◌ • int
 ◌ - ◌ • int
@@ -248,16 +248,16 @@ while (◌) {◌}
 ◌ || ◌
 ◌ ◌ = ◌
 ◌ ◌ = ◌
-◌.Add(◌)
 ◌.Add(◌) • HashCode, int
+◌.Add(◌) • HashSet<◌>, List<◌>
 ◌.AddRange(◌)
 ◌.Concat(◌).ToList()
-◌.Count
-◌.Count
+◌.Count • List<◌>
+◌.Count • List<◌>
 ◌.EnsureCapacity(◌)
-◌.GetHashCode()
-◌.GetHashCode()
-◌.GetHashCode()
+◌.GetHashCode() • List<◌>
+◌.GetHashCode() • List<◌>
+◌.GetHashCode() • List<◌>
 ◌.GetHashCode() • Rune
 ◌.GetHashCode() • bool
 ◌.GetHashCode() • bool
@@ -277,7 +277,7 @@ while (◌) {◌}
 ◌.GetHashCode() • ulong
 ◌.GetRange(◌, ◌ - ◌)
 ◌.IndexOf(◌, ◌)
-◌.Insert(◌, ◌)
+◌.Insert(◌, ◌) • HashSet<◌>, List<◌>
 ◌.Insert(◌, ◌) • int, string
 ◌.InsertRange(◌, ◌)
 ◌.Length
@@ -286,14 +286,14 @@ while (◌) {◌}
 ◌.RemoveAt(◌)
 ◌.RemoveRange(◌, ◌ - ◌)
 ◌.Replace(◌, ◌)
-◌.SequenceEqual(◌)
-◌.SequenceEqual(◌)
-◌.SequenceEqual(◌)
-◌.SequenceEqual(◌)
+◌.SequenceEqual(◌) • List<◌>
+◌.SequenceEqual(◌) • List<◌>
+◌.SequenceEqual(◌) • List<◌>
+◌.SequenceEqual(◌) • List<◌>
 ◌.Substring(◌, ◌ - ◌)
 ◌.ToHashCode()
 ◌.ToString()
-◌[◌]
-◌[◌]
 ◌[◌] = ◌
+◌[◌] • List<◌>
+◌[◌] • List<◌>
 ◌[◌] • int, string
